@@ -1,0 +1,8 @@
+# Development server: the backend is reached under the same origin, as it has no CORS.
+[[proxy]]
+rewrite = "/api/"
+backend = "http://127.0.0.1:3000/"
+
+# Uploaded files (product images, category icons).
+[[proxy]]
+backend = "http://127.0.0.1:3000/uploads"
