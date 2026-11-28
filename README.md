@@ -47,9 +47,8 @@ dernier pour ajuster les composants communs.
 
 ## Réglages utiles
 
-- Photo d'accueil : `public/images/hero.webp` (`PHOTO` dans `src/pages/home/hero.rs`), tirée de
-  [rawpixel](https://www.rawpixel.com/image/5909612/image-background-public-domain-kitchen),
-  domaine public (CC0).
+- Photo d'accueil : `public/images/hero.webp` (`PHOTO` dans `src/pages/home/hero.rs`), image
+  fournie par l'équipe.
 - Photo de la connexion : `public/images/login.webp`, image fournie par l'équipe ; celle de
   l'inscription, `public/images/register.webp`, aussi. Les images des produits et les icônes viennent du backend.
 

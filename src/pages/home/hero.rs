@@ -13,7 +13,7 @@ use crate::{
     format,
 };
 
-/// From `public/images/`; its source is in the README.
+/// From `public/images/`.
 const PHOTO: &str = "/images/hero.webp";
 
 /// Governorates of Tunisia, all served.
@@ -46,7 +46,7 @@ pub fn Hero(
                 <HeroStats product_count=product_count />
             </div>
             <div class="hero-media">
-                <img src=PHOTO alt="Huile d'olive, olives et rameau d'olivier" />
+                <img src=PHOTO alt="Boutique Stockio sur un ordinateur portable, entre un chariot, un sac et des colis" />
                 // The best AI suggestion is put forward.
                 {move || {
                     recommendations
