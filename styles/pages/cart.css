@@ -1,4 +1,4 @@
-/* Cart: heading and columns. Small screens first. */
+/* Cart: heading, columns and suggestions. Small screens first. */
 .cart-page {
   padding-bottom: 1rem;
 }
@@ -35,7 +35,7 @@
 .cart-columns {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-areas: "lines" "summary";
+  grid-template-areas: "lines" "suggestions" "summary";
   gap: 1.5rem;
 }
 
@@ -96,6 +96,16 @@
   font-size: 0.8125rem;
 }
 
+.cart-suggestions {
+  grid-area: suggestions;
+  min-width: 0;
+}
+
+.cart-suggestions h2 {
+  margin-bottom: 1rem;
+  font-size: 1.75rem;
+}
+
 .cart-empty {
   display: grid;
   justify-items: center;
@@ -151,9 +161,14 @@
 
   .cart-columns {
     grid-template-columns: minmax(0, 1fr) 26.25rem;
-    grid-template-areas: "lines summary";
+    grid-template-areas: "lines summary" "suggestions summary";
+    grid-template-rows: auto 1fr;
     align-items: start;
     column-gap: 3.5rem;
   }
-}
+
+  .cart-suggestions .product-carousel {
+    grid-auto-columns: calc((100% - 2 * 1.25rem) / 3);
+    gap: 1.25rem;
+  }
 }

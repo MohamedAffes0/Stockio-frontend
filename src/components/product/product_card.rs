@@ -9,7 +9,7 @@ pub fn ProductCard(
     #[prop(optional)] already_bought: bool,
     /// Why the product is suggested, written above its brand.
     #[prop(optional_no_strip)]
-    reason: Option<&'static str>,
+    reason: Option<String>,
 ) -> impl IntoView {
     let href = format!("/produits/{}", product.id);
     let image = product.images.first().cloned();

@@ -2,6 +2,7 @@
 
 mod line;
 mod shipping_progress;
+mod suggestions;
 mod summary;
 mod totals;
 
@@ -11,7 +12,10 @@ use futures_util::future::join_all;
 use leptos::prelude::*;
 use leptos_router::{NavigateOptions, hooks::use_navigate};
 
-use self::{line::Line, shipping_progress::ShippingProgress, summary::Summary, totals::totals};
+use self::{
+    line::Line, shipping_progress::ShippingProgress, suggestions::CartSuggestions,
+    summary::Summary, totals::totals,
+};
 use crate::{
     api,
     components::ui::{
@@ -181,6 +185,7 @@ fn FilledCart() -> impl IntoView {
                         "Les articles ne sont réservés qu'une fois la commande passée."
                     </p>
                 </div>
+                <CartSuggestions ids=ids />
                 <Summary amounts=amounts coupon=coupon />
             </div>
         </div>
