@@ -19,7 +19,7 @@ use crate::{
         icon::Icon,
         status_message::StatusMessage,
     },
-    data::{session::Session, shopper::Shopper},
+    data::{models::Coupon, session::Session, shopper::Shopper},
     format,
 };
 
@@ -106,10 +106,11 @@ fn EmptyCart() -> impl IntoView {
 fn FilledCart() -> impl IntoView {
     let shopper = expect_context::<Shopper>();
     let shipping = LocalResource::new(api::shipping::terms);
+    let coupon = RwSignal::new(None::<Coupon>);
     let amounts = Memo::new(move |_| {
         let terms = shipping.get().and_then(Result::ok);
         let cart = shopper.cart.get()?;
-        let totals = totals(&cart, terms.as_ref())?;
+        let totals = totals(&cart, coupon.get().as_ref(), terms.as_ref())?;
         Some((cart.available_units(), totals))
     });
 
@@ -180,7 +181,7 @@ fn FilledCart() -> impl IntoView {
                         "Les articles ne sont réservés qu'une fois la commande passée."
                     </p>
                 </div>
-                <Summary amounts=amounts />
+                <Summary amounts=amounts coupon=coupon />
             </div>
         </div>
     }

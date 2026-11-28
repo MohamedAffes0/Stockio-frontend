@@ -1,16 +1,26 @@
-//! Amounts and the way to the order.
+//! Coupon, amounts and the way to the order.
+
+mod coupon;
 
 use leptos::prelude::*;
 
+use self::coupon::CouponField;
 use super::totals::Totals;
-use crate::{components::ui::icon::Icon, data::shopper::Shopper, format};
+use crate::{
+    components::ui::icon::Icon,
+    data::{models::Coupon, shopper::Shopper},
+    format,
+};
 
 fn price(millimes: i64) -> String {
     format::price(&format::amount(millimes))
 }
 
 #[component]
-pub fn Summary(amounts: Memo<Option<(u64, Totals)>>) -> impl IntoView {
+pub fn Summary(
+    amounts: Memo<Option<(u64, Totals)>>,
+    coupon: RwSignal<Option<Coupon>>,
+) -> impl IntoView {
     let shopper = expect_context::<Shopper>();
     let destination = move || match shopper
         .profile
@@ -27,6 +37,18 @@ pub fn Summary(amounts: Memo<Option<(u64, Totals)>>) -> impl IntoView {
                 .is_none_or(|cart| cart.items.iter().any(|item| !item.available))
         })
     };
+    // Only a coupon that applies goes on with the order.
+    let order = move || {
+        let applied = amounts.with(|amounts| {
+            amounts
+                .as_ref()
+                .is_some_and(|(_, totals)| totals.coupon.is_some())
+        });
+        match coupon.get().filter(|_| applied) {
+            Some(coupon) => format!("/commande?coupon={}", coupon.code),
+            None => "/commande".to_owned(),
+        }
+    };
     let read = move |value: fn(&Totals) -> Option<i64>| {
         amounts.with(|amounts| amounts.as_ref().and_then(|(_, totals)| value(totals)))
     };
@@ -35,6 +57,7 @@ pub fn Summary(amounts: Memo<Option<(u64, Totals)>>) -> impl IntoView {
     view! {
         <section class="cart-summary" aria-labelledby="summary-title">
             <h2 id="summary-title">"Récapitulatif"</h2>
+            <CouponField amounts=amounts coupon=coupon />
             <dl>
                 <div>
                     <dt>"Articles (" {units} ")"</dt>
@@ -46,6 +69,15 @@ pub fn Summary(amounts: Memo<Option<(u64, Totals)>>) -> impl IntoView {
                         {move || match read(|t| Some(t.promotions)) {
                             Some(0) | None => "—".to_owned(),
                             Some(amount) => format!("−{}", price(amount)),
+                        }}
+                    </dd>
+                </div>
+                <div class="cart-discount cart-coupon-line">
+                    <dt>"Coupon"</dt>
+                    <dd>
+                        {move || match read(|t| t.coupon) {
+                            Some(amount) => format!("−{}", price(amount)),
+                            None => "—".to_owned(),
                         }}
                     </dd>
                 </div>
@@ -76,7 +108,7 @@ pub fn Summary(amounts: Memo<Option<(u64, Totals)>>) -> impl IntoView {
                     }
                     false => {
                         view! {
-                            <a class="button button-primary" href="/commande">
+                            <a class="button button-primary" href=order>
                                 "Passer la commande"
                                 <Icon name="arrow-right" />
                             </a>

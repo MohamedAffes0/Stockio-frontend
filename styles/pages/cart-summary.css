@@ -1,4 +1,4 @@
-/* Cart: amounts and the order button. Small screens first. */
+/* Cart: coupon, amounts and the order button. Small screens first. */
 .cart-summary {
   grid-area: summary;
 }
@@ -8,6 +8,46 @@
   font-family: var(--font-text);
   font-size: 1.25rem;
   font-weight: 700;
+}
+
+.cart-coupon {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.4rem 0.5rem;
+}
+
+.cart-coupon label {
+  grid-column: 1 / -1;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.cart-coupon input {
+  min-width: 0;
+  min-height: 3.25rem;
+  padding-inline: 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  text-transform: uppercase;
+}
+
+.cart-coupon input.invalid {
+  border-color: var(--red);
+}
+
+.cart-coupon button {
+  min-height: 3.25rem;
+}
+
+.cart-coupon p {
+  grid-column: 1;
+  color: var(--red);
+  font-size: 0.8125rem;
+}
+
+.cart-coupon p.cart-coupon-ok {
+  color: var(--green);
 }
 
 .cart-summary dl {
@@ -63,6 +103,10 @@
     height: 1px;
     overflow: hidden;
     clip-path: inset(50%);
+  }
+
+  .cart-coupon-line {
+    display: none !important;
   }
 
   .cart-checkout {
