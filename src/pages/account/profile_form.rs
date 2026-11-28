@@ -1,6 +1,7 @@
 use leptos::{ev::SubmitEvent, prelude::*};
 
-use super::{interests::Interests, saving::Saving, suggestions_switch::SuggestionsSwitch};
+use super::{interests::Interests, suggestions_switch::SuggestionsSwitch};
+use crate::data::saving::Saving;
 use crate::{
     api,
     components::ui::{form_notice::FormNotice, select_field::SelectField, text_field::TextField},

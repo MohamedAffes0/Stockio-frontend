@@ -10,6 +10,7 @@ pub mod profile;
 pub mod promotions;
 pub mod recommendations;
 pub mod register;
+pub mod save;
 pub mod tokens;
 
 pub use client::ApiError;

@@ -1,8 +1,9 @@
-//! The state shared by the forms of the account while they save.
+//! The state of a form or a button while it saves.
 
 use leptos::{prelude::*, task::spawn_local};
 
-use crate::{api::profile::SaveError, components::ui::form_notice::Notice, data::session::Session};
+use super::session::Session;
+use crate::{api::save::SaveError, components::ui::form_notice::Notice};
 
 #[derive(Clone, Copy)]
 pub struct Saving {
