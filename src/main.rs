@@ -1,6 +1,11 @@
-use leptos::prelude::*;
+mod api;
+mod app;
+mod components;
+mod data;
+mod format;
+mod pages;
 
 fn main() {
     console_error_panic_hook::set_once();
-    mount_to_body(|| view! { <h1>"Hello, world!"</h1> });
+    leptos::mount::mount_to_body(app::App);
 }
