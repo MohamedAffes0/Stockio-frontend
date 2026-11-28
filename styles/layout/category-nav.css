@@ -1,0 +1,44 @@
+/* Category links under the header, large screens only. */
+.category-nav {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .category-nav {
+    display: block;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    font-size: 0.8125rem;
+  }
+
+  .category-nav .container,
+  .category-nav ul,
+  .category-all {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+  }
+
+  .category-nav a {
+    display: inline-flex;
+    padding-block: 0.65rem;
+    white-space: nowrap;
+  }
+
+  .category-all {
+    gap: 0.5rem;
+    font-weight: 600;
+  }
+
+  .category-nav ul {
+    flex: 1;
+    min-width: 0;
+    overflow-x: auto;
+    color: var(--muted);
+  }
+
+  .category-promotions {
+    color: var(--red);
+    font-weight: 600;
+  }
+}

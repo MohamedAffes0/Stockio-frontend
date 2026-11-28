@@ -1,0 +1,22 @@
+/* Average rating of a product. */
+.rating {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.75rem;
+}
+
+.rating .icon {
+  color: #c8912b;
+  fill: currentColor;
+}
+
+.rating-count {
+  color: var(--muted);
+}
+
+@media (max-width: 639px) {
+  .rating-word {
+    display: none;
+  }
+}

@@ -1,0 +1,17 @@
+/* Price, with the former one during a promotion. */
+.price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.price strong {
+  font-size: 1rem;
+}
+
+.price del {
+  color: var(--muted);
+  font-size: 0.75rem;
+}

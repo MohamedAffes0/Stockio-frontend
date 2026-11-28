@@ -1,0 +1,24 @@
+/* Link and form buttons. */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding-inline: 1.25rem;
+  border: 1px solid transparent;
+  border-radius: 99px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.button-primary {
+  background: var(--green);
+  color: #fff;
+}
+
+.button-outline {
+  background: var(--surface);
+  border-color: var(--border);
+}
