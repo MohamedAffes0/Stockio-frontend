@@ -6,6 +6,7 @@ pub mod authorized;
 pub mod catalog;
 mod client;
 mod products;
+pub mod profile;
 pub mod promotions;
 pub mod recommendations;
 pub mod register;

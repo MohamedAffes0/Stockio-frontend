@@ -1,5 +1,6 @@
 //! One module per route.
 
+pub mod account;
 pub mod coming_soon;
 pub mod home;
 pub mod login;

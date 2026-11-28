@@ -59,6 +59,14 @@ pub(super) async fn fetch(path: &str) -> Result<Option<Response>, gloo_net::Erro
     send(|token| with_token(Request::get(&format!("{BASE}{path}")), token).build()).await
 }
 
+/// The raw answer to a `PUT` of a JSON body.
+pub(super) async fn put<B: Serialize>(
+    path: &str,
+    body: &B,
+) -> Result<Option<Response>, gloo_net::Error> {
+    send(|token| with_token(Request::put(&format!("{BASE}{path}")), token).json(body)).await
+}
+
 /// Reads JSON as the connected user.
 pub async fn get<T: DeserializeOwned>(path: &str) -> Result<T, ApiError> {
     let result = match fetch(path).await? {

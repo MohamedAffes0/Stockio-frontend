@@ -23,7 +23,8 @@
   font-size: 0.75rem;
 }
 
-.form-error {
+.form-error,
+.form-success {
   display: flex;
   align-items: center;
   gap: 0.75rem;
@@ -32,4 +33,9 @@
   background: #f7e3dc;
   color: var(--red);
   font-size: 0.8125rem;
+}
+
+.form-success {
+  background: var(--green-soft);
+  color: var(--green-dark);
 }

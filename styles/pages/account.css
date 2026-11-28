@@ -1,0 +1,58 @@
+/* Account: one card per form, in a narrow column. */
+.account {
+  display: grid;
+  gap: 1rem;
+  max-width: 52rem;
+}
+
+.account-title h1 {
+  font-size: 2rem;
+}
+
+.account-title p {
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.account-card {
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-large);
+  background: var(--surface);
+}
+
+.account-card h2 {
+  font-size: 1.5rem;
+}
+
+.account-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.account-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 1rem;
+}
+
+.account-form .button {
+  justify-self: stretch;
+}
+
+.account-logout {
+  justify-self: center;
+}
+
+@media (min-width: 640px) {
+  .account-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .account-form .button {
+    justify-self: start;
+  }
+}

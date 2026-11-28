@@ -42,7 +42,10 @@ pub struct Recommendation {
 
 #[derive(Clone, Deserialize)]
 pub struct User {
+    pub id: i64,
+    pub email: String,
     pub full_name: String,
+    pub phone: Option<String>,
     /// `client`, `admin` or `carrier`.
     pub role: String,
 }
