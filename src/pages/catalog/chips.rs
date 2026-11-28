@@ -22,6 +22,12 @@ pub fn CategoryChips(filter: Memo<Filter>) -> impl IntoView {
                         "Tout"
                     </a>
                 </li>
+                <li>
+                    // The category menu, which holds this link, is for large screens.
+                    <a class="chip-promotions" href="/promotions">
+                        "Promotions"
+                    </a>
+                </li>
                 {move || {
                     Categories::names()
                         .into_iter()

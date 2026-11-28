@@ -8,7 +8,7 @@ use leptos_router::hooks::use_navigate;
 use crate::{
     api,
     components::ui::icon::Icon,
-    data::{saving::Saving, session::Session},
+    data::{saving::Saving, session::Session, shopper::Shopper},
 };
 
 /// How long the result stays on the card.
@@ -28,12 +28,20 @@ fn refused(status: u16) -> Option<&'static str> {
 pub fn AddButton(product_id: i64, name: String, in_stock: bool) -> impl IntoView {
     let session = expect_context::<Session>();
     let saving = Saving::new();
+    let shopper = expect_context::<Shopper>();
     let navigate = use_navigate();
     let label = StoredValue::new(format!("Ajouter {name} au panier"));
     let added = move || matches!(saving.notice.get(), Some(Ok(_)));
     let add = move |_| match session.user.get_untracked() {
         None => navigate("/connexion", Default::default()),
-        Some(_) => saving.run(api::cart::add(product_id, 1), "Ajouté au panier", refused),
+        Some(_) => {
+            let task = async move {
+                api::cart::add(product_id, 1).await?;
+                shopper.cart_changed();
+                Ok(())
+            };
+            saving.run(task, "Ajouté au panier", refused);
+        }
     };
 
     Effect::new(move |_| {

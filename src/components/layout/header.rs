@@ -1,6 +1,9 @@
 use leptos::prelude::*;
 
-use super::{account::Account, logo::Logo, search_bar::SearchBar};
+use super::{
+    account::Account, cart_link::CartLink, delivery_place::DeliveryPlace, logo::Logo,
+    search_bar::SearchBar,
+};
 
 #[component]
 pub fn Header() -> impl IntoView {
@@ -9,7 +12,9 @@ pub fn Header() -> impl IntoView {
             <div class="container header-row">
                 <Logo />
                 <SearchBar />
+                <DeliveryPlace />
                 <Account />
+                <CartLink />
             </div>
         </header>
     }

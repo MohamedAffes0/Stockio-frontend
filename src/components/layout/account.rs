@@ -29,7 +29,10 @@ pub fn Account() -> impl IntoView {
                     view! {
                         <a class="header-account" href="/compte" aria-label="Mon compte">
                             <Icon name="user" />
-                            <strong>"Bonjour, " {first_name}</strong>
+                            <span class="header-lines">
+                                <small>"Bonjour, " {first_name}</small>
+                                <strong>"Mon compte"</strong>
+                            </span>
                         </a>
                         <button
                             type="button"
