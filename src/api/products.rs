@@ -1,4 +1,4 @@
-//! One product and its rating.
+//! Products and their ratings.
 
 use serde::Deserialize;
 
@@ -7,6 +7,11 @@ use crate::data::models::{Product, Rating};
 
 pub async fn find(id: i64) -> Result<Product, ApiError> {
     client::get(&format!("/products/{id}")).await
+}
+
+/// `None` if the product does not exist or is not sold any more.
+pub async fn find_optional(id: i64) -> Result<Option<Product>, ApiError> {
+    client::get_optional(&format!("/products/{id}")).await
 }
 
 #[derive(Deserialize)]

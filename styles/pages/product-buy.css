@@ -1,0 +1,59 @@
+/* Delivery terms and characteristics of a product. */
+.promises {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.promises li {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.875rem 1.25rem;
+}
+
+.promises li + li {
+  border-top: 1px solid var(--border);
+}
+
+.promises .icon {
+  color: var(--green);
+}
+
+.promises strong,
+.promises span {
+  display: block;
+  font-size: 0.8125rem;
+}
+
+.promises strong {
+  font-weight: 600;
+}
+
+.promises span {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.specs h2 {
+  margin-top: 0.5rem;
+  font-family: var(--font-text);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.specs dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.specs dt {
+  color: var(--muted);
+}
+
+.specs dd {
+  text-align: right;
+}

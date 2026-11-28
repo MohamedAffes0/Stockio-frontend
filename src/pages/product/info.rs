@@ -1,0 +1,42 @@
+//! Right column: name, price, stock, purchase and details of the product.
+
+use leptos::prelude::*;
+
+use super::{promises::Promises, specs::Specs};
+use crate::{components::product::price::Price, data::models::Product, format};
+
+#[component]
+pub fn ProductInfo(product: Product, category: Signal<Option<String>>) -> impl IntoView {
+    let sku = format!("Réf. {}", product.sku);
+    let promotion = product.promo_percent.as_deref().map(|percent| {
+        let end = product
+            .promo_ends_at
+            .as_deref()
+            .map(|date| format!(" jusqu'au {}", format::day_month(date)));
+        format!("−{}{}", format::percent(percent), end.unwrap_or_default())
+    });
+    let (stock, class) = match product.in_stock {
+        true => ("En stock", "stock-state available"),
+        false => ("Rupture de stock", "stock-state"),
+    };
+    let details = product.clone();
+
+    view! {
+        <div class="product-info">
+            <p class="product-brand">{product.brand}</p>
+            <h1>{product.name}</h1>
+            <div class="product-meta">
+                <span>{sku}</span>
+            </div>
+            <Price unit_price=product.unit_price promo_price=product.promo_price />
+            {promotion.map(|text| view! { <p class="product-promotion">{text}</p> })}
+            <p class=class>{stock}</p>
+            {product
+                .description
+                .filter(|text| !text.trim().is_empty())
+                .map(|text| view! { <p class="product-description">{text}</p> })}
+            <Promises />
+            <Specs product=details category=category />
+        </div>
+    }
+}
