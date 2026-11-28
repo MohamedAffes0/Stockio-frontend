@@ -30,7 +30,7 @@
 }
 
 @media (max-width: 639px) {
-  body {
+  body:has(.bottom-nav) {
     padding-bottom: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom));
   }
 }

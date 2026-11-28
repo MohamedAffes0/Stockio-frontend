@@ -12,7 +12,16 @@
   padding-block: 0.75rem;
 }
 
+.header-accounts {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
 .header-account {
+  border: 0;
+  padding: 0;
+  background: none;
   display: flex;
   align-items: center;
   justify-content: center;
