@@ -9,8 +9,8 @@ use super::{
 #[component]
 pub fn SiteLayout(children: Children) -> impl IntoView {
     let path = use_location().pathname;
-    // The login page stands alone, without the header and the menus.
-    let framed = move || path.get() != "/connexion";
+    // The login and signup pages stand alone, without the header and the menus.
+    let framed = move || !matches!(path.get().as_str(), "/connexion" | "/inscription");
 
     view! {
         <a class="skip-link" href="#content">

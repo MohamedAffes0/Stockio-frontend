@@ -7,6 +7,7 @@ mod client;
 mod products;
 pub mod promotions;
 pub mod recommendations;
+pub mod register;
 pub mod tokens;
 
 pub use client::ApiError;

@@ -2,8 +2,8 @@
 
 Interface web de Stockio, écrite en Rust avec [Leptos](https://leptos.dev/) 0.8 (rendu côté
 client) et servie par [Trunk](https://trunkrs.dev/). La page d'accueil lit les routes
-publiques du backend, et la page `/connexion` ouvre une session. Un client connecté y voit en plus
-sa livraison en cours et son coupon, s'il en a. L'inscription n'existe pas encore.
+publiques du backend ; les pages `/connexion` et `/inscription` ouvrent une session. Un client
+connecté y voit en plus des suggestions personnelles, sa livraison en cours et son coupon, s'il en a.
 
 Les jetons sont gardés dans le `localStorage` du navigateur : la session survit à un rechargement,
 mais un script injecté dans la page pourrait les lire.
@@ -50,7 +50,8 @@ dernier pour ajuster les composants communs.
 - Photo d'accueil : `public/images/hero.webp` (`PHOTO` dans `src/pages/home/hero.rs`), tirée de
   [rawpixel](https://www.rawpixel.com/image/5909612/image-background-public-domain-kitchen),
   domaine public (CC0).
-- Photo de la connexion : `public/images/login.webp`, image fournie par l'équipe. Les images des produits et les icônes viennent du backend.
+- Photo de la connexion : `public/images/login.webp`, image fournie par l'équipe ; celle de
+  l'inscription, `public/images/register.webp`, aussi. Les images des produits et les icônes viennent du backend.
 
 ## Vérifier
 
