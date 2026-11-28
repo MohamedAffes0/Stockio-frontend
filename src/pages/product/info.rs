@@ -2,7 +2,7 @@
 
 use leptos::prelude::*;
 
-use super::{promises::Promises, specs::Specs};
+use super::{add_to_cart::AddToCart, promises::Promises, specs::Specs};
 use crate::{components::product::price::Price, data::models::Product, format};
 
 #[component]
@@ -19,6 +19,7 @@ pub fn ProductInfo(product: Product, category: Signal<Option<String>>) -> impl I
         true => ("En stock", "stock-state available"),
         false => ("Rupture de stock", "stock-state"),
     };
+    let purchase = product.clone();
     let details = product.clone();
 
     view! {
@@ -35,6 +36,7 @@ pub fn ProductInfo(product: Product, category: Signal<Option<String>>) -> impl I
                 .description
                 .filter(|text| !text.trim().is_empty())
                 .map(|text| view! { <p class="product-description">{text}</p> })}
+            <AddToCart product=purchase />
             <Promises />
             <Specs product=details category=category />
         </div>

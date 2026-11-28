@@ -3,6 +3,7 @@
 pub mod account;
 pub mod auth;
 pub mod authorized;
+pub mod cart;
 pub mod catalog;
 mod client;
 pub mod products;

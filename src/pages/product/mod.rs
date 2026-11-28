@@ -1,5 +1,6 @@
 //! `/produits/{id}`.
 
+mod add_to_cart;
 mod breadcrumb;
 mod gallery;
 mod info;

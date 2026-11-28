@@ -1,4 +1,42 @@
-/* Delivery terms and characteristics of a product. */
+/* Purchase, delivery terms and characteristics of a product. */
+.add-to-cart {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.add-to-cart > .button,
+.product-info > .button {
+  flex: 1;
+  min-height: 3.25rem;
+}
+
+.add-to-cart > .button {
+  white-space: normal;
+}
+
+.quantity {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: 99px;
+  background: var(--surface);
+}
+
+.quantity button {
+  width: 2.5rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  font-size: 1.25rem;
+}
+
+.quantity output {
+  min-width: 1.5rem;
+  text-align: center;
+  font-weight: 600;
+}
+
 .promises {
   border: 1px solid var(--border);
   border-radius: var(--radius);
