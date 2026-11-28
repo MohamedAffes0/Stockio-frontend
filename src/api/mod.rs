@@ -1,10 +1,12 @@
-//! Calls to the public routes of the backend.
+//! Calls to the backend.
 
+pub mod auth;
 pub mod catalog;
 mod client;
 mod products;
 pub mod promotions;
 pub mod recommendations;
+pub mod tokens;
 
 pub use client::ApiError;
 
