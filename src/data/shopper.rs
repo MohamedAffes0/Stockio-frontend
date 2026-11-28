@@ -1,4 +1,5 @@
-//! Cart and place of delivery of a connected client.
+//! Cart and place of delivery of a connected client, for the header and the
+//! cart page.
 
 use leptos::{prelude::*, task::spawn_local};
 
@@ -10,10 +11,14 @@ use crate::api;
 pub struct Shopper {
     /// `None` for other accounts, visitors, and while loading.
     pub cart: RwSignal<Option<Cart>>,
+    /// The cart could not be read.
+    pub cart_failed: RwSignal<bool>,
     /// Same as `cart`.
     pub profile: Signal<Option<ClientProfile>>,
     cart_version: RwSignal<u32>,
     profile_version: RwSignal<u32>,
+    /// Raised by every change, so that a late answer does not undo a newer one.
+    cart_generation: StoredValue<u32>,
 }
 
 impl Shopper {
@@ -22,8 +27,8 @@ impl Shopper {
         let is_client =
             Memo::new(move |_| session.user.get().is_some_and(|user| user.role == "client"));
         let cart = RwSignal::new(None);
+        let cart_failed = RwSignal::new(false);
         let cart_version = RwSignal::new(0);
-        // So that a late answer does not undo a newer one.
         let cart_generation = StoredValue::new(0_u32);
         Effect::new(move |_| {
             cart_version.track();
@@ -39,6 +44,7 @@ impl Shopper {
                 if cart_generation.get_value() != asked {
                     return;
                 }
+                cart_failed.set(result.is_err());
                 if let Ok(read) = result {
                     cart.set(Some(read));
                 }
@@ -58,15 +64,25 @@ impl Shopper {
         });
         Self {
             cart,
+            cart_failed,
             profile: Signal::derive(move || profile.get().flatten().filter(|_| is_client.get())),
             cart_version,
             profile_version,
+            cart_generation,
         }
     }
 
     /// Reads the cart again.
     pub fn cart_changed(self) {
         self.cart_version.try_update(|version| *version += 1);
+    }
+
+    /// Takes the cart that a change returned.
+    pub fn set_cart(self, cart: Cart) {
+        self.cart_generation
+            .update_value(|generation| *generation += 1);
+        self.cart_failed.set(false);
+        self.cart.set(Some(cart));
     }
 
     pub fn profile_changed(self) {

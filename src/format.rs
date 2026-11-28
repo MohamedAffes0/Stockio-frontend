@@ -22,30 +22,50 @@ pub fn price(amount: &str) -> String {
     format!("{units},{millimes:0<3} TND")
 }
 
+fn counted(count: u64, word: &str) -> String {
+    let plural = if count > 1 { "s" } else { "" };
+    format!("{count} {word}{plural}")
+}
+
 /// `1 produit`, `755 produits`.
 pub fn products(count: u64) -> String {
-    let plural = if count > 1 { "s" } else { "" };
-    format!("{count} produit{plural}")
+    counted(count, "produit")
+}
+
+/// `1 article`, `3 articles`.
+pub fn articles(count: u64) -> String {
+    counted(count, "article")
 }
 
 /// Thousandths of `"4.95"`: 4950. `None` if it is not an amount.
-fn thousandths(amount: &str) -> Option<i64> {
+pub fn thousandths(amount: &str) -> Option<i64> {
     let (units, decimals) = amount.split_once('.').unwrap_or((amount, ""));
     let decimals = format!("{decimals:0<3}");
     Some(units.parse::<i64>().ok()? * 1000 + decimals.get(..3)?.parse::<i64>().ok()?)
+}
+
+/// 4950 becomes `"4.950"`.
+pub fn amount(millimes: i64) -> String {
+    format!("{}.{:03}", millimes / 1000, millimes % 1000)
+}
+
+/// A percentage of an amount in millimes, rounded to the millime as the backend
+/// does. `None` if the percentage cannot be read.
+pub fn percent_of(millimes: i64, percent: &str) -> Option<i64> {
+    // A percentage has two decimals at most: in hundredths of percent.
+    let hundredths = thousandths(percent)? / 10;
+    Some((millimes * hundredths + 5_000) / 10_000)
 }
 
 /// Amount of a line of the cart, computed as the backend does: the discount of
 /// the whole line is rounded to the millime.
 pub fn line_total(unit_price: &str, promo_percent: Option<&str>, units: i32) -> Option<String> {
     let gross = thousandths(unit_price)? * i64::from(units);
-    // A percentage has two decimals at most: in hundredths of percent.
-    let percent = match promo_percent {
-        Some(value) => thousandths(value)? / 10,
+    let discount = match promo_percent {
+        Some(percent) => percent_of(gross, percent)?,
         None => 0,
     };
-    let net = gross - (gross * percent + 5_000) / 10_000;
-    Some(format!("{}.{:03}", net / 1000, net % 1000))
+    Some(amount(gross - discount))
 }
 
 /// `"20.00"` becomes `"20 %"`, `"7.50"` becomes `"7,5 %"`.

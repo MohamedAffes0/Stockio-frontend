@@ -16,6 +16,10 @@ texte. Le « + » d'une carte ajoute une unité au panier d'un client.
 Sur grand écran, l'en-tête montre à un client le lieu de livraison de son profil et son panier
 (nombre d'articles et montant).
 
+La page `/panier` (clients) change les quantités ou retire des produits, montre ce qui manque pour
+la livraison offerte et calcule le total comme le backend. La commande elle-même n'a pas encore sa
+page.
+
 La page `/promotions` liste les produits qui ont une promotion en cours, la plus forte remise en
 premier, avec son dernier jour.
 

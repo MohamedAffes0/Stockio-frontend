@@ -24,6 +24,12 @@ pub async fn set_quantity(product_id: i64, quantity: i32) -> Result<Cart, SaveEr
     Ok(response.json().await?)
 }
 
+/// The backend answers without the cart: read it again afterwards.
+pub async fn remove(product_id: i64) -> Result<(), SaveError> {
+    save::delete(&format!("/cart/items/{product_id}")).await?;
+    Ok(())
+}
+
 /// Adds units to those already in the cart: the backend only sets a quantity.
 pub async fn add(product_id: i64, units: i32) -> Result<(), SaveError> {
     let response = save::accepted(authorized::fetch("/cart").await?)?;
