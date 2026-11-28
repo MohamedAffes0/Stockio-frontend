@@ -3,10 +3,19 @@
 use leptos::prelude::*;
 
 use super::{add_to_cart::AddToCart, promises::Promises, specs::Specs};
-use crate::{components::product::price::Price, data::models::Product, format};
+use crate::{
+    api::Remote,
+    components::product::{price::Price, rating::FiveStars},
+    data::models::{Product, Reviews},
+    format,
+};
 
 #[component]
-pub fn ProductInfo(product: Product, category: Signal<Option<String>>) -> impl IntoView {
+pub fn ProductInfo(
+    product: Product,
+    category: Signal<Option<String>>,
+    reviews: Remote<Reviews>,
+) -> impl IntoView {
     let sku = format!("Réf. {}", product.sku);
     let promotion = product.promo_percent.as_deref().map(|percent| {
         let end = product
@@ -27,6 +36,21 @@ pub fn ProductInfo(product: Product, category: Signal<Option<String>>) -> impl I
             <p class="product-brand">{product.brand}</p>
             <h1>{product.name}</h1>
             <div class="product-meta">
+                {move || {
+                    let reviews = reviews.get()?.ok()?;
+                    let average = reviews.average?;
+                    let figure = format!("{average:.1}").replace('.', ",");
+                    let notes = if reviews.total < 2 { "note" } else { "notes" };
+                    Some(
+                        view! {
+                            <a href="#avis">
+                                <FiveStars average=average />
+                                <strong>{figure}</strong>
+                                <span>"· " {reviews.total} " " {notes}</span>
+                            </a>
+                        },
+                    )
+                }}
                 <span>{sku}</span>
             </div>
             <Price unit_price=product.unit_price promo_price=product.promo_price />

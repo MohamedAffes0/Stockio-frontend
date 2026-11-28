@@ -11,6 +11,7 @@ pub mod profile;
 pub mod promotions;
 pub mod recommendations;
 pub mod register;
+pub mod reviews;
 pub mod save;
 pub mod shipping;
 pub mod tokens;

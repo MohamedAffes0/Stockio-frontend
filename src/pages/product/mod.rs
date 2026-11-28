@@ -5,17 +5,22 @@ mod breadcrumb;
 mod gallery;
 mod info;
 mod promises;
+mod rate;
+mod ratings;
 mod specs;
 mod suggestions;
 
 use leptos::prelude::*;
 use leptos_router::hooks::use_params_map;
 
-use self::{breadcrumb::Breadcrumb, gallery::Gallery, info::ProductInfo, suggestions::Suggestions};
+use self::{
+    breadcrumb::Breadcrumb, gallery::Gallery, info::ProductInfo, ratings::RatingsSection,
+    suggestions::Suggestions,
+};
 use crate::{
     api,
     components::ui::status_message::StatusMessage,
-    data::{categories::Categories, models::Product},
+    data::{categories::Categories, models::Product, session::Session},
 };
 
 const NOT_FOUND: &str = "Ce produit n'existe pas ou n'est plus en vente.";
@@ -73,14 +78,26 @@ fn ProductView(product: Product) -> impl IntoView {
             .find(|category| category.id == category_id)?;
         Some(found.name)
     });
+    // Raised after a rating, to read the ratings again.
+    let version = RwSignal::new(0_u32);
+    let session = expect_context::<Session>();
+    let is_client =
+        Memo::new(move |_| session.user.get().is_some_and(|user| user.role == "client"));
+    // Reloaded on login and logout.
+    let reviews = LocalResource::new(move || {
+        version.track();
+        api::reviews::list(id, is_client.get())
+    });
+
     view! {
         <div class="container section">
             <Breadcrumb category=category name=product.name.clone() />
             <div class="product-page">
                 <Gallery images=product.images.clone() name=product.name.clone() />
-                <ProductInfo product=product category=category />
+                <ProductInfo product=product category=category reviews=reviews />
             </div>
         </div>
         <Suggestions except=id />
+        <RatingsSection product_id=id reviews=reviews version=version />
     }
 }

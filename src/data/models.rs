@@ -78,6 +78,17 @@ pub struct Order {
 }
 
 #[derive(Clone, Deserialize)]
+pub struct Reviews {
+    /// `None` without any rating.
+    pub average: Option<f64>,
+    pub total: u32,
+    /// Number of ratings of 1, 2, 3, 4 and 5, in this order.
+    pub distribution: [u32; 5],
+    /// Rating given by the connected client, if any.
+    pub own_rating: Option<u8>,
+}
+
+#[derive(Clone, Deserialize)]
 pub struct Shipping {
     pub fee: String,
     /// Shipping is free from this amount.

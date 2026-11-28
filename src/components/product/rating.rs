@@ -15,3 +15,22 @@ pub fn Stars(rating: Rating) -> impl IntoView {
         </p>
     }
 }
+
+/// Five stars, filled up to the rounded average. Decorative: write the figure
+/// next to it.
+#[component]
+pub fn FiveStars(average: f64) -> impl IntoView {
+    view! {
+        <span class="five-stars" aria-hidden="true">
+            {(1..=5)
+                .map(|star| {
+                    view! {
+                        <span class:filled={f64::from(star) <= average.round()}>
+                            <Icon name="star" />
+                        </span>
+                    }
+                })
+                .collect_view()}
+        </span>
+    }
+}
