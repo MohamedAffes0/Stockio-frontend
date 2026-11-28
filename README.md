@@ -5,6 +5,10 @@ client) et servie par [Trunk](https://trunkrs.dev/). La page d'accueil lit les r
 publiques du backend ; les pages `/connexion` et `/inscription` ouvrent une session. Un client
 connecté y voit en plus des suggestions personnelles, sa livraison en cours et son coupon, s'il en a.
 
+La page `/compte` (réservée aux comptes connectés) modifie le nom, l'e-mail, le téléphone et le
+mot de passe. Un client y complète aussi son profil, facultatif, et son accord pour les
+suggestions. Un visiteur est renvoyé à la connexion.
+
 Les jetons sont gardés dans le `localStorage` du navigateur : la session survit à un rechargement,
 mais un script injecté dans la page pourrait les lire.
 

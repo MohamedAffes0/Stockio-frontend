@@ -5,6 +5,7 @@ use serde::Deserialize;
 
 #[derive(Clone, Deserialize)]
 pub struct Category {
+    pub id: i32,
     pub name: String,
     /// URL of the SVG file uploaded by an admin.
     pub icon: Option<String>,
@@ -42,7 +43,10 @@ pub struct Recommendation {
 
 #[derive(Clone, Deserialize)]
 pub struct User {
+    pub id: i64,
+    pub email: String,
     pub full_name: String,
+    pub phone: Option<String>,
     /// `client`, `admin` or `carrier`.
     pub role: String,
 }

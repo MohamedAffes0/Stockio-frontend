@@ -1,8 +1,8 @@
-//! The coupon and the delivery of the connected client.
+//! The orders, coupons and delivery of the connected client.
 
 use serde::{Deserialize, de::DeserializeOwned};
 
-use super::{ApiError, auth};
+use super::{ApiError, authorized};
 use crate::data::models::{Coupon, Delivery, Order};
 
 #[derive(Deserialize)]
@@ -11,8 +11,27 @@ struct List<T> {
 }
 
 async fn first<T: DeserializeOwned>(path: &str) -> Result<Option<T>, ApiError> {
-    let list: List<T> = auth::get(path).await?;
+    let list: List<T> = authorized::get(path).await?;
     Ok(list.items.into_iter().next())
+}
+
+#[derive(Deserialize)]
+struct Total {
+    total: u64,
+}
+
+async fn total(path: &str) -> Result<u64, ApiError> {
+    Ok(authorized::get::<Total>(path).await?.total)
+}
+
+/// Every order of the client, whatever its status.
+pub async fn order_count() -> Result<u64, ApiError> {
+    total("/orders?limit=1").await
+}
+
+/// Coupons the client can still use.
+pub async fn coupon_count() -> Result<u64, ApiError> {
+    total("/coupons?limit=1").await
 }
 
 /// A coupon the client can still use, if any.
@@ -31,6 +50,6 @@ pub async fn current_delivery() -> Result<Option<(Delivery, Order)>, ApiError> {
         return Ok(None);
     };
     let Delivery { order_id, .. } = delivery;
-    let order = auth::get(&format!("/orders/{order_id}")).await?;
+    let order = authorized::get(&format!("/orders/{order_id}")).await?;
     Ok(Some((delivery, order)))
 }

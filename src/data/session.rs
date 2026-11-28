@@ -10,6 +10,8 @@ use crate::api;
 pub struct Session {
     /// `None` for a visitor.
     pub user: RwSignal<Option<User>>,
+    /// `true` until the stored session has been read: a visitor is not yet sure.
+    pub restoring: RwSignal<bool>,
 }
 
 impl Session {
@@ -17,11 +19,13 @@ impl Session {
     pub fn restore() -> Self {
         let session = Self {
             user: RwSignal::new(None),
+            restoring: RwSignal::new(true),
         };
         spawn_local(async move {
             if let Some(user) = api::auth::current_user().await {
                 session.user.set(Some(user));
             }
+            session.restoring.set(false);
         });
         session
     }

@@ -42,6 +42,18 @@ pub fn day_month(date: &str) -> String {
     parsed().unwrap_or_else(|| date.to_owned())
 }
 
+/// `"Amira Mansouri"` becomes `"AM"`: first and last words.
+pub fn initials(name: &str) -> String {
+    let mut words = name.split_whitespace();
+    let first = words.next();
+    first
+        .into_iter()
+        .chain(words.next_back())
+        .filter_map(|word| word.chars().next())
+        .flat_map(char::to_uppercase)
+        .collect()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -58,6 +70,14 @@ mod tests {
         assert_eq!(percent("20.00"), "20 %");
         assert_eq!(percent("7.50"), "7,5 %");
         assert_eq!(percent("100"), "100 %");
+    }
+
+    #[test]
+    fn takes_the_initials_of_the_first_and_last_names() {
+        assert_eq!(initials("Amira Mansouri"), "AM");
+        assert_eq!(initials("amel ben ali"), "AA");
+        assert_eq!(initials("Élyès"), "É");
+        assert_eq!(initials("  "), "");
     }
 
     #[test]
