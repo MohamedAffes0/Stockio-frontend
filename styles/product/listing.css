@@ -1,0 +1,44 @@
+/* Long list of cards, read a page at a time. Small screens first. */
+.listing-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 0.75rem;
+}
+
+.load-more {
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+  margin-top: 2rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.load-more progress {
+  appearance: none;
+  width: 15rem;
+  height: 0.25rem;
+  overflow: hidden;
+  border: 0;
+  border-radius: 99px;
+  background: var(--border);
+}
+
+.load-more progress::-webkit-progress-bar {
+  background: var(--border);
+}
+
+.load-more progress::-webkit-progress-value {
+  background: var(--text);
+}
+
+.load-more progress::-moz-progress-bar {
+  background: var(--text);
+}
+
+@media (min-width: 640px) {
+  .listing-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.5rem 1.5rem;
+  }
+}

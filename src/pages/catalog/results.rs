@@ -4,7 +4,10 @@ use leptos::prelude::*;
 
 use super::listing::Listing;
 use crate::{
-    components::{product::product_card::ProductCard, ui::status_message::StatusMessage},
+    components::{
+        product::product_card::ProductCard,
+        ui::{load_more::LoadMore, status_message::StatusMessage},
+    },
     format,
 };
 
@@ -32,7 +35,7 @@ pub fn Results(
                     .get()
                     .map(|total| view! { <p class="catalog-count">{format::products(total)}</p> })
             }}
-            <ul class="catalog-grid">
+            <ul class="listing-grid">
                 <For
                     each=move || listing.items.get()
                     key=|product| product.id
@@ -54,20 +57,12 @@ pub fn Results(
                     view! { <StatusMessage text="Aucun produit ne correspond." /> }.into_any()
                 } else {
                     view! {
-                        <div class="catalog-more">
-                            <p>"Vous avez vu " {shown} " produits sur " {total}</p>
-                            <progress value=shown max=total aria-hidden="true"></progress>
-                            <Show when=move || { shown() < total() }>
-                                <button
-                                    type="button"
-                                    class="button button-outline"
-                                    disabled=move || listing.loading.get()
-                                    on:click=move |_| load()
-                                >
-                                    "Afficher plus de produits"
-                                </button>
-                            </Show>
-                        </div>
+                        <LoadMore
+                            shown=Signal::derive(shown)
+                            total=Signal::derive(total)
+                            loading=listing.loading
+                            on_more=move |_| load()
+                        />
                     }
                         .into_any()
                 }
