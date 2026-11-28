@@ -1,5 +1,6 @@
 //! Data read from the backend, and the session.
 
+pub mod cart;
 pub mod categories;
 pub mod links;
 pub mod models;
