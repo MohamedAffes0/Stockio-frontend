@@ -41,4 +41,28 @@ pub struct Recommendation {
 #[derive(Clone, Deserialize)]
 pub struct User {
     pub full_name: String,
+    /// `client`, `admin` or `carrier`.
+    pub role: String,
+}
+
+#[derive(Clone, Deserialize)]
+pub struct Coupon {
+    pub code: String,
+    pub discount_percent: String,
+    pub min_order_amount: String,
+    pub ends_at: String,
+}
+
+#[derive(Clone, Deserialize)]
+pub struct Delivery {
+    pub order_id: i64,
+    pub promised_at: Option<String>,
+}
+
+#[derive(Clone, Deserialize)]
+pub struct Order {
+    pub id: i64,
+    /// `pending`, `confirmed`, `shipped` or `delivered` while being delivered.
+    pub status: String,
+    pub total: String,
 }

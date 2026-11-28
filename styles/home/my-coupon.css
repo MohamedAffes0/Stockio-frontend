@@ -1,0 +1,32 @@
+/* Coupon of the client. */
+.coupon-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1.25rem;
+  border-radius: var(--radius-large);
+  background: var(--green);
+  color: #fff;
+}
+
+.coupon-code {
+  font-family: var(--font-title);
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+
+.coupon-terms {
+  font-size: 0.8125rem;
+}
+
+.coupon-banner .button {
+  color: var(--text);
+}
+
+@media (min-width: 640px) {
+  .coupon-banner {
+    padding: 2rem;
+  }
+}
