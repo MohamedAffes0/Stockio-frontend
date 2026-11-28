@@ -7,5 +7,6 @@ pub mod form_notice;
 pub mod icon;
 mod icon_paths;
 pub mod section_header;
+pub mod select_field;
 pub mod status_message;
 pub mod text_field;

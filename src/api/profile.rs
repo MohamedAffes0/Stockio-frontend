@@ -3,8 +3,8 @@
 use gloo_net::http::Response;
 use serde::Serialize;
 
-use super::authorized;
-use crate::data::models::User;
+use super::{ApiError, authorized};
+use crate::data::{models::User, profile::ClientProfile};
 
 #[derive(Debug, PartialEq)]
 pub enum SaveError {
@@ -55,5 +55,16 @@ pub struct PasswordChange {
 
 pub async fn change_password(user_id: i64, change: &PasswordChange) -> Result<(), SaveError> {
     put(&format!("/users/{user_id}/password"), change).await?;
+    Ok(())
+}
+
+/// The optional profile of a client.
+pub async fn client_profile() -> Result<ClientProfile, ApiError> {
+    authorized::get("/clients/me").await
+}
+
+/// The whole profile is replaced: send every field.
+pub async fn save_client_profile(profile: &ClientProfile) -> Result<(), SaveError> {
+    put("/clients/me", profile).await?;
     Ok(())
 }

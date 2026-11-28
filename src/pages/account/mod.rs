@@ -1,13 +1,17 @@
-//! `/compte`: personal information and password.
+//! `/compte`: personal information, profile, privacy and password.
 
 mod identity;
+mod interests;
 mod password;
+mod preferences;
+mod profile_form;
 mod saving;
+mod suggestions_switch;
 
 use leptos::prelude::*;
 use leptos_router::{NavigateOptions, hooks::use_navigate};
 
-use self::{identity::IdentityForm, password::PasswordForm};
+use self::{identity::IdentityForm, password::PasswordForm, preferences::Preferences};
 use crate::{
     components::ui::{icon::Icon, status_message::StatusMessage},
     data::session::Session,
@@ -28,18 +32,25 @@ pub fn AccountPage() -> impl IntoView {
         }
     });
     // Saving the information must not rebuild the forms: only follow who it is.
-    let account = Memo::new(move |_| session.user.get().map(|user| user.id));
+    let account = Memo::new(move |_| {
+        session
+            .user
+            .get()
+            .map(|user| (user.id, user.role == "client"))
+    });
 
     view! {
         {move || match account.get() {
-            Some(user_id) => view! { <AccountContent user_id=user_id /> }.into_any(),
+            Some((user_id, is_client)) => {
+                view! { <AccountContent user_id=user_id is_client=is_client /> }.into_any()
+            }
             None => view! { <StatusMessage text="Chargement de votre compte…" /> }.into_any(),
         }}
     }
 }
 
 #[component]
-fn AccountContent(user_id: i64) -> impl IntoView {
+fn AccountContent(user_id: i64, is_client: bool) -> impl IntoView {
     let session = expect_context::<Session>();
 
     view! {
@@ -49,6 +60,7 @@ fn AccountContent(user_id: i64) -> impl IntoView {
                 <p>{move || session.user.get().map(|user| user.email)}</p>
             </div>
             <IdentityForm user_id=user_id />
+            {is_client.then(|| view! { <Preferences /> })}
             <PasswordForm user_id=user_id />
             <button
                 type="button"

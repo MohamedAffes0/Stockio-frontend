@@ -5,6 +5,7 @@ use serde::Deserialize;
 
 #[derive(Clone, Deserialize)]
 pub struct Category {
+    pub id: i32,
     pub name: String,
     /// URL of the SVG file uploaded by an admin.
     pub icon: Option<String>,

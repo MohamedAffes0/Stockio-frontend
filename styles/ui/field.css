@@ -9,7 +9,8 @@
   font-weight: 600;
 }
 
-.field input {
+.field input,
+.field select {
   width: 100%;
   min-height: 3.25rem;
   padding-inline: 1rem;
