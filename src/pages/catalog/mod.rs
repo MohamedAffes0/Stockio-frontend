@@ -82,7 +82,7 @@ pub fn CatalogPage() -> impl IntoView {
 
     view! {
         <div class="catalog">
-            <MobileHeader />
+            <MobileHeader total=counts.all />
             <CategoryChips filter=filter />
             {move || {
                 view! {

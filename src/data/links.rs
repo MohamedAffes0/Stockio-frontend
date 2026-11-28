@@ -6,3 +6,8 @@ use leptos_router::location::Url;
 pub fn category(name: &str) -> String {
     format!("/catalogue?categorie={}", Url::escape(name))
 }
+
+/// The catalogue limited to the products matching a text.
+pub fn search(text: &str) -> String {
+    format!("/catalogue?q={}", Url::escape(text))
+}
