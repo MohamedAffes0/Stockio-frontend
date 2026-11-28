@@ -36,6 +36,8 @@ pub struct Rating {
 #[derive(Clone, Deserialize)]
 pub struct Recommendation {
     pub product: Product,
+    /// Always `false` for a visitor.
+    pub already_bought: bool,
 }
 
 #[derive(Clone, Deserialize)]

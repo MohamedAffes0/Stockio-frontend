@@ -24,13 +24,15 @@ const PROMOTIONS: usize = 4;
 #[component]
 pub fn HomePage() -> impl IntoView {
     let session = expect_context::<Session>();
-    // Coupons and orders belong to client accounts.
+    // Coupons, orders and personal suggestions belong to client accounts.
     let is_client =
         Memo::new(move |_| session.user.get().is_some_and(|user| user.role == "client"));
 
     let product_count = LocalResource::new(api::catalog::product_count);
     let promotions = LocalResource::new(|| api::promotions::products(PROMOTIONS));
-    let recommendations = LocalResource::new(|| api::recommendations::suggestions(SUGGESTIONS));
+    // Reloaded on login and logout.
+    let recommendations =
+        LocalResource::new(move || api::recommendations::suggestions(SUGGESTIONS, is_client.get()));
 
     view! {
         <Hero product_count=product_count recommendations=recommendations />

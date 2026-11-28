@@ -59,7 +59,16 @@ pub fn RecommendationsSection(recommendations: Remote<Vec<Recommendation>>) -> i
                             <ul class="product-carousel" node_ref=list>
                                 {items
                                     .into_iter()
-                                    .map(|item| view! { <li><ProductCard product=item.product /></li> })
+                                    .map(|item| {
+                                        view! {
+                                            <li>
+                                                <ProductCard
+                                                    product=item.product
+                                                    already_bought=item.already_bought
+                                                />
+                                            </li>
+                                        }
+                                    })
                                     .collect_view()}
                             </ul>
                         }

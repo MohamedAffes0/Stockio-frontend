@@ -1,5 +1,6 @@
-/* Discount and out of stock labels over a product picture. */
+/* Discount, purchase and out of stock labels over a product picture. */
 .promo-badge,
+.bought-badge,
 .stock-badge {
   position: absolute;
   top: 0.6rem;
@@ -16,4 +17,11 @@
   top: auto;
   bottom: 0.75rem;
   background: var(--text);
+}
+
+.bought-badge {
+  right: 0.6rem;
+  left: auto;
+  background: var(--surface);
+  color: var(--text);
 }
