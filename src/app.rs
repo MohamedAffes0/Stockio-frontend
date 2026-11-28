@@ -9,7 +9,9 @@ use leptos_router::{
 use crate::{
     components::layout::site_layout::SiteLayout,
     data::{categories::Categories, session::Session},
-    pages::{coming_soon::ComingSoonPage, home::HomePage, login::LoginPage},
+    pages::{
+        coming_soon::ComingSoonPage, home::HomePage, login::LoginPage, register::RegisterPage,
+    },
 };
 
 #[component]
@@ -23,6 +25,7 @@ pub fn App() -> impl IntoView {
                 <Routes fallback=ComingSoonPage>
                     <Route path=path!("/") view=HomePage />
                     <Route path=path!("/connexion") view=LoginPage />
+                    <Route path=path!("/inscription") view=RegisterPage />
                 </Routes>
             </SiteLayout>
         </Router>

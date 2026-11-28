@@ -50,13 +50,18 @@ pub async fn login(email: &str, password: &str) -> Result<User, LoginError> {
         _ => return Err(LoginError::Unavailable),
     }
     let tokens: Tokens = response.json().await?;
+    open(tokens).await?.ok_or(LoginError::Unavailable)
+}
+
+/// Reads the profile of new tokens and keeps them. `None` if it is refused.
+pub(super) async fn open(tokens: Tokens) -> Result<Option<User>, gloo_net::Error> {
     let profile = get_with(&tokens.access_token, "/auth/me").await?;
     if !profile.ok() {
-        return Err(LoginError::Unavailable);
+        return Ok(None);
     }
     let user = profile.json().await?;
     tokens::save(&tokens);
-    Ok(user)
+    Ok(Some(user))
 }
 
 async fn get_with(access_token: &str, path: &str) -> Result<Response, gloo_net::Error> {
