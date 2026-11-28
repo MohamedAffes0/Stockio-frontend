@@ -1,0 +1,31 @@
+//! `GET` requests returning JSON.
+
+use gloo_net::http::Request;
+use serde::de::DeserializeOwned;
+
+/// Prefix forwarded to the backend, see `Trunk.toml`.
+const BASE: &str = "/api";
+
+/// Why a call failed, for the console: the page only says that it did.
+#[derive(Clone, Debug)]
+pub struct ApiError(pub String);
+
+impl From<gloo_net::Error> for ApiError {
+    fn from(error: gloo_net::Error) -> Self {
+        Self(error.to_string())
+    }
+}
+
+pub async fn get<T: DeserializeOwned>(path: &str) -> Result<T, ApiError> {
+    fetch(path).await.inspect_err(|ApiError(reason)| {
+        leptos::logging::warn!("GET {path}: {reason}");
+    })
+}
+
+async fn fetch<T: DeserializeOwned>(path: &str) -> Result<T, ApiError> {
+    let response = Request::get(&format!("{BASE}{path}")).send().await?;
+    if !response.ok() {
+        return Err(ApiError(format!("HTTP {}", response.status())));
+    }
+    Ok(response.json().await?)
+}
