@@ -52,7 +52,8 @@ pub fn Suggestions(except: i64) -> impl IntoView {
                                 let reason = match item.already_bought {
                                     true => Some("Déjà acheté"),
                                     false => personal.then_some("Sélectionné pour vous"),
-                                };
+                                }
+                                .map(str::to_owned);
                                 view! {
                                     <li>
                                         <ProductCard product=item.product reason=reason />

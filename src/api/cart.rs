@@ -1,43 +1,33 @@
 //! The cart of the connected client.
 
-use serde::{Deserialize, Serialize};
+use serde::Serialize;
 
 use super::{
     ApiError, authorized,
     save::{self, SaveError},
 };
-
-#[derive(Deserialize)]
-struct Cart {
-    items: Vec<Line>,
-    /// Amount of the available items, promotions applied.
-    total: String,
-}
-
-#[derive(Deserialize)]
-struct Line {
-    product_id: i64,
-    quantity: i32,
-}
+use crate::data::cart::Cart;
 
 #[derive(Serialize)]
 struct Quantity {
     quantity: i32,
 }
 
-/// What the header says about the cart.
-#[derive(Clone)]
-pub struct Summary {
-    pub units: i32,
-    pub total: String,
+pub async fn get() -> Result<Cart, ApiError> {
+    authorized::get("/cart").await
 }
 
-pub async fn summary() -> Result<Summary, ApiError> {
-    let cart: Cart = authorized::get("/cart").await?;
-    Ok(Summary {
-        units: cart.items.iter().map(|line| line.quantity).sum(),
-        total: cart.total,
-    })
+/// Sets the quantity of a product and returns the whole cart.
+pub async fn set_quantity(product_id: i64, quantity: i32) -> Result<Cart, SaveError> {
+    let path = format!("/cart/items/{product_id}");
+    let response = save::put(&path, &Quantity { quantity }).await?;
+    Ok(response.json().await?)
+}
+
+/// The backend answers without the cart: read it again afterwards.
+pub async fn remove(product_id: i64) -> Result<(), SaveError> {
+    save::delete(&format!("/cart/items/{product_id}")).await?;
+    Ok(())
 }
 
 /// Adds units to those already in the cart: the backend only sets a quantity.
@@ -47,11 +37,8 @@ pub async fn add(product_id: i64, units: i32) -> Result<(), SaveError> {
     let held = cart
         .items
         .iter()
-        .find(|line| line.product_id == product_id)
-        .map_or(0, |line| line.quantity);
-    let quantity = Quantity {
-        quantity: held + units,
-    };
-    save::put(&format!("/cart/items/{product_id}"), &quantity).await?;
+        .find(|item| item.product_id == product_id)
+        .map_or(0, |item| item.quantity);
+    set_quantity(product_id, held + units).await?;
     Ok(())
 }

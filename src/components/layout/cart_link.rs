@@ -24,7 +24,7 @@ pub fn CartLink() -> impl IntoView {
             "/connexion"
         };
         let cart = move || shopper.cart.get();
-        let units = move || cart().map_or(0, |cart| cart.units);
+        let units = move || cart().map_or(0, |cart| cart.units());
         let label = move || match units() {
             0 => "Panier".to_owned(),
             1 => "Panier, 1 article".to_owned(),

@@ -23,11 +23,18 @@ pub async fn suggestions(count: usize, personal: bool) -> Result<Vec<Recommendat
         },
         false => client::get(&path).await?,
     };
-    Ok(join_all(list.items.into_iter().map(|item| async move {
-        Recommendation {
-            product: products::with_rating(item.product).await,
-            already_bought: item.already_bought,
-        }
-    }))
-    .await)
+    Ok(join_all(list.items.into_iter().map(rated)).await)
+}
+
+/// Products that go with the cart of the connected client. Asks the backend,
+/// which calls `POST /recommendations/cart` of the ML service.
+pub async fn for_cart(count: usize) -> Result<Vec<Recommendation>, ApiError> {
+    let list: Recommendations =
+        authorized::get(&format!("/cart/recommendations?k={count}")).await?;
+    Ok(join_all(list.items.into_iter().map(rated)).await)
+}
+
+async fn rated(mut item: Recommendation) -> Recommendation {
+    item.product = products::with_rating(item.product).await;
+    item
 }

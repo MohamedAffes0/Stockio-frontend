@@ -43,6 +43,8 @@ pub struct Recommendation {
     pub product: Product,
     /// Always `false` for a visitor.
     pub already_bought: bool,
+    /// Product of the cart this one is often bought with, for cart suggestions.
+    pub related_to_product_id: Option<i64>,
 }
 
 #[derive(Clone, Deserialize)]
