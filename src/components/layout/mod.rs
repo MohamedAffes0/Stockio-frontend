@@ -2,6 +2,7 @@
 
 mod account;
 mod announcement_bar;
+pub mod auth_layout;
 mod bottom_nav;
 mod category_nav;
 mod footer;
