@@ -1,4 +1,4 @@
-//! Routes of the application, all drawn inside the site layout.
+//! Routes of the application, drawn inside the site layout.
 
 use leptos::prelude::*;
 use leptos_router::{
@@ -8,19 +8,21 @@ use leptos_router::{
 
 use crate::{
     components::layout::site_layout::SiteLayout,
-    data::categories::Categories,
-    pages::{coming_soon::ComingSoonPage, home::HomePage},
+    data::{categories::Categories, session::Session},
+    pages::{coming_soon::ComingSoonPage, home::HomePage, login::LoginPage},
 };
 
 #[component]
 pub fn App() -> impl IntoView {
     provide_context(Categories::load());
+    provide_context(Session::restore());
 
     view! {
         <Router>
             <SiteLayout>
                 <Routes fallback=ComingSoonPage>
                     <Route path=path!("/") view=HomePage />
+                    <Route path=path!("/connexion") view=LoginPage />
                 </Routes>
             </SiteLayout>
         </Router>

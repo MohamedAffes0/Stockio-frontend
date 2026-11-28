@@ -37,3 +37,8 @@ pub struct Rating {
 pub struct Recommendation {
     pub product: Product,
 }
+
+#[derive(Clone, Deserialize)]
+pub struct User {
+    pub full_name: String,
+}

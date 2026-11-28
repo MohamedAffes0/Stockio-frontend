@@ -1,7 +1,6 @@
 use leptos::prelude::*;
 
-use super::{logo::Logo, search_bar::SearchBar};
-use crate::components::ui::icon::Icon;
+use super::{account::Account, logo::Logo, search_bar::SearchBar};
 
 #[component]
 pub fn Header() -> impl IntoView {
@@ -10,10 +9,7 @@ pub fn Header() -> impl IntoView {
             <div class="container header-row">
                 <Logo />
                 <SearchBar />
-                <a class="header-account" href="/connexion" aria-label="Se connecter">
-                    <Icon name="user" />
-                    <strong>"Se connecter"</strong>
-                </a>
+                <Account />
             </div>
         </header>
     }

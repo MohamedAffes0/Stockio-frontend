@@ -4,7 +4,7 @@ use gloo_net::http::Request;
 use serde::de::DeserializeOwned;
 
 /// Prefix forwarded to the backend, see `Trunk.toml`.
-const BASE: &str = "/api";
+pub(super) const BASE: &str = "/api";
 
 /// Why a call failed, for the console: the page only says that it did.
 #[derive(Clone, Debug)]

@@ -1,9 +1,11 @@
 # Stockio — frontend
 
 Interface web de Stockio, écrite en Rust avec [Leptos](https://leptos.dev/) 0.8 (rendu côté
-client) et servie par [Trunk](https://trunkrs.dev/). La page d'accueil est celle
-d'un **visiteur** : ses données viennent des routes publiques du backend. La connexion n'existe pas
-encore.
+client) et servie par [Trunk](https://trunkrs.dev/). La page d'accueil lit les routes
+publiques du backend, et la page `/connexion` ouvre une session. L'inscription n'existe pas encore.
+
+Les jetons sont gardés dans le `localStorage` du navigateur : la session survit à un rechargement,
+mais un script injecté dans la page pourrait les lire.
 
 ## Lancer
 
@@ -28,7 +30,7 @@ src/
   app.rs          routes
   api/            appels au backend
   format.rs       prix, pourcentages et dates en français
-  data/           formes des réponses du backend
+  data/           formes des réponses du backend, session
   components/     réutilisables : layout/ (en-tête, navigation, pied de page), product/, ui/
   pages/          une page par module ; home/ a un fichier par section
 styles/           tokens.css (couleurs, polices), base.css, puis un fichier par composant dans
@@ -46,7 +48,9 @@ dernier pour ajuster les composants communs.
 
 - Photo d'accueil : `public/images/hero.webp` (`PHOTO` dans `src/pages/home/hero.rs`), tirée de
   [rawpixel](https://www.rawpixel.com/image/5909612/image-background-public-domain-kitchen),
-  domaine public (CC0). Les images des produits et les icônes viennent du backend.
+  domaine public (CC0).
+- Photo de la connexion : `public/images/login.jpg`, de Hannah Morgan sur
+  [StockSnap](https://stocksnap.io/photo/fashion-clothes-ZN97ZIF3ZU), CC0. Les images des produits et les icônes viennent du backend.
 
 ## Vérifier
 

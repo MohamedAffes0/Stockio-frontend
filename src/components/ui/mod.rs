@@ -6,3 +6,4 @@ pub mod icon;
 mod icon_paths;
 pub mod section_header;
 pub mod status_message;
+pub mod text_field;
