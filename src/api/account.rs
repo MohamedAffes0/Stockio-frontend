@@ -2,7 +2,7 @@
 
 use serde::{Deserialize, de::DeserializeOwned};
 
-use super::{ApiError, auth};
+use super::{ApiError, authorized};
 use crate::data::models::{Coupon, Delivery, Order};
 
 #[derive(Deserialize)]
@@ -11,7 +11,7 @@ struct List<T> {
 }
 
 async fn first<T: DeserializeOwned>(path: &str) -> Result<Option<T>, ApiError> {
-    let list: List<T> = auth::get(path).await?;
+    let list: List<T> = authorized::get(path).await?;
     Ok(list.items.into_iter().next())
 }
 
@@ -31,6 +31,6 @@ pub async fn current_delivery() -> Result<Option<(Delivery, Order)>, ApiError> {
         return Ok(None);
     };
     let Delivery { order_id, .. } = delivery;
-    let order = auth::get(&format!("/orders/{order_id}")).await?;
+    let order = authorized::get(&format!("/orders/{order_id}")).await?;
     Ok(Some((delivery, order)))
 }

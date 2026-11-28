@@ -3,7 +3,7 @@
 use futures_util::future::join_all;
 use serde::Deserialize;
 
-use super::{ApiError, auth, client, products};
+use super::{ApiError, authorized, client, products};
 use crate::data::models::Recommendation;
 
 #[derive(Deserialize)]
@@ -17,7 +17,7 @@ pub async fn suggestions(count: usize, personal: bool) -> Result<Vec<Recommendat
     let path = format!("/recommendations?k={count}");
     let list: Recommendations = match personal {
         // A visitor's suggestions are better than none if the session ended.
-        true => match auth::get(&path).await {
+        true => match authorized::get(&path).await {
             Ok(list) => list,
             Err(_) => client::get(&path).await?,
         },
