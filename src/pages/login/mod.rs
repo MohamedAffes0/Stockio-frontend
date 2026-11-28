@@ -37,8 +37,7 @@ pub fn LoginPage() -> impl IntoView {
     view! {
         <div class="auth">
             <div class="auth-media">
-                // A shop window; its source is in the README.
-                <img src="/images/login.jpg" alt="" />
+                <img src="/images/login.webp" alt="" />
                 <Logo />
             </div>
             <div class="auth-content">

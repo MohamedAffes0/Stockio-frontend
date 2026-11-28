@@ -1,5 +1,6 @@
 //! Calls to the backend.
 
+pub mod account;
 pub mod auth;
 pub mod catalog;
 mod client;

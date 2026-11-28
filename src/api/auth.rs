@@ -1,9 +1,10 @@
 //! Login and profile of the connected user.
 
 use gloo_net::http::{Request, Response};
-use serde::Serialize;
+use serde::{Serialize, de::DeserializeOwned};
 
 use super::{
+    ApiError,
     client::BASE,
     tokens::{self, Tokens},
 };
@@ -49,7 +50,7 @@ pub async fn login(email: &str, password: &str) -> Result<User, LoginError> {
         _ => return Err(LoginError::Unavailable),
     }
     let tokens: Tokens = response.json().await?;
-    let profile = me(&tokens.access_token).await?;
+    let profile = get_with(&tokens.access_token, "/auth/me").await?;
     if !profile.ok() {
         return Err(LoginError::Unavailable);
     }
@@ -58,8 +59,8 @@ pub async fn login(email: &str, password: &str) -> Result<User, LoginError> {
     Ok(user)
 }
 
-async fn me(access_token: &str) -> Result<Response, gloo_net::Error> {
-    Request::get(&format!("{BASE}/auth/me"))
+async fn get_with(access_token: &str, path: &str) -> Result<Response, gloo_net::Error> {
+    Request::get(&format!("{BASE}{path}"))
         .header("Authorization", &format!("Bearer {access_token}"))
         .send()
         .await
@@ -77,21 +78,40 @@ async fn refresh(refresh_token: &str) -> Result<Response, gloo_net::Error> {
         .await
 }
 
-/// The user of the stored session, renewing an expired access token. The tokens
-/// are forgotten only when the backend refuses them, not when it is unreachable.
-pub async fn current_user() -> Option<User> {
-    let mut tokens = tokens::load()?;
-    let mut response = me(&tokens.access_token).await.ok()?;
-    if response.status() == 401 {
-        let renewed = refresh(&tokens.refresh_token).await.ok()?;
-        if renewed.status() == 401 {
-            tokens::clear();
-            return None;
-        }
-        tokens = renewed.json().await.ok()?;
-        tokens::save(&tokens);
-        response = me(&tokens.access_token).await.ok()?;
+/// A `GET` of the connected user, renewing an expired access token. `None`
+/// without a session; the tokens are forgotten only when the backend refuses
+/// them, not when it is unreachable.
+async fn authorized(path: &str) -> Result<Option<Response>, gloo_net::Error> {
+    let Some(mut tokens) = tokens::load() else {
+        return Ok(None);
+    };
+    let response = get_with(&tokens.access_token, path).await?;
+    if response.status() != 401 {
+        return Ok(Some(response));
     }
+    let renewed = refresh(&tokens.refresh_token).await?;
+    if renewed.status() == 401 {
+        tokens::clear();
+        return Ok(None);
+    }
+    tokens = renewed.json().await?;
+    tokens::save(&tokens);
+    Ok(Some(get_with(&tokens.access_token, path).await?))
+}
+
+/// Reads JSON as the connected user.
+pub async fn get<T: DeserializeOwned>(path: &str) -> Result<T, ApiError> {
+    let result = match authorized(path).await? {
+        Some(response) if response.ok() => response.json().await.map_err(ApiError::from),
+        Some(response) => Err(ApiError(format!("HTTP {}", response.status()))),
+        None => Err(ApiError("no session".to_owned())),
+    };
+    result.inspect_err(|ApiError(reason)| leptos::logging::warn!("GET {path}: {reason}"))
+}
+
+/// The user of the stored session.
+pub async fn current_user() -> Option<User> {
+    let response = authorized("/auth/me").await.ok()??;
     match response.status() {
         200 => response.json().await.ok(),
         // The account no longer exists.
