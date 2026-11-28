@@ -13,6 +13,9 @@ La page `/catalogue` liste les produits en vente, douze par douze, avec les cat�
 nombre de produits ; `?categorie=` la limite à une catégorie et `?q=` (champ de recherche) à un
 texte. Le « + » d'une carte ajoute une unité au panier d'un client.
 
+La page `/promotions` liste les produits qui ont une promotion en cours, la plus forte remise en
+premier, avec son dernier jour.
+
 La page `/produits/{id}` montre les photos, le prix, le stock, la description, les frais de
 livraison, les caractéristiques, des suggestions et la répartition des notes. Un client y ajoute
 le produit à son panier et note ce qu'il a reçu.

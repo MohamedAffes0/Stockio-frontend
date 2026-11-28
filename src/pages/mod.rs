@@ -6,4 +6,5 @@ pub mod coming_soon;
 pub mod home;
 pub mod login;
 pub mod product;
+pub mod promotions;
 pub mod register;
