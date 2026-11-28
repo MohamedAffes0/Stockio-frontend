@@ -1,0 +1,57 @@
+# Stockio — frontend
+
+Interface web de Stockio, écrite en Rust avec [Leptos](https://leptos.dev/) 0.8 (rendu côté
+client) et servie par [Trunk](https://trunkrs.dev/). La page d'accueil est celle
+d'un **visiteur** : ses données viennent des routes publiques du backend. La connexion n'existe pas
+encore.
+
+## Lancer
+
+Le backend (`../stockio-app/backend`, `cargo run`) doit écouter sur `127.0.0.1:3000`. Sans le
+service ML (port 8000), la section des suggestions est masquée.
+
+```bash
+rustup target add wasm32-unknown-unknown
+cargo install trunk --locked
+trunk serve --open        # http://127.0.0.1:8080
+```
+
+Trunk relaie `/api` et `/uploads` vers le backend (`Trunk.toml`), qui n'a pas de CORS. En
+production, le serveur web doit faire le même relais.
+
+`cargo run` ne fonctionne pas : l'application s'exécute dans le navigateur.
+
+## Structure
+
+```
+src/
+  app.rs          routes
+  api/            appels au backend
+  format.rs       prix, pourcentages et dates en français
+  data/           formes des réponses du backend
+  components/     réutilisables : layout/ (en-tête, navigation, pied de page), product/, ui/
+  pages/          une page par module ; home/ a un fichier par section
+styles/           tokens.css (couleurs, polices), base.css, puis un fichier par composant dans
+                  layout/, ui/, product/, pages/ et home/
+public/images/    photos
+```
+
+## Styles
+
+Chaque fichier contient les règles d'un composant et ses media queries (640 px et 1024 px). Un
+nouveau fichier doit être ajouté dans `index.html` ; l'ordre des liens compte, `home/` venant en
+dernier pour ajuster les composants communs.
+
+## Réglages utiles
+
+- Photo d'accueil : la déposer dans `public/images/`, puis écrire son chemin (`/images/...`) dans
+  `PHOTO` (`src/pages/home/hero.rs`). Les images des produits et les icônes viennent du backend.
+
+## Vérifier
+
+```bash
+cargo fmt --check
+cargo clippy --all-targets --target wasm32-unknown-unknown -- -D warnings
+cargo test
+trunk build --release
+```
