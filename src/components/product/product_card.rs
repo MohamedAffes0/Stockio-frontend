@@ -4,7 +4,7 @@ use super::{price::Price, promo_badge::PromoBadge, rating::Stars};
 use crate::{components::ui::icon::Icon, data::models::Product};
 
 #[component]
-pub fn ProductCard(product: Product) -> impl IntoView {
+pub fn ProductCard(product: Product, #[prop(optional)] already_bought: bool) -> impl IntoView {
     let href = format!("/produits/{}", product.id);
     let image = product.images.first().cloned();
     let add_label = format!("Ajouter {} au panier", product.name);
@@ -21,6 +21,7 @@ pub fn ProductCard(product: Product) -> impl IntoView {
                     }}
                 </a>
                 {product.promo_percent.map(|percent| view! { <PromoBadge percent=percent /> })}
+                {already_bought.then(|| view! { <span class="bought-badge">"Déjà acheté"</span> })}
                 {(!product.in_stock).then(|| view! { <span class="stock-badge">"Rupture de stock"</span> })}
                 <button
                     type="button"
