@@ -7,7 +7,7 @@ use crate::{
         form_notice::FormNotice,
         icon::Icon,
     },
-    data::{models::Product, saving::Saving, session::Session},
+    data::{models::Product, saving::Saving, session::Session, shopper::Shopper},
     format,
 };
 
@@ -29,14 +29,16 @@ pub fn AddToCart(product: Product) -> impl IntoView {
     let (product_id, in_stock) = (product.id, product.in_stock);
     let session = expect_context::<Session>();
     let saving = Saving::new();
+    let shopper = expect_context::<Shopper>();
     let units = RwSignal::new(1);
     let add = move |_| {
         let chosen = units.get_untracked();
-        saving.run(
-            api::cart::add(product_id, chosen),
-            "Ajouté à votre panier.",
-            refused,
-        );
+        let task = async move {
+            api::cart::add(product_id, chosen).await?;
+            shopper.cart_changed();
+            Ok(())
+        };
+        saving.run(task, "Ajouté à votre panier.", refused);
     };
 
     // What the chosen quantity costs.

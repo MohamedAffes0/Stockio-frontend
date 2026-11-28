@@ -8,7 +8,7 @@ use leptos_router::{
 
 use crate::{
     components::layout::site_layout::SiteLayout,
-    data::{categories::Categories, session::Session},
+    data::{categories::Categories, session::Session, shopper::Shopper},
     pages::{
         account::AccountPage, catalog::CatalogPage, coming_soon::ComingSoonPage, home::HomePage,
         login::LoginPage, product::ProductPage, promotions::PromotionsPage, register::RegisterPage,
@@ -18,7 +18,9 @@ use crate::{
 #[component]
 pub fn App() -> impl IntoView {
     provide_context(Categories::load());
-    provide_context(Session::restore());
+    let session = Session::restore();
+    provide_context(session);
+    provide_context(Shopper::load(session));
 
     view! {
         <Router>

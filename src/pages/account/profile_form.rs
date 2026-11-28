@@ -1,7 +1,7 @@
 use leptos::{ev::SubmitEvent, prelude::*};
 
 use super::{interests::Interests, suggestions_switch::SuggestionsSwitch};
-use crate::data::saving::Saving;
+use crate::data::{saving::Saving, shopper::Shopper};
 use crate::{
     api,
     components::ui::{form_notice::FormNotice, select_field::SelectField, text_field::TextField},
@@ -49,6 +49,7 @@ pub fn ProfileForm(
     saved_governorate: RwSignal<Option<String>>,
 ) -> impl IntoView {
     let saving = Saving::new();
+    let shopper = expect_context::<Shopper>();
     let consent = RwSignal::new(profile.consent_profiling);
     let birth_date = field(profile.birth_date);
     let sex = field(profile.sex);
@@ -79,6 +80,7 @@ pub fn ProfileForm(
         let task = async move {
             api::profile::save_client_profile(&profile).await?;
             saved_governorate.try_set(profile.governorate);
+            shopper.profile_changed();
             Ok(())
         };
         saving.run(task, "Profil enregistré.", refused);
