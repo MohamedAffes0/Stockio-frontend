@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+# A newer push to the same branch replaces the run in progress.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  frontend:
+    name: Frontend (fmt, clippy, tests, build)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TRUNK_VERSION: 0.22.2
+      # SHA-256 of trunk-x86_64-unknown-linux-gnu.tar.gz in that release.
+      TRUNK_SHA256: 26fca8a9952e46cd7d8b8b9a2e2c1786c090fc14b8e10b6678ab4d0f9f1a385f
+    steps:
+      - uses: actions/checkout@v7
+
+      # Same version as the backend.
+      - uses: dtolnay/rust-toolchain@1.97.1
+        with:
+          components: clippy, rustfmt
+          targets: wasm32-unknown-unknown
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Format
+        run: cargo fmt --check
+
+      # The application only runs in the browser.
+      - name: Lint
+        run: cargo clippy --locked --all-targets --target wasm32-unknown-unknown -- -D warnings
+
+      - name: Test
+        run: cargo test --locked
+
+      # The release binary: compiling Trunk would take several minutes.
+      - name: Install Trunk
+        run: |
+          curl -sSfL --retry 3 -o trunk.tar.gz \
+            "https://github.com/trunk-rs/trunk/releases/download/v$TRUNK_VERSION/trunk-x86_64-unknown-linux-gnu.tar.gz"
+          echo "$TRUNK_SHA256  trunk.tar.gz" | sha256sum --check
+          tar -xzf trunk.tar.gz -C "$HOME/.cargo/bin"
+          rm trunk.tar.gz
+
+      - name: Build
+        run: trunk build --release --locked

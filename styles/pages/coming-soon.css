@@ -1,0 +1,8 @@
+/* Page standing for the ones not built yet. */
+.coming-soon {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  padding-block: 4rem;
+  text-align: center;
+}

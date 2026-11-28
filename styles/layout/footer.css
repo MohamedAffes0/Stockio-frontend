@@ -1,0 +1,70 @@
+/* Footer, hidden on small screens. */
+.footer {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .footer {
+    display: block;
+    margin-top: 2rem;
+    padding-block: 3rem 1.5rem;
+    background: var(--green-dark);
+    color: #c9ccc0;
+    font-size: 0.8125rem;
+  }
+
+  .footer .logo,
+  .footer h2 {
+    color: #fff;
+  }
+
+  .footer-columns {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+
+  .footer-about {
+    grid-column: 1 / -1;
+    display: grid;
+    gap: 1rem;
+    max-width: 22rem;
+  }
+
+  .footer h2 {
+    margin-bottom: 0.75rem;
+    font-family: var(--font-text);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .footer li a {
+    display: inline-block;
+    padding-block: 0.35rem;
+  }
+
+  .footer-legal {
+    display: flex;
+    max-width: min(var(--page-width), 100% - 2 * var(--gutter));
+    padding-inline: 0;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #3a4232;
+    font-size: 0.75rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .footer-columns {
+    grid-template-columns: 2fr repeat(3, 1fr);
+  }
+
+  .footer-about {
+    grid-column: auto;
+  }
+}

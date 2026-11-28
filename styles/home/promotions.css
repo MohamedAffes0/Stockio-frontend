@@ -1,0 +1,38 @@
+/* Running promotions. */
+.promo-end {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--red);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem 0.75rem;
+}
+
+@media (max-width: 639px) {
+  .section-header:has(.promo-end) {
+    align-items: flex-start;
+  }
+
+  .section-header:has(.promo-end) .section-subtitle {
+    display: none;
+  }
+
+  .section-header:has(.promo-end) .section-action {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0;
+  }
+}
+
+@media (min-width: 640px) {
+  .product-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+  }
+}

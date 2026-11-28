@@ -1,0 +1,46 @@
+/* Title of a section, with its action. */
+.section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.section-header h2 {
+  font-size: 1.5rem;
+}
+
+.section-subtitle {
+  margin-top: 0.25rem;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.section-action {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.more-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+@media (max-width: 639px) {
+  .section-header .section-action {
+    align-self: flex-start;
+  }
+}
+
+@media (min-width: 1024px) {
+  .section-header h2 {
+    font-size: 1.875rem;
+  }
+}

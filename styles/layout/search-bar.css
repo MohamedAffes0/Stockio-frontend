@@ -1,0 +1,38 @@
+/* Search field of the header. */
+.search {
+  grid-column: 1 / -1;
+  order: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: 0.25rem 0.25rem 0.25rem 1rem;
+  border-radius: 99px;
+  background: #ecebe3;
+}
+
+.search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+}
+
+.search .button {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .search {
+    flex: 1;
+    order: 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .search .button {
+    display: inline-flex;
+    min-height: 2.25rem;
+  }
+}

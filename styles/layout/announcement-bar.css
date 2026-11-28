@@ -1,0 +1,17 @@
+/* Strip above the header, large screens only. */
+.announcement {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .announcement {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.4rem;
+    background: var(--green-dark);
+    color: #fff;
+    font-size: 0.75rem;
+  }
+}

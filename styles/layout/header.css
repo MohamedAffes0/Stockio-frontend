@@ -1,0 +1,51 @@
+/* Header: logo, search and account. Small screens first. */
+.header {
+  background: var(--background);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.5rem;
+  padding-block: 0.75rem;
+}
+
+.header-account {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  font-size: 1.125rem;
+}
+
+.header-account strong {
+  display: none;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+@media (min-width: 640px) {
+  .header {
+    background: var(--surface);
+  }
+
+  .header-row {
+    display: flex;
+    gap: 1.25rem;
+    padding-block: 1rem;
+  }
+
+  .header-account {
+    justify-content: flex-start;
+  }
+}
+
+@media (min-width: 1024px) {
+  .header-account strong {
+    display: block;
+  }
+}

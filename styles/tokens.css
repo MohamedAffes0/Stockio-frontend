@@ -1,0 +1,30 @@
+/* Colors and sizes estimated from the mockups. */
+:root {
+  --background: #f6f5f0;
+  --surface: #ffffff;
+  --text: #20231c;
+  --muted: #6b6d63;
+  --border: #e4e2d9;
+  --green: #33402a;
+  --green-dark: #222a1c;
+  --green-soft: #e4e9d9;
+  --sand: #e4dacb;
+  --amber: #99600f;
+  --amber-soft: #fbeed3;
+  --red: #b1432d;
+
+  --font-title: "Instrument Serif", Georgia, serif;
+  --font-text: "Instrument Sans", system-ui, sans-serif;
+
+  --radius: 1rem;
+  --radius-large: 1.25rem;
+  --gutter: 1rem;
+  --page-width: 72.25rem;
+  --bottom-nav-height: 4rem;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --gutter: 1.5rem;
+  }
+}
