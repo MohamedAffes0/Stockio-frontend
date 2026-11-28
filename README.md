@@ -9,6 +9,10 @@ La page `/compte` (réservée aux comptes connectés) modifie le nom, l'e-mail, 
 mot de passe. Un client y complète aussi son profil, facultatif, et son accord pour les
 suggestions. Un visiteur est renvoyé à la connexion.
 
+La page `/catalogue` liste les produits en vente, douze par douze, avec les catégories et leur
+nombre de produits ; `?categorie=` la limite à une catégorie. Le « + » d'une carte ajoute une unité au panier d'un
+client.
+
 La page `/produits/{id}` montre les photos, le prix, le stock, la description, les frais de
 livraison, les caractéristiques, des suggestions et la répartition des notes. Un client y ajoute
 le produit à son panier et note ce qu'il a reçu.

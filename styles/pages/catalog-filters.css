@@ -1,0 +1,119 @@
+/* Catalogue: mobile header, category chips and sidebar. */
+.catalog-sidebar {
+  display: none;
+}
+
+.catalog-chips {
+  border-bottom: 1px solid var(--border);
+}
+
+.catalog-chips ul {
+  display: flex;
+  gap: 0.5rem;
+  padding-block: 0.75rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.catalog-chips a {
+  display: flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding-inline: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 99px;
+  background: var(--surface);
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.catalog-chips a[aria-current="page"] {
+  border-color: var(--green);
+  background: var(--green);
+  color: #fff;
+}
+
+.catalog-mobile-header .container {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.5rem;
+  padding-block: 0.75rem 0.25rem;
+}
+
+.catalog-mobile-title {
+  font-family: var(--font-title);
+  font-size: 2.25rem;
+  line-height: 1.1;
+}
+
+.catalog-mobile-header a {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  font-size: 1.125rem;
+}
+
+@media (max-width: 639px) {
+  body:has(.catalog) .header {
+    display: none;
+  }
+}
+
+@media (min-width: 640px) {
+  .catalog-mobile-header {
+    display: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .catalog-chips {
+    display: none;
+  }
+
+  .catalog-sidebar {
+    display: block;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .catalog-sidebar h2 {
+    margin-bottom: 1rem;
+    font-family: var(--font-text);
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  .catalog-sidebar a {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.4rem 0.6rem;
+    border-radius: 0.5rem;
+  }
+
+  .catalog-sidebar a span {
+    color: var(--muted);
+    font-size: 0.75rem;
+  }
+
+  .catalog-sidebar a:hover,
+  .catalog-sidebar a[aria-current="page"] {
+    background: var(--green-soft);
+  }
+
+  .catalog-everything {
+    margin-bottom: 0.4rem;
+  }
+
+  .catalog-sidebar button {
+    margin-top: 0.5rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+}
