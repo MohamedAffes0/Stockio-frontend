@@ -54,6 +54,8 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  /* The laptop screen stays in view when the sides are cropped. */
+  object-position: 62% center;
 }
 
 .hero-media::after {
