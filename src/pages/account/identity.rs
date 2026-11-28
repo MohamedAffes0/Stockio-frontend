@@ -1,6 +1,6 @@
 use leptos::{ev::SubmitEvent, prelude::*};
 
-use super::saving::Saving;
+use crate::data::saving::Saving;
 use crate::{
     api::{self, profile::Identity},
     components::ui::{form_notice::FormNotice, text_field::TextField},

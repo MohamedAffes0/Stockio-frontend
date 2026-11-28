@@ -1,38 +1,12 @@
 //! Changes the connected user makes to their account.
 
-use gloo_net::http::Response;
 use serde::Serialize;
 
-use super::{ApiError, authorized};
+use super::{
+    ApiError, authorized,
+    save::{SaveError, put},
+};
 use crate::data::{models::User, profile::ClientProfile};
-
-#[derive(Debug, PartialEq)]
-pub enum SaveError {
-    /// The session is over.
-    SignedOut,
-    /// The backend refused the request with this status.
-    Refused(u16),
-    /// The backend did not answer as expected.
-    Unavailable,
-}
-
-impl From<gloo_net::Error> for SaveError {
-    fn from(error: gloo_net::Error) -> Self {
-        leptos::logging::warn!("save: {error}");
-        Self::Unavailable
-    }
-}
-
-async fn put<B: Serialize>(path: &str, body: &B) -> Result<Response, SaveError> {
-    let response = authorized::put(path, body)
-        .await?
-        .ok_or(SaveError::SignedOut)?;
-    match response.status() {
-        200..300 => Ok(response),
-        status @ 400..500 => Err(SaveError::Refused(status)),
-        _ => Err(SaveError::Unavailable),
-    }
-}
 
 /// The whole account is replaced: a missing phone removes it.
 #[derive(Serialize)]

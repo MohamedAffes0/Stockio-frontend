@@ -3,13 +3,17 @@
 pub mod account;
 pub mod auth;
 pub mod authorized;
+pub mod cart;
 pub mod catalog;
 mod client;
-mod products;
+pub mod products;
 pub mod profile;
 pub mod promotions;
 pub mod recommendations;
 pub mod register;
+pub mod reviews;
+pub mod save;
+pub mod shipping;
 pub mod tokens;
 
 pub use client::ApiError;

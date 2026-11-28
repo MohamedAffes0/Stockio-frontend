@@ -14,14 +14,18 @@ pub struct Category {
 #[derive(Clone, Deserialize)]
 pub struct Product {
     pub id: i64,
+    pub sku: String,
     pub name: String,
+    pub category_id: i32,
     pub brand: Option<String>,
+    pub description: Option<String>,
     /// Image URLs, main one first.
     pub images: Vec<String>,
     pub unit_price: String,
     pub promo_percent: Option<String>,
     pub promo_price: Option<String>,
     pub promo_ends_at: Option<String>,
+    pub is_perishable: bool,
     pub in_stock: bool,
     /// Not sent by `GET /products`: filled from the reviews.
     #[serde(skip)]
@@ -71,4 +75,22 @@ pub struct Order {
     /// `pending`, `confirmed`, `shipped` or `delivered` while being delivered.
     pub status: String,
     pub total: String,
+}
+
+#[derive(Clone, Deserialize)]
+pub struct Reviews {
+    /// `None` without any rating.
+    pub average: Option<f64>,
+    pub total: u32,
+    /// Number of ratings of 1, 2, 3, 4 and 5, in this order.
+    pub distribution: [u32; 5],
+    /// Rating given by the connected client, if any.
+    pub own_rating: Option<u8>,
+}
+
+#[derive(Clone, Deserialize)]
+pub struct Shipping {
+    pub fee: String,
+    /// Shipping is free from this amount.
+    pub free_threshold: String,
 }

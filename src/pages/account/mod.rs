@@ -5,7 +5,6 @@ mod interests;
 mod password;
 mod preferences;
 mod profile_form;
-mod saving;
 mod suggestions_switch;
 mod summary;
 

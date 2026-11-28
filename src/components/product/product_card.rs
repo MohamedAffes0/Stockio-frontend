@@ -4,7 +4,13 @@ use super::{price::Price, promo_badge::PromoBadge, rating::Stars};
 use crate::{components::ui::icon::Icon, data::models::Product};
 
 #[component]
-pub fn ProductCard(product: Product, #[prop(optional)] already_bought: bool) -> impl IntoView {
+pub fn ProductCard(
+    product: Product,
+    #[prop(optional)] already_bought: bool,
+    /// Why the product is suggested, written above its brand.
+    #[prop(optional_no_strip)]
+    reason: Option<&'static str>,
+) -> impl IntoView {
     let href = format!("/produits/{}", product.id);
     let image = product.images.first().cloned();
     let add_label = format!("Ajouter {} au panier", product.name);
@@ -32,6 +38,15 @@ pub fn ProductCard(product: Product, #[prop(optional)] already_bought: bool) -> 
                     <Icon name="plus" />
                 </button>
             </div>
+            {reason
+                .map(|reason| {
+                    view! {
+                        <p class="product-reason">
+                            <Icon name="sparkle" />
+                            {reason}
+                        </p>
+                    }
+                })}
             {product.brand.map(|brand| view! { <p class="product-brand">{brand}</p> })}
             <h3 class="product-name">
                 <a href=href>{product.name}</a>

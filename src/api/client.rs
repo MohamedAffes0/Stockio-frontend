@@ -29,3 +29,16 @@ async fn fetch<T: DeserializeOwned>(path: &str) -> Result<T, ApiError> {
     }
     Ok(response.json().await?)
 }
+
+/// Like `get`, with `None` for what does not exist.
+pub async fn get_optional<T: DeserializeOwned>(path: &str) -> Result<Option<T>, ApiError> {
+    let response = Request::get(&format!("{BASE}{path}")).send().await?;
+    match response.status() {
+        404 => Ok(None),
+        200 => Ok(Some(response.json().await?)),
+        status => {
+            leptos::logging::warn!("GET {path}: HTTP {status}");
+            Err(ApiError(format!("HTTP {status}")))
+        }
+    }
+}

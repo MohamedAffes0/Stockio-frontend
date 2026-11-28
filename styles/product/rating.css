@@ -15,6 +15,16 @@
   color: var(--muted);
 }
 
+.five-stars {
+  display: inline-flex;
+  gap: 0.15rem;
+  color: #c8912b;
+}
+
+.five-stars .filled .icon {
+  fill: currentColor;
+}
+
 @media (max-width: 639px) {
   .rating-word {
     display: none;
