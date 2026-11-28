@@ -1,11 +1,11 @@
 use leptos::prelude::*;
 
 use super::icon::Icon;
-use crate::data::models::Category;
+use crate::data::{links, models::Category};
 
 #[component]
 pub fn CategoryItem(category: Category) -> impl IntoView {
-    let href = format!("/catalogue?categorie={}", category.name);
+    let href = links::category(&category.name);
 
     view! {
         <a class="category-item" href=href>

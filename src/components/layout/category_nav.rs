@@ -1,6 +1,9 @@
 use leptos::prelude::*;
 
-use crate::{components::ui::icon::Icon, data::categories::Categories};
+use crate::{
+    components::ui::icon::Icon,
+    data::{categories::Categories, links},
+};
 
 /// Only the first categories fit; the others are in the catalogue.
 const SHOWN: usize = 9;
@@ -20,7 +23,7 @@ pub fn CategoryNav() -> impl IntoView {
                             .into_iter()
                             .take(SHOWN)
                             .map(|name| {
-                                let href = format!("/catalogue?categorie={name}");
+                                let href = links::category(&name);
                                 view! {
                                     <li>
                                         <a href=href>{name}</a>

@@ -1,6 +1,6 @@
 use leptos::prelude::*;
 
-use crate::components::ui::icon::Icon;
+use crate::{components::ui::icon::Icon, data::links};
 
 #[component]
 pub fn Breadcrumb(category: Signal<Option<String>>, name: String) -> impl IntoView {
@@ -13,7 +13,7 @@ pub fn Breadcrumb(category: Signal<Option<String>>, name: String) -> impl IntoVi
                     .map(|category| {
                         view! {
                             <Icon name="chevron-right" />
-                            <a href="/catalogue">{category}</a>
+                            <a href=links::category(&category)>{category.clone()}</a>
                         }
                     })
             }}
