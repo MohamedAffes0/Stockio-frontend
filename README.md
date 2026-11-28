@@ -44,8 +44,9 @@ dernier pour ajuster les composants communs.
 
 ## Réglages utiles
 
-- Photo d'accueil : la déposer dans `public/images/`, puis écrire son chemin (`/images/...`) dans
-  `PHOTO` (`src/pages/home/hero.rs`). Les images des produits et les icônes viennent du backend.
+- Photo d'accueil : `public/images/hero.webp` (`PHOTO` dans `src/pages/home/hero.rs`), tirée de
+  [rawpixel](https://www.rawpixel.com/image/5909612/image-background-public-domain-kitchen),
+  domaine public (CC0). Les images des produits et les icônes viennent du backend.
 
 ## Vérifier
 

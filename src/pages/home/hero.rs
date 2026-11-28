@@ -6,18 +6,24 @@ use crate::{
         button_link::{ButtonLink, ButtonStyle},
         icon::Icon,
     },
-    data::{categories::Categories, models::Product},
+    data::{
+        categories::Categories,
+        models::{Product, Recommendation},
+    },
     format,
 };
 
-/// Put a file in `public/images/` and write its path here, e.g. "/images/hero.webp".
-const PHOTO: Option<&str> = None;
+/// From `public/images/`; its source is in the README.
+const PHOTO: &str = "/images/hero.webp";
 
 /// Governorates of Tunisia, all served.
 const GOVERNORATES: usize = 24;
 
 #[component]
-pub fn Hero(product_count: Remote<u64>, promotions: Remote<Vec<Product>>) -> impl IntoView {
+pub fn Hero(
+    product_count: Remote<u64>,
+    recommendations: Remote<Vec<Recommendation>>,
+) -> impl IntoView {
     view! {
         <section class="container hero" aria-labelledby="hero-title">
             <div class="hero-text">
@@ -40,19 +46,14 @@ pub fn Hero(product_count: Remote<u64>, promotions: Remote<Vec<Product>>) -> imp
                 <HeroStats product_count=product_count />
             </div>
             <div class="hero-media">
-                {PHOTO
-                    .map(|source| {
-                        view! {
-                            <img src=source alt="Huile d'olive, dattes et oranges de Tunisie" />
-                        }
-                    })}
-                // The latest promotion is put forward.
+                <img src=PHOTO alt="Huile d'olive, olives et rameau d'olivier" />
+                // The best AI suggestion is put forward.
                 {move || {
-                    promotions
+                    recommendations
                         .get()
                         .and_then(Result::ok)
-                        .and_then(|products| products.into_iter().next())
-                        .map(|product| view! { <Highlight product=product /> })
+                        .and_then(|items| items.into_iter().next())
+                        .map(|item| view! { <Highlight product=item.product /> })
                 }}
             </div>
         </section>

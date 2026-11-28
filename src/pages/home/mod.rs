@@ -25,7 +25,7 @@ pub fn HomePage() -> impl IntoView {
     let recommendations = LocalResource::new(|| api::recommendations::suggestions(SUGGESTIONS));
 
     view! {
-        <Hero product_count=product_count promotions=promotions />
+        <Hero product_count=product_count recommendations=recommendations />
         <CategoriesSection />
         <RecommendationsSection recommendations=recommendations />
         <PromotionsSection promotions=promotions />
