@@ -42,7 +42,11 @@ fn answer(value: RwSignal<String>) -> Option<String> {
 }
 
 #[component]
-pub fn ProfileForm(profile: ClientProfile) -> impl IntoView {
+pub fn ProfileForm(
+    profile: ClientProfile,
+    /// Updated once the profile is saved.
+    saved_governorate: RwSignal<Option<String>>,
+) -> impl IntoView {
     let saving = Saving::new();
     let consent = RwSignal::new(profile.consent_profiling);
     let birth_date = field(profile.birth_date);
@@ -71,7 +75,11 @@ pub fn ProfileForm(profile: ClientProfile) -> impl IntoView {
             consent_profiling: consent.get_untracked(),
             interests: interests.get_untracked(),
         };
-        let task = async move { api::profile::save_client_profile(&profile).await };
+        let task = async move {
+            api::profile::save_client_profile(&profile).await?;
+            saved_governorate.try_set(profile.governorate);
+            Ok(())
+        };
         saving.run(task, "Profil enregistré.", refused);
     };
 

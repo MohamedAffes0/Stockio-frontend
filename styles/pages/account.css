@@ -2,16 +2,10 @@
 .account {
   display: grid;
   gap: 1rem;
+}
+
+.account-column {
   max-width: 52rem;
-}
-
-.account-title h1 {
-  font-size: 2rem;
-}
-
-.account-title p {
-  color: var(--muted);
-  overflow-wrap: anywhere;
 }
 
 .account-card {

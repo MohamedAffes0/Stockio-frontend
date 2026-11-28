@@ -1,0 +1,76 @@
+/* Top of the account: title, avatar and figures on a white band. */
+.account-summary {
+  padding-block: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.account-summary .account-column {
+  display: grid;
+  gap: 1rem;
+}
+
+.account-summary h1 {
+  font-size: 2.25rem;
+}
+
+.account-identity {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+}
+
+.account-identity > div {
+  min-width: 0;
+}
+
+.account-avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  background: var(--green);
+  color: #fff;
+  font-weight: 600;
+}
+
+.account-name {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.account-contact {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  overflow-wrap: anywhere;
+}
+
+.account-figures {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.625rem;
+}
+
+.account-figures li {
+  display: grid;
+}
+
+.account-figures li > * {
+  display: grid;
+  align-content: start;
+  padding: 0.75rem 0.875rem;
+  border-radius: var(--radius);
+  background: var(--background);
+}
+
+.account-figures strong {
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.account-figures span {
+  color: var(--muted);
+  font-size: 0.8125rem;
+}

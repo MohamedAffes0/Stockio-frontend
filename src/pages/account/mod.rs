@@ -7,11 +7,15 @@ mod preferences;
 mod profile_form;
 mod saving;
 mod suggestions_switch;
+mod summary;
 
 use leptos::prelude::*;
 use leptos_router::{NavigateOptions, hooks::use_navigate};
 
-use self::{identity::IdentityForm, password::PasswordForm, preferences::Preferences};
+use self::{
+    identity::IdentityForm, password::PasswordForm, preferences::Preferences,
+    summary::AccountSummary,
+};
 use crate::{
     components::ui::{icon::Icon, status_message::StatusMessage},
     data::session::Session,
@@ -53,14 +57,14 @@ pub fn AccountPage() -> impl IntoView {
 fn AccountContent(user_id: i64, is_client: bool) -> impl IntoView {
     let session = expect_context::<Session>();
 
+    // Read with the profile, and shown above it.
+    let governorate = RwSignal::new(None::<String>);
+
     view! {
-        <div class="container section account">
-            <div class="account-title">
-                <h1>"Mon compte"</h1>
-                <p>{move || session.user.get().map(|user| user.email)}</p>
-            </div>
+        <AccountSummary is_client=is_client governorate=governorate />
+        <div class="container section account account-column">
             <IdentityForm user_id=user_id />
-            {is_client.then(|| view! { <Preferences /> })}
+            {is_client.then(|| view! { <Preferences governorate=governorate /> })}
             <PasswordForm user_id=user_id />
             <button
                 type="button"
