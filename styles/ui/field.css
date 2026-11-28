@@ -18,6 +18,11 @@
   background: var(--surface);
 }
 
+.field-hint {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
 .form-error {
   display: flex;
   align-items: center;
