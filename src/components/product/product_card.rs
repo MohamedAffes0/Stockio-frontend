@@ -1,6 +1,6 @@
 use leptos::prelude::*;
 
-use super::{price::Price, promo_badge::PromoBadge, rating::Stars};
+use super::{add_button::AddButton, price::Price, promo_badge::PromoBadge, rating::Stars};
 use crate::{components::ui::icon::Icon, data::models::Product};
 
 #[component]
@@ -13,7 +13,6 @@ pub fn ProductCard(
 ) -> impl IntoView {
     let href = format!("/produits/{}", product.id);
     let image = product.images.first().cloned();
-    let add_label = format!("Ajouter {} au panier", product.name);
 
     view! {
         <article class="product-card" class:out-of-stock=!product.in_stock>
@@ -29,14 +28,11 @@ pub fn ProductCard(
                 {product.promo_percent.map(|percent| view! { <PromoBadge percent=percent /> })}
                 {already_bought.then(|| view! { <span class="bought-badge">"Déjà acheté"</span> })}
                 {(!product.in_stock).then(|| view! { <span class="stock-badge">"Rupture de stock"</span> })}
-                <button
-                    type="button"
-                    class="add-button"
-                    aria-label=add_label
-                    disabled=!product.in_stock
-                >
-                    <Icon name="plus" />
-                </button>
+                <AddButton
+                    product_id=product.id
+                    name=product.name.clone()
+                    in_stock=product.in_stock
+                />
             </div>
             {reason
                 .map(|reason| {

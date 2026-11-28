@@ -22,6 +22,12 @@ pub fn price(amount: &str) -> String {
     format!("{units},{millimes:0<3} TND")
 }
 
+/// `1 produit`, `755 produits`.
+pub fn products(count: u64) -> String {
+    let plural = if count > 1 { "s" } else { "" };
+    format!("{count} produit{plural}")
+}
+
 /// Thousandths of `"4.95"`: 4950. `None` if it is not an amount.
 fn thousandths(amount: &str) -> Option<i64> {
     let (units, decimals) = amount.split_once('.').unwrap_or((amount, ""));
@@ -83,6 +89,12 @@ mod tests {
         assert_eq!(price("37.8"), "37,800 TND");
         assert_eq!(price("4.950"), "4,950 TND");
         assert_eq!(price("150"), "150,000 TND");
+    }
+
+    #[test]
+    fn counts_products() {
+        assert_eq!(products(1), "1 produit");
+        assert_eq!(products(755), "755 produits");
     }
 
     #[test]

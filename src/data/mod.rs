@@ -1,6 +1,7 @@
 //! Data read from the backend, and the session.
 
 pub mod categories;
+pub mod links;
 pub mod models;
 pub mod profile;
 pub mod profile_options;
