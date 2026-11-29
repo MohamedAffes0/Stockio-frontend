@@ -1,0 +1,191 @@
+/* Help and contact. Small screens first. */
+.help {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 1.25rem;
+  padding-bottom: 2rem;
+}
+
+.help-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-block: 0.75rem;
+}
+
+.help-back {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: #ecebe3;
+}
+
+.help-heading h1 {
+  font-family: var(--font-text);
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.help-order,
+.help-answers details,
+.help-contact a {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.help-order {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+}
+
+.help-order p {
+  display: grid;
+}
+
+.help-order span {
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.help-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+}
+
+.help-answers,
+.help-contact {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+}
+
+.help h2 {
+  font-family: var(--font-text);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.help-answers summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3.25rem;
+  padding: 0.75rem 1rem;
+  font-weight: 500;
+  list-style: none;
+  cursor: pointer;
+}
+
+.help-answers summary::-webkit-details-marker {
+  display: none;
+}
+
+.help-answers summary .icon {
+  flex: none;
+  transition: rotate 0.15s;
+}
+
+.help-answers details[open] summary .icon {
+  rotate: 90deg;
+}
+
+.help-answers details p {
+  padding: 0 1rem 1rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.help-reminder {
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.help-contact ul {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.help-contact a {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 0.875rem 1rem;
+}
+
+.help-contact a > .icon {
+  flex: none;
+}
+
+.help-contact span {
+  display: grid;
+  min-width: 0;
+}
+
+.help-contact small {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  overflow-wrap: anywhere;
+}
+
+/* The page has its own heading and no tab bar. */
+@media (max-width: 639px) {
+  body:has(.help) .header,
+  body:has(.help) .bottom-nav {
+    display: none;
+  }
+
+  body:has(.help) {
+    padding-bottom: 0;
+  }
+
+  .help-heading {
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+  }
+}
+
+@media (min-width: 640px) {
+  .help {
+    padding-top: 1rem;
+  }
+
+  .help-heading h1 {
+    font-family: var(--font-title);
+    font-size: 2.25rem;
+    font-weight: 400;
+  }
+}
+
+/* Narrower than the site until two columns fit. */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .help {
+    max-width: 36rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  body:has(.help) .category-nav {
+    display: none;
+  }
+
+  .help {
+    padding-bottom: 3rem;
+  }
+
+  .help-columns {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+}

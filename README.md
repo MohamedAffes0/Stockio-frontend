@@ -36,6 +36,11 @@ La page `/coupons` (clients) liste les coupons utilisables, les personnels en pr
 dernier jour. Si le panier atteint le minimum, « Utiliser maintenant » ouvre le panier avec le
 code appliqué ; sinon une barre montre ce qu'il manque.
 
+La page `/aide/contact` répond aux questions courantes et donne le moyen de joindre le service
+client. Ouverte depuis une commande (`?commande={id}`), ses réponses suivent l'état de celle-ci et
+le transporteur peut être appelé tant que le colis est en route. Aucun message n'est envoyé par
+l'application. Le numéro et l'adresse du service client (`src/data/support.rs`) sont fictifs.
+
 La page `/promotions` liste les produits qui ont une promotion en cours, la plus forte remise en
 premier, avec son dernier jour.
 

@@ -7,6 +7,7 @@ pub mod checkout;
 pub mod coming_soon;
 pub mod confirmation;
 pub mod coupons;
+pub mod help;
 pub mod home;
 pub mod login;
 pub mod order;
