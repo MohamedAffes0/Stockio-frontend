@@ -50,6 +50,7 @@ pub fn paths(name: &str) -> &'static str {
         "rotate-ccw" => {
             r#"<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>"#
         }
+        "x" => r#"<path d="M18 6 6 18"/><path d="m6 6 12 12"/>"#,
         "menu" => r#"<path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/>"#,
         "arrow-right" => r#"<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>"#,
         "chevron-left" => r#"<path d="m15 18-6-6 6-6"/>"#,

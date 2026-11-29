@@ -1,6 +1,8 @@
 //! Frame around every page.
 
+mod access;
 mod account;
+pub mod admin;
 mod announcement_bar;
 pub mod auth_layout;
 mod bottom_nav;

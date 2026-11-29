@@ -41,6 +41,11 @@ client. Ouverte depuis une commande (`?commande={id}`), ses réponses suivent l'
 le transporteur peut être appelé tant que le colis est en route. Aucun message n'est envoyé par
 l'application. Le numéro et l'adresse du service client (`src/data/support.rs`) sont fictifs.
 
+Un compte admin n'a pas la boutique : il arrive sur `/admin` (tableau de bord, dont le contenu
+reste à faire), avec son menu à gauche, ouvert par un bouton sur petit écran. Les compteurs du
+menu viennent de `GET /stats/overview`. Les autres entrées du menu sont à construire. Seul `/compte`
+est commun ; les autres comptes sont renvoyés hors de `/admin`.
+
 La page `/promotions` liste les produits qui ont une promotion en cours, la plus forte remise en
 premier, avec son dernier jour.
 
@@ -78,7 +83,7 @@ src/
   components/     réutilisables : layout/ (en-tête, navigation, pied de page), product/, ui/
   pages/          une page par module ; home/ a un fichier par section
 styles/           tokens.css (couleurs, polices), base.css, puis un fichier par composant dans
-                  layout/, ui/, product/, pages/ (un sous-dossier par page à plusieurs
+                  layout/, admin/, ui/, product/, pages/ (un sous-dossier par page à plusieurs
                   fichiers) et home/
 public/images/    photos
 ```
