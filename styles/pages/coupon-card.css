@@ -1,0 +1,97 @@
+/* One coupon: the discount beside its terms, like a ticket. */
+.coupon-card {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-large);
+  background: var(--surface);
+}
+
+.coupon-card-discount {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.25rem;
+  border-right: 1px dashed #c9c6bb;
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+.coupon-card.personal .coupon-card-discount {
+  background: var(--green);
+  color: #fff;
+}
+
+.coupon-card-discount strong {
+  font-family: var(--font-title);
+  font-size: 2.25rem;
+  font-weight: 400;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.coupon-card-discount span {
+  font-size: 0.8125rem;
+}
+
+.coupon-card-details {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 0.5rem;
+  padding: 1rem;
+}
+
+.coupon-card-details h2 {
+  font-family: var(--font-text);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.coupon-card-gift {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: 99px;
+  background: var(--amber-soft);
+  color: var(--amber);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.coupon-card-terms {
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.coupon-card-reach {
+  display: grid;
+  justify-self: stretch;
+  gap: 0.4rem;
+  font-size: 0.8125rem;
+}
+
+.coupon-card-reach progress {
+  appearance: none;
+  width: 100%;
+  height: 0.3rem;
+  overflow: hidden;
+  border: 0;
+  border-radius: 99px;
+  background: #eeede8;
+}
+
+.coupon-card-reach progress::-webkit-progress-bar {
+  background: #eeede8;
+}
+
+.coupon-card-reach progress::-webkit-progress-value {
+  background: var(--green);
+}
+
+.coupon-card-reach progress::-moz-progress-bar {
+  background: var(--green);
+}
