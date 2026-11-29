@@ -25,6 +25,9 @@ La page `/commande` demande le lieu, le téléphone et le moyen de paiement, pui
 `/commande/{id}` la confirme, montre ses étapes et permet de l'annuler avant son expédition.
 Aucun paiement n'est encaissé en ligne.
 
+La page `/commandes` (clients) liste les commandes, filtrées par état, avec les photos des
+produits.
+
 La page `/promotions` liste les produits qui ont une promotion en cours, la plus forte remise en
 premier, avec son dernier jour.
 

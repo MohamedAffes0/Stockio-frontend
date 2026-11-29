@@ -1,4 +1,4 @@
-//! An order as `/orders/{id}` returns it. Amounts and dates are text.
+//! Orders as `/orders` and `/orders/{id}` return them. Amounts and dates are text.
 
 use serde::Deserialize;
 
@@ -13,4 +13,14 @@ pub struct PlacedOrder {
     pub delivery_phone: Option<String>,
     pub total: String,
     pub payment_method: Option<String>,
+    /// Only sent by `/orders/{id}`.
+    #[serde(default)]
+    pub items: Vec<OrderLine>,
+}
+
+#[derive(Clone, Deserialize)]
+pub struct OrderLine {
+    pub product_id: i64,
+    pub name: String,
+    pub quantity: u32,
 }

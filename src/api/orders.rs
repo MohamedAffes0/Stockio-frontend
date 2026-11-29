@@ -1,12 +1,40 @@
 //! Orders of the connected client.
 
-use serde::Serialize;
+use serde::{Deserialize, Serialize, de::DeserializeOwned};
 
 use super::{
     ApiError, authorized,
     save::{self, SaveError},
 };
 use crate::data::order::PlacedOrder;
+
+/// Largest page the backend gives.
+const PAGE_SIZE: usize = 100;
+
+#[derive(Deserialize)]
+struct Page<T> {
+    items: Vec<T>,
+    total: usize,
+}
+
+/// Reads every page of a list: filters and counts need all of it.
+async fn every<T: DeserializeOwned>(path: &str) -> Result<Vec<T>, ApiError> {
+    let mut items = Vec::new();
+    loop {
+        let url = format!("{path}?limit={PAGE_SIZE}&offset={}", items.len());
+        let page: Page<T> = authorized::get(&url).await?;
+        let empty = page.items.is_empty();
+        items.extend(page.items);
+        if empty || items.len() >= page.total {
+            return Ok(items);
+        }
+    }
+}
+
+/// The client's orders, most recent first, without their items.
+pub async fn all() -> Result<Vec<PlacedOrder>, ApiError> {
+    every("/orders").await
+}
 
 /// What `POST /orders` asks for; the products are those of the cart.
 #[derive(Serialize)]

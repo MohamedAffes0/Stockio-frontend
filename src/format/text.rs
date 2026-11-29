@@ -10,6 +10,11 @@ pub fn products(count: u64) -> String {
     counted(count, "produit")
 }
 
+/// `1 commande`, `4 commandes`.
+pub fn orders(count: u64) -> String {
+    counted(count, "commande")
+}
+
 /// `1 article`, `3 articles`.
 pub fn articles(count: u64) -> String {
     counted(count, "article")

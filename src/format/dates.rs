@@ -15,33 +15,79 @@ const MONTHS: [&str; 12] = [
     "décembre",
 ];
 
-/// A UTC date in Tunisian time, one hour ahead all year:
+/// A moment in Tunisian time.
+struct Moment {
+    year: u32,
+    month: u32,
+    day: u32,
+    hour: u32,
+    minute: u32,
+}
+
+/// Reads a UTC date; Tunisia is one hour ahead all year.
+fn tunisian(date: &str) -> Option<Moment> {
+    let number = |range: std::ops::Range<usize>| date.get(range)?.parse::<u32>().ok();
+    let (mut year, mut month, mut day) = (number(0..4)?, number(5..7)?, number(8..10)?);
+    let (mut hour, minute) = (number(11..13)? + 1, number(14..16)?);
+    if !(1..=12).contains(&month) {
+        return None;
+    }
+    if hour == 24 {
+        hour = 0;
+        day += 1;
+        let leap =
+            year.is_multiple_of(4) && (!year.is_multiple_of(100) || year.is_multiple_of(400));
+        let length = match month {
+            2 => 28 + u32::from(leap),
+            4 | 6 | 9 | 11 => 30,
+            _ => 31,
+        };
+        if day > length {
+            day = 1;
+            month = month % 12 + 1;
+            year += u32::from(month == 1);
+        }
+    }
+    Some(Moment {
+        year,
+        month,
+        day,
+        hour,
+        minute,
+    })
+}
+
+fn month_name(month: u32) -> &'static str {
+    MONTHS[month as usize - 1]
+}
+
 /// `"2026-11-30T23:32:00Z"` becomes `"1 décembre à 00:32"`. Unreadable dates
 /// are kept as sent.
 pub fn tunisian_date_time(date: &str) -> String {
-    let parsed = || {
-        let number = |range: std::ops::Range<usize>| date.get(range)?.parse::<u32>().ok();
-        let (year, mut month, mut day) = (number(0..4)?, number(5..7)?, number(8..10)?);
-        let (mut hour, minute) = (number(11..13)? + 1, number(14..16)?);
-        if hour == 24 {
-            hour = 0;
-            day += 1;
-            let leap =
-                year.is_multiple_of(4) && (!year.is_multiple_of(100) || year.is_multiple_of(400));
-            let length = match month {
-                2 => 28 + u32::from(leap),
-                4 | 6 | 9 | 11 => 30,
-                _ => 31,
-            };
-            if day > length {
-                day = 1;
-                month = month % 12 + 1;
-            }
-        }
-        let name = MONTHS.get(month.checked_sub(1)? as usize)?;
-        Some(format!("{day} {name} à {hour:02}:{minute:02}"))
+    let Some(at) = tunisian(date) else {
+        return date.to_owned();
     };
-    parsed().unwrap_or_else(|| date.to_owned())
+    let name = month_name(at.month);
+    format!("{} {name} à {:02}:{:02}", at.day, at.hour, at.minute)
+}
+
+/// `"2026-11-29T08:00:00Z"` becomes `"29 nov. 2026"`.
+pub fn short_date(date: &str) -> String {
+    let Some(at) = tunisian(date) else {
+        return date.to_owned();
+    };
+    let name = match at.month {
+        1 => "janv.",
+        2 => "févr.",
+        4 => "avr.",
+        7 => "juil.",
+        9 => "sept.",
+        10 => "oct.",
+        11 => "nov.",
+        12 => "déc.",
+        other => month_name(other),
+    };
+    format!("{} {name} {}", at.day, at.year)
 }
 
 /// `"2026-12-07T..."` becomes `"7 décembre"`; unreadable dates are kept as sent.
@@ -66,6 +112,13 @@ mod tests {
         assert_eq!(local("2026-11-30T23:05:00Z"), "1 décembre à 00:05");
         assert_eq!(local("2028-02-28T23:00:00Z"), "29 février à 00:00");
         assert_eq!(local("bientôt"), "bientôt");
+    }
+
+    #[test]
+    fn writes_short_dates() {
+        assert_eq!(short_date("2026-11-29T08:00:00Z"), "29 nov. 2026");
+        assert_eq!(short_date("2026-12-31T23:30:00Z"), "1 janv. 2027");
+        assert_eq!(short_date("2026-05-02T10:00:00Z"), "2 mai 2026");
     }
 
     #[test]

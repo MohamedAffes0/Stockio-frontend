@@ -1,0 +1,108 @@
+/* Orders of the client: heading, filters and list. Small screens first. */
+.orders-heading {
+  padding-block: 1rem 0.875rem;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.orders-heading h1 {
+  font-size: 2.25rem;
+}
+
+.orders-heading p {
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.orders-filters {
+  padding-block: 0.875rem;
+  background: var(--surface);
+}
+
+.orders-filters > div {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.orders-filters button {
+  flex: none;
+  min-height: 2.375rem;
+  padding-inline: 1rem;
+  border: 1px solid #c9c6bb;
+  border-radius: 99px;
+  background: var(--surface);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.orders-filters button[aria-pressed="true"] {
+  border-color: var(--green);
+  background: var(--green);
+  color: #fff;
+}
+
+.orders-results {
+  display: grid;
+  gap: 1rem;
+  padding-block: 1rem 1.5rem;
+}
+
+.orders-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 1rem;
+}
+
+.orders-more {
+  justify-self: center;
+}
+
+.orders-empty {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  padding-block: 3rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* The page has its own heading. */
+@media (max-width: 639px) {
+  body:has(.orders) .header {
+    display: none;
+  }
+}
+
+@media (min-width: 640px) {
+  .orders-heading,
+  .orders-filters {
+    background: none;
+    border: 0;
+  }
+
+  .orders-heading {
+    padding-block: 2rem 0.5rem;
+  }
+
+  .orders-heading h1 {
+    font-size: 2.75rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  body:has(.orders) .category-nav {
+    display: none;
+  }
+
+  .orders-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .orders-results {
+    padding-bottom: 3rem;
+  }
+}
