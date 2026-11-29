@@ -1,6 +1,7 @@
 //! French display of the values sent by the backend.
 
 mod dates;
+mod moment;
 mod money;
 mod text;
 

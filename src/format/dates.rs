@@ -1,65 +1,6 @@
 //! Dates sent by the backend, written in French.
 
-const MONTHS: [&str; 12] = [
-    "janvier",
-    "février",
-    "mars",
-    "avril",
-    "mai",
-    "juin",
-    "juillet",
-    "août",
-    "septembre",
-    "octobre",
-    "novembre",
-    "décembre",
-];
-
-/// A moment in Tunisian time.
-struct Moment {
-    year: u32,
-    month: u32,
-    day: u32,
-    hour: u32,
-    minute: u32,
-}
-
-/// Reads a UTC date; Tunisia is one hour ahead all year.
-fn tunisian(date: &str) -> Option<Moment> {
-    let number = |range: std::ops::Range<usize>| date.get(range)?.parse::<u32>().ok();
-    let (mut year, mut month, mut day) = (number(0..4)?, number(5..7)?, number(8..10)?);
-    let (mut hour, minute) = (number(11..13)? + 1, number(14..16)?);
-    if !(1..=12).contains(&month) {
-        return None;
-    }
-    if hour == 24 {
-        hour = 0;
-        day += 1;
-        let leap =
-            year.is_multiple_of(4) && (!year.is_multiple_of(100) || year.is_multiple_of(400));
-        let length = match month {
-            2 => 28 + u32::from(leap),
-            4 | 6 | 9 | 11 => 30,
-            _ => 31,
-        };
-        if day > length {
-            day = 1;
-            month = month % 12 + 1;
-            year += u32::from(month == 1);
-        }
-    }
-    Some(Moment {
-        year,
-        month,
-        day,
-        hour,
-        minute,
-    })
-}
-
-fn month_name(month: u32) -> &'static str {
-    MONTHS[month as usize - 1]
-}
+use super::moment::{MONTHS, tunisian};
 
 /// `"2026-11-30T23:32:00Z"` becomes `"1 décembre à 00:32"`. Unreadable dates
 /// are kept as sent.
@@ -67,8 +8,7 @@ pub fn tunisian_date_time(date: &str) -> String {
     let Some(at) = tunisian(date) else {
         return date.to_owned();
     };
-    let name = month_name(at.month);
-    format!("{} {name} à {:02}:{:02}", at.day, at.hour, at.minute)
+    format!("{} à {}", at.day_name(), at.clock())
 }
 
 /// `"2026-11-29T08:00:00Z"` becomes `"29 nov. 2026"`.
@@ -76,30 +16,19 @@ pub fn short_date(date: &str) -> String {
     let Some(at) = tunisian(date) else {
         return date.to_owned();
     };
-    let name = match at.month {
-        1 => "janv.",
-        2 => "févr.",
-        4 => "avr.",
-        7 => "juil.",
-        9 => "sept.",
-        10 => "oct.",
-        11 => "nov.",
-        12 => "déc.",
-        other => month_name(other),
-    };
-    format!("{} {name} {}", at.day, at.year)
+    format!("{} {} {}", at.day, at.short_month(), at.year)
 }
 
 /// When a delivery is expected, seen at `now`:
 /// `"aujourd'hui avant 18:00"` or `"le 3 décembre avant 18:00"`.
 pub fn deadline(promised: &str, now: &str) -> Option<String> {
     let (at, today) = (tunisian(promised)?, tunisian(now)?);
-    let day = if (at.year, at.month, at.day) == (today.year, today.month, today.day) {
+    let day = if at.same_day(&today) {
         "aujourd'hui".to_owned()
     } else {
-        format!("le {} {}", at.day, month_name(at.month))
+        format!("le {}", at.day_name())
     };
-    Some(format!("{day} avant {:02}:{:02}", at.hour, at.minute))
+    Some(format!("{day} avant {}", at.clock()))
 }
 
 /// `"2026-12-07T..."` becomes `"7 décembre"`; unreadable dates are kept as sent.
