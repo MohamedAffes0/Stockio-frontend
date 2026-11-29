@@ -1,19 +1,21 @@
 //! `/commande/{id}`: an order that was just placed.
 
-mod cancel;
 mod timeline;
 
 use leptos::prelude::*;
 use leptos_router::hooks::use_params_map;
 
-use self::{cancel::Cancel, timeline::Timeline};
+use self::timeline::Timeline;
 use crate::{
     api,
-    components::ui::{
-        button_link::{ButtonLink, ButtonStyle},
-        client_only::ClientOnly,
-        icon::Icon,
-        status_message::StatusMessage,
+    components::{
+        order::cancel::Cancel,
+        ui::{
+            button_link::{ButtonLink, ButtonStyle},
+            client_only::ClientOnly,
+            icon::Icon,
+            status_message::StatusMessage,
+        },
     },
     data::{order::PlacedOrder, session::Session, shopper::Shopper},
     format,
@@ -114,7 +116,7 @@ fn Placed(order: PlacedOrder, cancelled: Callback<()>) -> impl IntoView {
             <ButtonLink href="/catalogue" style=ButtonStyle::Outline>
                 "Continuer mes achats"
             </ButtonLink>
-            {open.then(|| view! { <Cancel order_id=order_id cancelled=cancelled /> })}
+            {open.then(|| view! { <Cancel order_id=order_id cancelled=cancelled label="Annuler la commande" class="confirmation-cancel" /> })}
         </div>
     }
 }
