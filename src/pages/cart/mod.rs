@@ -10,7 +10,6 @@ use std::collections::HashMap;
 
 use futures_util::future::join_all;
 use leptos::prelude::*;
-use leptos_router::{NavigateOptions, hooks::use_navigate};
 
 use self::{
     line::Line, shipping_progress::ShippingProgress, suggestions::CartSuggestions,
@@ -20,37 +19,20 @@ use crate::{
     api,
     components::ui::{
         button_link::{ButtonLink, ButtonStyle},
+        client_only::ClientOnly,
         icon::Icon,
         status_message::StatusMessage,
     },
-    data::{models::Coupon, session::Session, shopper::Shopper},
+    data::{models::Coupon, shopper::Shopper},
     format,
 };
 
 #[component]
 pub fn CartPage() -> impl IntoView {
-    let session = expect_context::<Session>();
-    let navigate = use_navigate();
-    // A visitor, or a client who just logged out, goes to the login.
-    Effect::new(move |_| {
-        if !session.restoring.get() && session.user.get().is_none() {
-            let options = NavigateOptions {
-                replace: true,
-                ..Default::default()
-            };
-            navigate("/connexion", options);
-        }
-    });
-    let is_client = Memo::new(move |_| session.user.get().map(|user| user.role == "client"));
-
     view! {
-        {move || match is_client.get() {
-            Some(true) => view! { <CartContent /> }.into_any(),
-            Some(false) => {
-                view! { <StatusMessage text="Seuls les comptes clients ont un panier." /> }.into_any()
-            }
-            None => view! { <StatusMessage text="Chargement de votre panier…" /> }.into_any(),
-        }}
+        <ClientOnly refused="Seuls les comptes clients ont un panier.">
+            <CartContent />
+        </ClientOnly>
     }
 }
 

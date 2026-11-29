@@ -2,6 +2,7 @@
 
 pub mod button_link;
 pub mod category_item;
+pub mod client_only;
 pub mod form_error;
 pub mod form_notice;
 pub mod icon;
