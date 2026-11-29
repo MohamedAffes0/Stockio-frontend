@@ -13,6 +13,23 @@ body {
   background: var(--background);
 }
 
+/* Everything that reacts to a tap: no flash on touch screens, no text selected. */
+a,
+button,
+[role="button"],
+select,
+summary,
+input[type="checkbox"],
+input[type="radio"],
+label:has(input[type="checkbox"], input[type="radio"]),
+.alert-table tbody tr,
+.alert-backdrop,
+.admin-backdrop {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
 h1,
 h2,
 h3,
