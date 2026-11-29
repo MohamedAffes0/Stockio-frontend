@@ -5,6 +5,7 @@ pub mod cart;
 pub mod catalog;
 pub mod checkout;
 pub mod coming_soon;
+pub mod confirmation;
 pub mod home;
 pub mod login;
 pub mod product;

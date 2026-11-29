@@ -2,7 +2,7 @@
 //! `?coupon=` carries the code applied in the cart.
 
 mod delivery;
-mod payment;
+pub mod payment;
 mod recap;
 
 use leptos::{ev::SubmitEvent, prelude::*};

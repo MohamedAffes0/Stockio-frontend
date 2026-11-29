@@ -22,7 +22,7 @@ votre panier » vient de `GET /cart/recommendations`, par lequel le backend inte
 `/recommendations/cart` du service ML.
 
 La page `/commande` demande le lieu, le téléphone et le moyen de paiement, puis passe la commande.
-Aucun paiement n'est encaissé en ligne.
+`/commande/{id}` la confirme et montre ses étapes. Aucun paiement n'est encaissé en ligne.
 
 La page `/promotions` liste les produits qui ont une promotion en cours, la plus forte remise en
 premier, avec son dernier jour.

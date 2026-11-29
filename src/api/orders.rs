@@ -2,7 +2,10 @@
 
 use serde::Serialize;
 
-use super::save::{self, SaveError};
+use super::{
+    ApiError, authorized,
+    save::{self, SaveError},
+};
 use crate::data::order::PlacedOrder;
 
 /// What `POST /orders` asks for; the products are those of the cart.
@@ -18,4 +21,8 @@ pub struct NewOrder {
 pub async fn create(order: &NewOrder) -> Result<PlacedOrder, SaveError> {
     let response = save::post("/orders", order).await?;
     Ok(response.json().await?)
+}
+
+pub async fn find(id: i64) -> Result<PlacedOrder, ApiError> {
+    authorized::get(&format!("/orders/{id}")).await
 }
