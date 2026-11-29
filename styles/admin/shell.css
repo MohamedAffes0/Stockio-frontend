@@ -31,18 +31,6 @@
   border-radius: 999px;
 }
 
-.dashboard {
-  padding: 1.5rem var(--gutter);
-}
-
-.dashboard h1 {
-  font-size: 2.25rem;
-}
-
-.dashboard p {
-  color: var(--muted);
-}
-
 @media (min-width: 1024px) {
   .admin-shell {
     padding-left: var(--sidebar-width);
@@ -50,13 +38,5 @@
 
   .admin-bar {
     display: none;
-  }
-
-  .dashboard {
-    padding: 2rem 2.5rem;
-  }
-
-  .dashboard h1 {
-    font-size: 3rem;
   }
 }

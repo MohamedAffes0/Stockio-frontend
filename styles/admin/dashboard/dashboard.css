@@ -1,0 +1,142 @@
+/* Layout of the dashboard, its heading and its cards. */
+.dashboard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  padding: 1.25rem var(--gutter) 2rem;
+}
+
+.dashboard h1 {
+  font-size: 2.25rem;
+}
+
+.dashboard-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.dashboard-head p,
+.card-subtitle,
+.card-note {
+  color: var(--muted);
+}
+
+.card-subtitle {
+  font-size: 0.8125rem;
+}
+
+.period {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 100%;
+}
+
+.period-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-self: start;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  background: var(--border);
+  border-radius: 1.5rem;
+}
+
+.period-tabs button {
+  min-height: 2.5rem;
+  padding-inline: 0.875rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  background: none;
+  border: 0;
+  border-radius: 99px;
+}
+
+.period-tabs button[aria-pressed="true"] {
+  background: var(--surface);
+}
+
+.period-custom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.period-custom input {
+  min-height: 2.75rem;
+  padding-inline: 0.75rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+}
+
+.period-custom p {
+  width: 100%;
+  color: var(--red);
+}
+
+.card {
+  min-width: 0;
+  padding: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-large);
+}
+
+.card h2 {
+  font-family: var(--font-text);
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.card-head a {
+  flex: none;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--green);
+}
+
+.dashboard-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+@media (min-width: 640px) {
+  .card {
+    padding: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .dashboard {
+    gap: 1.5rem;
+    padding: 2rem 2.5rem;
+  }
+
+  .dashboard h1 {
+    font-size: 3rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  .dashboard-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboard-row-chart {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+}

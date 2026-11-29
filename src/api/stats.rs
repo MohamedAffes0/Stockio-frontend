@@ -1,13 +1,14 @@
 //! Figures of the shop, for an admin.
 
-use serde::Deserialize;
-
 use super::{ApiError, authorized};
-use crate::data::models::CurrentState;
+use crate::data::{dashboard::Overview, models::CurrentState, period::Period};
 
-#[derive(Deserialize)]
-struct Overview {
-    current: CurrentState,
+fn query(period: Period) -> String {
+    format!("from={}&to={}", period.from.iso(), period.to.iso())
+}
+
+pub async fn overview(period: Period) -> Result<Overview, ApiError> {
+    authorized::get(&format!("/stats/overview?{}", query(period))).await
 }
 
 /// What waits right now.

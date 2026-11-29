@@ -74,7 +74,7 @@ fn value(count: Count, state: &CurrentState) -> Option<i64> {
     let value = match count {
         Count::None => return None,
         Count::Alerts => state.open_stock_alerts + state.open_delay_alerts,
-        Count::Orders => state.orders_to_process,
+        Count::Orders => state.pending_orders,
         Count::Deliveries => state.deliveries_in_progress,
     };
     (value > 0).then_some(value)
