@@ -18,8 +18,12 @@ fn capitalized(word: &str) -> String {
 
 #[component]
 pub fn PeriodTabs(choice: RwSignal<Choice>, today: Day) -> impl IntoView {
-    let custom = RwSignal::new(false);
-    let start = Choice::Month.period(today);
+    // A saved custom period shows its tab and its dates.
+    let (custom, start) = match choice.get_untracked() {
+        Choice::Custom(period) => (true, period),
+        _ => (false, Choice::Month.period(today)),
+    };
+    let custom = RwSignal::new(custom);
     let from = RwSignal::new(start.from.iso());
     let to = RwSignal::new(start.to.iso());
     let refused = RwSignal::new(false);

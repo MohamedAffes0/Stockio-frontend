@@ -13,6 +13,7 @@ pub mod order;
 pub mod period;
 pub mod profile;
 pub mod profile_options;
+pub mod saved_period;
 pub mod saving;
 pub mod session;
 pub mod shopper;
