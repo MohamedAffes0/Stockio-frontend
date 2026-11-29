@@ -50,7 +50,8 @@ Le tableau de bord montre, pour 7 jours, 30 jours, le mois en cours ou des dates
 chiffre d'affaires, les commandes, le panier moyen et les nouveaux clients, comparés à la période
 précédente (aux mêmes jours du mois précédent pour un mois), les ventes par jour (par mois au-delà
 de 62 jours), les statuts et les meilleures ventes. S'y ajoutent ce qui reste à traiter, une alerte
-ouverte de chaque type et l'état des prévisions, qu'on peut recalculer.
+ouverte de chaque type et l'état des prévisions, qu'on peut recalculer. La période choisie est gardée
+dans le navigateur (`localStorage`) et retrouvée en revenant sur la page.
 
 `/admin/alertes` liste les alertes du service ML (rupture, surstock, retard de livraison), filtrables
 par type, gravité et état. Le détail d'une alerte (colonne sur grand écran, panneau sinon) montre

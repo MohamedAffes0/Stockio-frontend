@@ -20,7 +20,7 @@ use self::{
 use super::admin_gate::AdminGate;
 use crate::{
     api::{self, ApiError},
-    data::{dashboard::Overview, day::Day, period::Choice},
+    data::{dashboard::Overview, day::Day, period::Choice, saved_period},
     format,
 };
 
@@ -62,7 +62,9 @@ fn Dashboard() -> impl IntoView {
     let today = format::tunisian_iso_day(&now)
         .and_then(|day| Day::parse(&day))
         .unwrap_or_else(|| Day::new(1970, 1, 1));
-    let choice = RwSignal::new(Choice::Month);
+    // The last period chosen is found again when coming back to the page.
+    let choice = RwSignal::new(saved_period::load().unwrap_or(Choice::Month));
+    Effect::new(move |_| saved_period::save(choice.get()));
 
     let overview = LocalResource::new(move || compared(choice.get(), today));
     let sales = LocalResource::new(move || {
