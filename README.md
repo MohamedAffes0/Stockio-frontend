@@ -57,7 +57,7 @@ production, le serveur web doit faire le même relais.
 src/
   app.rs          routes
   api/            appels au backend
-  format.rs       prix, pourcentages et dates en français
+  format/         prix, pourcentages, dates et textes en français
   data/           formes des réponses du backend, session
   components/     réutilisables : layout/ (en-tête, navigation, pied de page), product/, ui/
   pages/          une page par module ; home/ a un fichier par section
