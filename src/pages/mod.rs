@@ -8,6 +8,7 @@ pub mod coming_soon;
 pub mod confirmation;
 pub mod home;
 pub mod login;
+pub mod orders;
 pub mod product;
 pub mod promotions;
 pub mod register;

@@ -25,6 +25,10 @@ La page `/commande` demande le lieu, le téléphone et le moyen de paiement, pui
 `/commande/{id}` la confirme, montre ses étapes et permet de l'annuler avant son expédition.
 Aucun paiement n'est encaissé en ligne.
 
+La page `/commandes` (clients) liste les commandes, filtrées par état, avec les photos des
+produits et la date de livraison prévue. Elle permet d'annuler avant l'expédition et de suivre une
+commande en route. La page de notation d'une commande livrée (bouton « Noter ») viendra plus tard.
+
 La page `/promotions` liste les produits qui ont une promotion en cours, la plus forte remise en
 premier, avec son dernier jour.
 
@@ -57,7 +61,7 @@ production, le serveur web doit faire le même relais.
 src/
   app.rs          routes
   api/            appels au backend
-  format.rs       prix, pourcentages et dates en français
+  format/         prix, pourcentages, dates et textes en français
   data/           formes des réponses du backend, session
   components/     réutilisables : layout/ (en-tête, navigation, pied de page), product/, ui/
   pages/          une page par module ; home/ a un fichier par section

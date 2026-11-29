@@ -1,19 +1,21 @@
-//! `/commande/{id}`: an order that was just placed.
+//! `/commande/{id}`: an order that was just placed, or one being followed.
 
-mod cancel;
 mod timeline;
 
 use leptos::prelude::*;
 use leptos_router::hooks::use_params_map;
 
-use self::{cancel::Cancel, timeline::Timeline};
+use self::timeline::Timeline;
 use crate::{
     api,
-    components::ui::{
-        button_link::{ButtonLink, ButtonStyle},
-        client_only::ClientOnly,
-        icon::Icon,
-        status_message::StatusMessage,
+    components::{
+        order::cancel::Cancel,
+        ui::{
+            button_link::{ButtonLink, ButtonStyle},
+            client_only::ClientOnly,
+            icon::Icon,
+            status_message::StatusMessage,
+        },
     },
     data::{order::PlacedOrder, session::Session, shopper::Shopper},
     format,
@@ -82,9 +84,10 @@ fn Placed(order: PlacedOrder, cancelled: Callback<()>) -> impl IntoView {
         "returned" => Some("retournée"),
         _ => None,
     };
-    let title = match stopped {
-        Some(state) => format!("Commande {state}"),
-        None => format!("Merci, {first_name} !"),
+    let title = match (stopped, order.status.as_str()) {
+        (Some(state), _) => format!("Commande {state}"),
+        (None, "shipped" | "delivered") => format!("Commande n° {number}"),
+        (None, _) => format!("Merci, {first_name} !"),
     };
     let message = match (stopped, order.status.as_str()) {
         (Some(state), _) => format!("Votre commande n° {number} a été {state}."),
@@ -94,6 +97,8 @@ fn Placed(order: PlacedOrder, cancelled: Callback<()>) -> impl IntoView {
                 "Votre commande n° {number} est enregistrée. Nous vous appelons au {phone} pour la confirmer."
             )
         }
+        (None, "shipped") => "Votre commande est en route.".to_owned(),
+        (None, "delivered") => "Votre commande a été livrée.".to_owned(),
         (None, _) => format!("Votre commande n° {number} est enregistrée."),
     };
     let order_id = order.id;
@@ -114,7 +119,17 @@ fn Placed(order: PlacedOrder, cancelled: Callback<()>) -> impl IntoView {
             <ButtonLink href="/catalogue" style=ButtonStyle::Outline>
                 "Continuer mes achats"
             </ButtonLink>
-            {open.then(|| view! { <Cancel order_id=order_id cancelled=cancelled /> })}
+            {open
+                .then(|| {
+                    view! {
+                        <Cancel
+                            order_id=order_id
+                            cancelled=cancelled
+                            label="Annuler la commande"
+                            class="confirmation-cancel"
+                        />
+                    }
+                })}
         </div>
     }
 }

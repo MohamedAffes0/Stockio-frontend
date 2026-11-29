@@ -14,6 +14,10 @@ pub fn Cancel(
     /// Called once the order is cancelled.
     #[prop(into)]
     cancelled: Callback<()>,
+    /// Text of the first button.
+    label: &'static str,
+    /// Class of the block, which each page styles its own way.
+    class: &'static str,
 ) -> impl IntoView {
     let saving = Saving::new();
     let asked = RwSignal::new(false);
@@ -27,12 +31,12 @@ pub fn Cancel(
     };
 
     view! {
-        <div class="confirmation-cancel">
+        <div class=class>
             {move || match asked.get() {
                 false => {
                     view! {
                         <button type="button" on:click=move |_| asked.set(true)>
-                            "Annuler la commande"
+                            {label}
                         </button>
                     }
                         .into_any()

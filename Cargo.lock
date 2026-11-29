@@ -1379,6 +1379,7 @@ dependencies = [
  "futures-util",
  "gloo-net",
  "gloo-storage",
+ "js-sys",
  "leptos",
  "leptos_router",
  "serde",
