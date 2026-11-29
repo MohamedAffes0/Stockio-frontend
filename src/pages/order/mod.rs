@@ -137,7 +137,7 @@ fn Content(
                                             />
                                         }
                                     })}
-                                <Problem />
+                                <Problem order_id=id />
                             </div>
                         </div>
                     }
@@ -152,6 +152,7 @@ fn Content(
 #[component]
 fn Received(order: PlacedOrder, delivery: Option<Delivery>) -> impl IntoView {
     let alone = delivery.is_none();
+    let id = order.id;
 
     view! {
         <div class="order-columns" class:single=alone>
@@ -166,18 +167,20 @@ fn Received(order: PlacedOrder, delivery: Option<Delivery>) -> impl IntoView {
             <div class="order-column">
                 <ProductRatings items=order.items.clone() />
                 <Rebuy items=order.items />
-                <Problem />
+                <Problem order_id=id />
             </div>
         </div>
     }
 }
 
 #[component]
-fn Problem() -> impl IntoView {
+fn Problem(order_id: i64) -> impl IntoView {
+    let help = format!("/aide/contact?commande={order_id}");
+
     view! {
         <p class="order-problem">
             <Icon name="headphones" />
-            <A href="/aide/contact">"Un problème avec cette commande ?"</A>
+            <A href=help>"Un problème avec cette commande ?"</A>
         </p>
     }
 }

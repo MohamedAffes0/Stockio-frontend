@@ -10,3 +10,4 @@ pub mod profile_options;
 pub mod saving;
 pub mod session;
 pub mod shopper;
+pub mod support;
