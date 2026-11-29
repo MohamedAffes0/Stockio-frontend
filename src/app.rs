@@ -12,8 +12,8 @@ use crate::{
     pages::{
         account::AccountPage, cart::CartPage, catalog::CatalogPage, checkout::CheckoutPage,
         coming_soon::ComingSoonPage, confirmation::ConfirmationPage, home::HomePage,
-        login::LoginPage, orders::OrdersPage, product::ProductPage, promotions::PromotionsPage,
-        register::RegisterPage,
+        login::LoginPage, order::OrderPage, orders::OrdersPage, product::ProductPage,
+        promotions::PromotionsPage, register::RegisterPage,
     },
 };
 
@@ -33,6 +33,7 @@ pub fn App() -> impl IntoView {
                     <Route path=path!("/catalogue") view=CatalogPage />
                     <Route path=path!("/promotions") view=PromotionsPage />
                     <Route path=path!("/commandes") view=OrdersPage />
+                    <Route path=path!("/commandes/:id") view=OrderPage />
                     <Route path=path!("/commande") view=CheckoutPage />
                     <Route path=path!("/commande/:id") view=ConfirmationPage />
                     <Route path=path!("/connexion") view=LoginPage />

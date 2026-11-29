@@ -27,7 +27,7 @@ async fn content(order_id: i64) -> Option<Content> {
     let units = order
         .items
         .iter()
-        .map(|item| u64::from(item.quantity))
+        .map(|item| u64::from(item.quantity.unsigned_abs()))
         .sum();
     let photos = join_all(order.items.iter().take(PHOTOS).map(|item| async move {
         // A product no longer sold keeps its place, without a photo.
@@ -57,7 +57,7 @@ pub fn OrderCard(entry: Entry, cancelled: Callback<()>) -> impl IntoView {
             <div class="order-card-top">
                 <div>
                     <h2>
-                        <A href=format!("/commande/{id}")>{number}</A>
+                        <A href=format!("/commandes/{id}")>{number}</A>
                     </h2>
                     <p>{date} {units}</p>
                 </div>

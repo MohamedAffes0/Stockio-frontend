@@ -19,16 +19,42 @@ pub fn short_date(date: &str) -> String {
     format!("{} {} {}", at.day, at.short_month(), at.year)
 }
 
-/// When a delivery is expected, seen at `now`:
-/// `"aujourd'hui avant 18:00"` or `"le 3 décembre avant 18:00"`.
-pub fn deadline(promised: &str, now: &str) -> Option<String> {
-    let (at, today) = (tunisian(promised)?, tunisian(now)?);
+/// `"4 novembre"`, in Tunisian time.
+pub fn tunisian_day(date: &str) -> Option<String> {
+    tunisian(date).map(|at| at.day_name())
+}
+
+/// `"15:10"`, in Tunisian time.
+pub fn time(date: &str) -> Option<String> {
+    tunisian(date).map(|at| at.clock())
+}
+
+/// A step of an order seen at `now`: `"Aujourd'hui, 13:15"` or `"21 nov., 10:12"`.
+pub fn stamp(date: &str, now: &str) -> Option<String> {
+    let (at, today) = (tunisian(date)?, tunisian(now)?);
     let day = if at.same_day(&today) {
+        "Aujourd'hui".to_owned()
+    } else {
+        format!("{} {}", at.day, at.short_month())
+    };
+    Some(format!("{day}, {}", at.clock()))
+}
+
+/// The day of `date` seen at `now`: `"aujourd'hui"` or `"le 3 décembre"`.
+pub fn day_from(date: &str, now: &str) -> Option<String> {
+    let (at, today) = (tunisian(date)?, tunisian(now)?);
+    Some(if at.same_day(&today) {
         "aujourd'hui".to_owned()
     } else {
         format!("le {}", at.day_name())
-    };
-    Some(format!("{day} avant {}", at.clock()))
+    })
+}
+
+/// When a delivery is expected, seen at `now`:
+/// `"aujourd'hui avant 18:00"` or `"le 3 décembre avant 18:00"`.
+pub fn deadline(promised: &str, now: &str) -> Option<String> {
+    let (day, hour) = (day_from(promised, now)?, time(promised)?);
+    Some(format!("{day} avant {hour}"))
 }
 
 /// `"2026-12-07T..."` becomes `"7 décembre"`; unreadable dates are kept as sent.
@@ -72,6 +98,15 @@ mod tests {
             "le 3 décembre avant 18:00"
         );
         assert_eq!(deadline("bientôt", now), None);
+    }
+
+    #[test]
+    fn stamps_the_steps_of_an_order() {
+        let now = "2026-11-21T14:00:00Z";
+        let at = |date| stamp(date, now).unwrap();
+        assert_eq!(at("2026-11-21T12:15:00Z"), "Aujourd'hui, 13:15");
+        assert_eq!(at("2026-11-19T09:12:00Z"), "19 nov., 10:12");
+        assert_eq!(tunisian_day("2026-11-03T23:30:00Z").unwrap(), "4 novembre");
     }
 
     #[test]

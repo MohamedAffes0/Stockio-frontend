@@ -42,6 +42,7 @@ pub fn CurrentDelivery() -> impl IntoView {
 #[component]
 fn DeliveryCard(delivery: Delivery, order: Order) -> impl IntoView {
     let title = format!("Commande en cours n° {}", order.id);
+    let follow = format!("/commandes/{}", order.id);
     let reached = STEPS.iter().position(|(status, _)| *status == order.status);
     let promised = delivery
         .promised_at
@@ -70,7 +71,7 @@ fn DeliveryCard(delivery: Delivery, order: Order) -> impl IntoView {
                     })
                     .collect_view()}
             </ol>
-            <a class="more-link" href="/commandes">
+            <a class="more-link" href=follow>
                 "Suivre"
                 <Icon name="arrow-right" />
             </a>

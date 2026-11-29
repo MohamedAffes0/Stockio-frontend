@@ -58,18 +58,17 @@ pub fn Footer(entry: Entry, cancelled: Callback<()>) -> impl IntoView {
             view! {
                 <div class="order-card-footer">
                     <p>{text}</p>
-                    <A href=format!("/commande/{id}") attr:class="button button-primary">
+                    <A href=format!("/commandes/{id}") attr:class="button button-primary">
                         "Suivre"
                     </A>
                 </div>
             }
             .into_any()
         }
-        // The rating page does not exist yet: the link says it is coming.
         "delivered" => view! {
             <div class="order-card-footer">
                 <p>"Donnez votre avis"</p>
-                <A href=format!("/commandes/{id}/avis") attr:class="button button-outline">
+                <A href=format!("/commandes/{id}") attr:class="button button-outline">
                     "Noter"
                 </A>
             </div>

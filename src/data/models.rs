@@ -71,6 +71,11 @@ pub struct Delivery {
     /// `assigned`, `in_transit`, `delivered` or `failed`.
     pub status: String,
     pub promised_at: Option<String>,
+    pub carrier_company: Option<String>,
+    pub carrier_phone: Option<String>,
+    pub shipped_at: Option<String>,
+    pub delivered_at: Option<String>,
+    pub distance_km: Option<String>,
 }
 
 #[derive(Clone, Deserialize)]
