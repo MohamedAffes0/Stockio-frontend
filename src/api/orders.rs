@@ -26,3 +26,9 @@ pub async fn create(order: &NewOrder) -> Result<PlacedOrder, SaveError> {
 pub async fn find(id: i64) -> Result<PlacedOrder, ApiError> {
     authorized::get(&format!("/orders/{id}")).await
 }
+
+/// Possible until the order is shipped.
+pub async fn cancel(id: i64) -> Result<(), SaveError> {
+    save::post(&format!("/orders/{id}/cancel"), &()).await?;
+    Ok(())
+}

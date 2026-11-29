@@ -1,11 +1,12 @@
 //! `/commande/{id}`: an order that was just placed.
 
+mod cancel;
 mod timeline;
 
 use leptos::prelude::*;
 use leptos_router::hooks::use_params_map;
 
-use self::timeline::Timeline;
+use self::{cancel::Cancel, timeline::Timeline};
 use crate::{
     api,
     components::ui::{
@@ -14,7 +15,7 @@ use crate::{
         icon::Icon,
         status_message::StatusMessage,
     },
-    data::{order::PlacedOrder, session::Session},
+    data::{order::PlacedOrder, session::Session, shopper::Shopper},
     format,
     pages::checkout::payment::{CASH, METHODS},
 };
@@ -48,19 +49,26 @@ fn Confirmation() -> impl IntoView {
             }
         }
     });
+    let shopper = expect_context::<Shopper>();
+    // Restocked products and the coupon may be used again.
+    let cancelled = Callback::new(move |_| {
+        shopper.cart_changed();
+        order.refetch();
+    });
+
     view! {
         {move || match order.get() {
             None => view! { <StatusMessage text="Chargement de la commande…" /> }.into_any(),
             Some(None) => {
                 view! { <StatusMessage text=NOT_FOUND retry=move |_| order.refetch() /> }.into_any()
             }
-            Some(Some(order)) => view! { <Placed order=order /> }.into_any(),
+            Some(Some(order)) => view! { <Placed order=order cancelled=cancelled /> }.into_any(),
         }}
     }
 }
 
 #[component]
-fn Placed(order: PlacedOrder) -> impl IntoView {
+fn Placed(order: PlacedOrder, cancelled: Callback<()>) -> impl IntoView {
     let session = expect_context::<Session>();
     let first_name = session
         .user
@@ -68,6 +76,7 @@ fn Placed(order: PlacedOrder) -> impl IntoView {
         .and_then(|user| user.full_name.split_whitespace().next().map(str::to_owned))
         .unwrap_or_default();
     let number = format::order_number(order.id);
+    let open = matches!(order.status.as_str(), "pending" | "confirmed");
     let stopped = match order.status.as_str() {
         "cancelled" => Some("annulée"),
         "returned" => Some("retournée"),
@@ -87,6 +96,7 @@ fn Placed(order: PlacedOrder) -> impl IntoView {
         }
         (None, _) => format!("Votre commande n° {number} est enregistrée."),
     };
+    let order_id = order.id;
 
     view! {
         <div class="container confirmation">
@@ -104,6 +114,7 @@ fn Placed(order: PlacedOrder) -> impl IntoView {
             <ButtonLink href="/catalogue" style=ButtonStyle::Outline>
                 "Continuer mes achats"
             </ButtonLink>
+            {open.then(|| view! { <Cancel order_id=order_id cancelled=cancelled /> })}
         </div>
     }
 }
