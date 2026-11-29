@@ -1,7 +1,18 @@
 //! Figures of the shop, for an admin.
 
+use serde::Deserialize;
+
 use super::{ApiError, authorized};
-use crate::data::{dashboard::Overview, models::CurrentState, period::Period};
+use crate::data::{
+    dashboard::{DailySales, Overview},
+    models::CurrentState,
+    period::Period,
+};
+
+#[derive(Deserialize)]
+struct Items<T> {
+    items: Vec<T>,
+}
 
 fn query(period: Period) -> String {
     format!("from={}&to={}", period.from.iso(), period.to.iso())
@@ -15,4 +26,10 @@ pub async fn overview(period: Period) -> Result<Overview, ApiError> {
 pub async fn current_state() -> Result<CurrentState, ApiError> {
     let overview: Overview = authorized::get("/stats/overview").await?;
     Ok(overview.current)
+}
+
+/// Every day of the period, in order.
+pub async fn daily_sales(period: Period) -> Result<Vec<DailySales>, ApiError> {
+    let url = format!("/stats/sales?{}", query(period));
+    Ok(authorized::get::<Items<DailySales>>(&url).await?.items)
 }

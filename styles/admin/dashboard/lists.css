@@ -1,0 +1,32 @@
+/* Orders by status. */
+.statuses ul {
+  display: grid;
+  gap: 0.875rem;
+  margin-top: 0.75rem;
+}
+
+.statuses li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 0.375rem 0.75rem;
+}
+
+.statuses small {
+  color: var(--muted);
+}
+
+.statuses-track {
+  grid-column: 1 / -1;
+  height: 0.5rem;
+  overflow: hidden;
+  background: var(--background);
+  border-radius: 99px;
+}
+
+.statuses-track span {
+  display: block;
+  height: 100%;
+  background: var(--green);
+  border-radius: 99px;
+}

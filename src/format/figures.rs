@@ -1,4 +1,4 @@
-//! Large amounts and changes of the dashboard.
+//! Large amounts, shares and changes of the dashboard.
 
 use super::{money::thousandths, text::order_number};
 
@@ -12,6 +12,11 @@ pub fn grouped_amount(amount: &str) -> String {
 
 fn one_decimal(value: f64) -> String {
     format!("{value:.1} %").replace('.', ",")
+}
+
+/// `"89,3 %"`.
+pub fn share(part: i64, total: i64) -> String {
+    one_decimal(part as f64 * 100.0 / total.max(1) as f64)
 }
 
 /// Whether it went up, and by how much. `None` without anything to compare.
@@ -32,7 +37,9 @@ mod tests {
     }
 
     #[test]
-    fn writes_changes() {
+    fn writes_shares_and_changes() {
+        assert_eq!(share(2871, 3214), "89,3 %");
+        assert_eq!(share(0, 0), "0,0 %");
         assert_eq!(
             change(Some(108), Some(100)),
             Some((true, "8,0 %".to_owned()))

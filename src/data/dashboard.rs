@@ -12,11 +12,25 @@ pub struct Overview {
     pub current: CurrentState,
 }
 
-/// Orders placed during the period.
+/// Orders placed during the period, by status.
 #[derive(Clone, Deserialize)]
 pub struct OrderFigures {
     pub total: i64,
+    pub pending: i64,
+    pub confirmed: i64,
+    pub shipped: i64,
+    pub delivered: i64,
+    pub cancelled: i64,
+    pub returned: i64,
     /// Total of the orders neither cancelled nor returned.
     pub sales: String,
     pub average_order: Option<String>,
+}
+
+#[derive(Clone, Deserialize)]
+pub struct DailySales {
+    /// `YYYY-MM-DD`.
+    pub day: String,
+    pub orders: i64,
+    pub sales: String,
 }
