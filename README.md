@@ -32,6 +32,10 @@ commande en route.
 La page `/commandes/{id}` suit une commande (transporteur, étapes, articles). Une fois livrée, on y
 note la livraison et chaque produit, et on peut remettre les mêmes articles au panier.
 
+La page `/coupons` (clients) liste les coupons utilisables, les personnels en premier, avec leur
+dernier jour. Si le panier atteint le minimum, « Utiliser maintenant » ouvre le panier avec le
+code appliqué ; sinon une barre montre ce qu'il manque.
+
 La page `/promotions` liste les produits qui ont une promotion en cours, la plus forte remise en
 premier, avec son dernier jour.
 

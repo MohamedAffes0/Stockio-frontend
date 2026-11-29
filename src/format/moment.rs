@@ -62,6 +62,15 @@ pub(super) fn month_name(month: u32) -> &'static str {
 }
 
 impl Moment {
+    /// Days since a fixed date, to count those between two moments.
+    pub(super) fn day_number(&self) -> i64 {
+        // Years start in March, so that the leap day is the last one.
+        let year = i64::from(self.year) - i64::from(self.month <= 2);
+        let month = i64::from((self.month + 9) % 12);
+        let leap_days = year / 4 - year / 100 + year / 400;
+        365 * year + leap_days + (153 * month + 2) / 5 + i64::from(self.day)
+    }
+
     /// `18:00`.
     pub(super) fn clock(&self) -> String {
         format!("{:02}:{:02}", self.hour, self.minute)

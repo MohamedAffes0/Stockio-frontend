@@ -82,6 +82,7 @@ mod tests {
             discount_percent: percent.into(),
             min_order_amount: minimum.into(),
             ends_at: String::new(),
+            client_id: None,
         }
     }
 

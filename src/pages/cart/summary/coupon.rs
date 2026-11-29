@@ -1,6 +1,7 @@
 //! The coupon code, checked against the coupons of the client.
 
 use leptos::{ev::SubmitEvent, prelude::*, task::spawn_local};
+use leptos_router::hooks::use_query_map;
 
 use super::price;
 use crate::{api, data::models::Coupon, pages::cart::totals::Totals};
@@ -14,8 +15,7 @@ pub fn CouponField(
     let checking = RwSignal::new(false);
     let refused = RwSignal::new(None::<&'static str>);
 
-    let submit = move |event: SubmitEvent| {
-        event.prevent_default();
+    let apply = move || {
         let typed = code.get_untracked().trim().to_uppercase();
         refused.set(None);
         if typed.is_empty() {
@@ -40,6 +40,17 @@ pub fn CouponField(
             }
         });
     };
+
+    let submit = move |event: SubmitEvent| {
+        event.prevent_default();
+        apply();
+    };
+
+    // `?coupon=` carries the code chosen on the coupons page.
+    if let Some(chosen) = use_query_map().get_untracked().get("coupon") {
+        code.set(chosen);
+        apply();
+    }
 
     // Follows the cart: the minimum may be reached later.
     let error = move || {

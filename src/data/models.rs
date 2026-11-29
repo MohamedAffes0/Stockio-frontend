@@ -63,6 +63,8 @@ pub struct Coupon {
     pub discount_percent: String,
     pub min_order_amount: String,
     pub ends_at: String,
+    /// `None` for a public coupon, the connected client for a personal one.
+    pub client_id: Option<i64>,
 }
 
 #[derive(Clone, Deserialize)]
