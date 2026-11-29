@@ -78,7 +78,8 @@ src/
   components/     réutilisables : layout/ (en-tête, navigation, pied de page), product/, ui/
   pages/          une page par module ; home/ a un fichier par section
 styles/           tokens.css (couleurs, polices), base.css, puis un fichier par composant dans
-                  layout/, ui/, product/, pages/ et home/
+                  layout/, ui/, product/, pages/ (un sous-dossier par page à plusieurs
+                  fichiers) et home/
 public/images/    photos
 ```
 
