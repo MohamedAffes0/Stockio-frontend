@@ -4,7 +4,7 @@ use serde::Deserialize;
 
 use super::{ApiError, authorized};
 use crate::data::{
-    dashboard::{DailySales, Overview},
+    dashboard::{DailySales, Overview, ProductSales},
     models::CurrentState,
     period::Period,
 };
@@ -32,4 +32,10 @@ pub async fn current_state() -> Result<CurrentState, ApiError> {
 pub async fn daily_sales(period: Period) -> Result<Vec<DailySales>, ApiError> {
     let url = format!("/stats/sales?{}", query(period));
     Ok(authorized::get::<Items<DailySales>>(&url).await?.items)
+}
+
+/// Highest sales first.
+pub async fn top_products(period: Period) -> Result<Vec<ProductSales>, ApiError> {
+    let url = format!("/stats/top-products?{}&limit=5", query(period));
+    Ok(authorized::get::<Items<ProductSales>>(&url).await?.items)
 }

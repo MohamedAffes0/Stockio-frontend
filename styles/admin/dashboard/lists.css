@@ -1,4 +1,4 @@
-/* Orders by status. */
+/* Orders by status, and the ranking of the products. */
 .statuses ul {
   display: grid;
   gap: 0.875rem;
@@ -29,4 +29,66 @@
   height: 100%;
   background: var(--green);
   border-radius: 99px;
+}
+
+.top-products table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+.top-products th {
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-align: left;
+  color: var(--muted);
+}
+
+.top-products th,
+.top-products td {
+  padding: 0.625rem 0.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.top-products tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.top-products th:first-child {
+  width: 1.75rem;
+}
+
+.top-products th:nth-child(3) {
+  width: 3.5rem;
+}
+
+.top-products th:nth-child(4) {
+  width: 6rem;
+}
+
+.top-products th:nth-child(n + 3),
+.top-products td:nth-child(n + 3) {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.top-products td:first-child {
+  color: var(--muted);
+}
+
+/* Names take two lines at most. */
+.top-products td span {
+  display: -webkit-box;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.top-products td small {
+  display: block;
+}
+
+.top-products td small {
+  color: var(--muted);
 }

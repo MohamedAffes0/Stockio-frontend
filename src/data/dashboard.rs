@@ -34,3 +34,32 @@ pub struct DailySales {
     pub orders: i64,
     pub sales: String,
 }
+
+#[derive(Clone, Deserialize)]
+pub struct ProductSales {
+    pub sku: String,
+    pub name: String,
+    pub units: i64,
+    pub sales: String,
+}
+
+#[derive(Clone, Deserialize)]
+pub struct Alert {
+    /// `stockout_risk`, `overstock` or `delivery_delay_risk`.
+    pub alert_type: String,
+    pub entity_id: i64,
+    /// `None` for a delivery.
+    pub entity_name: Option<String>,
+    /// `info`, `warning` or `critical`.
+    pub severity: String,
+    pub message: String,
+}
+
+#[derive(Clone, Deserialize)]
+pub struct ForecastStatus {
+    /// A forecast or alert job is running.
+    pub running: bool,
+    pub model: Option<String>,
+    /// `YYYY-MM-DD`.
+    pub forecast_to: Option<String>,
+}

@@ -1,17 +1,21 @@
 //! `/admin`: the dashboard, one file per block.
 
+mod alerts;
 mod chart;
 mod figures;
+mod forecast;
 mod labels;
 mod period_tabs;
 mod scale;
 mod statuses;
 mod todo;
+mod top_products;
 
 use leptos::prelude::*;
 
 use self::{
-    chart::SalesChart, figures::Figures, period_tabs::PeriodTabs, statuses::Statuses, todo::Todo,
+    alerts::Alerts, chart::SalesChart, figures::Figures, period_tabs::PeriodTabs,
+    statuses::Statuses, todo::Todo, top_products::TopProducts,
 };
 use crate::{
     api::{self, ApiError},
@@ -71,6 +75,10 @@ fn Dashboard() -> impl IntoView {
         let period = choice.get().period(today);
         async move { api::stats::daily_sales(period).await }
     });
+    let products = LocalResource::new(move || {
+        let period = choice.get().period(today);
+        async move { api::stats::top_products(period).await }
+    });
     let read_at = move || {
         let read = overview.get()?.ok()?.read_at?;
         Some(format!(" · données à jour à {read}"))
@@ -102,6 +110,10 @@ fn Dashboard() -> impl IntoView {
             <div class="dashboard-row dashboard-row-chart">
                 <SalesChart sales=sales today=today />
                 <Statuses overview=overview today=today />
+            </div>
+            <div class="dashboard-row">
+                <TopProducts products=products />
+                <Alerts overview=overview />
             </div>
         </div>
     }
