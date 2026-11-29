@@ -5,7 +5,11 @@ use leptos::prelude::*;
 use leptos_router::components::A;
 
 use super::{Entry, footer::Footer};
-use crate::{api, components::ui::icon::Icon, format};
+use crate::{
+    api,
+    components::{order::badge::OrderBadge, ui::icon::Icon},
+    format,
+};
 
 /// Photos shown on a card.
 const PHOTOS: usize = 3;
@@ -37,25 +41,13 @@ async fn content(order_id: i64) -> Option<Content> {
     Some(Content { units, photos })
 }
 
-/// Label and color of each value of `orders.status`.
-fn badge(status: &str) -> (&'static str, &'static str) {
-    match status {
-        "pending" => ("En attente", "waiting"),
-        "confirmed" => ("Confirmée", "moving"),
-        "shipped" => ("En route", "moving"),
-        "delivered" => ("Livrée", "done"),
-        "cancelled" => ("Annulée", "stopped"),
-        _ => ("Retournée", "stopped"),
-    }
-}
-
 #[component]
 pub fn OrderCard(entry: Entry, cancelled: Callback<()>) -> impl IntoView {
     let id = entry.order.id;
     let number = format!("Commande n° {}", format::order_number(id));
     let date = format::short_date(&entry.order.ordered_at);
     let total = format::price(&entry.order.total);
-    let (status, color) = badge(&entry.order.status);
+    let status = entry.order.status.clone();
     let content = LocalResource::new(move || content(id));
     let found = move || content.get().flatten();
     let units = move || found().map(|content| format!(" · {}", format::articles(content.units)));
@@ -69,7 +61,7 @@ pub fn OrderCard(entry: Entry, cancelled: Callback<()>) -> impl IntoView {
                     </h2>
                     <p>{date} {units}</p>
                 </div>
-                <span class=format!("order-badge {color}")>{status}</span>
+                <OrderBadge status=status />
             </div>
             <div class="order-card-content">
                 <ul class="order-photos">
