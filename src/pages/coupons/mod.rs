@@ -1,6 +1,7 @@
 //! `/coupons`: the coupons the client can still use.
 
 mod card;
+mod expiry;
 
 use leptos::prelude::*;
 use leptos_router::components::A;
@@ -89,6 +90,7 @@ fn Coupons() -> impl IntoView {
                             .into_any()
                     }
                     Some(Ok(list)) => {
+                        let now = String::from(js_sys::Date::new_0().to_iso_string());
                         view! {
                             <ul class="coupons-list">
                                 {sorted(list)
@@ -98,6 +100,7 @@ fn Coupons() -> impl IntoView {
                                             <CouponCard
                                                 coupon=coupon
                                                 cart_total=cart_total
+                                                now=now.clone()
                                             />
                                         }
                                     })

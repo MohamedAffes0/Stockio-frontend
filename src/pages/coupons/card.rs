@@ -2,6 +2,7 @@
 
 use leptos::prelude::*;
 
+use super::expiry::expiry;
 use crate::{components::ui::icon::Icon, data::models::Coupon, format};
 
 #[component]
@@ -9,6 +10,7 @@ pub fn CouponCard(
     coupon: Coupon,
     /// In millimes, `None` until the cart is read.
     cart_total: Signal<Option<i64>>,
+    now: String,
 ) -> impl IntoView {
     let personal = coupon.client_id.is_some();
     // 0 when any order will do.
@@ -21,6 +23,7 @@ pub fn CouponCard(
         terms.push_str(" · coupon personnel");
     }
     let discount = format!("−{}", format::percent(&coupon.discount_percent));
+    let end = expiry(&coupon.ends_at, &now);
     let code = coupon.code;
 
     view! {
@@ -41,6 +44,15 @@ pub fn CouponCard(
                     })}
                 <h2>{code.clone()}</h2>
                 <p class="coupon-card-terms">{terms}</p>
+                {end
+                    .map(|(sentence, soon)| {
+                        view! {
+                            <p class="coupon-card-end" class:soon=soon>
+                                <Icon name="clock" />
+                                {sentence}
+                            </p>
+                        }
+                    })}
                 {move || {
                     cart_total
                         .get()

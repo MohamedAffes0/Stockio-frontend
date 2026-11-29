@@ -19,6 +19,16 @@ pub fn short_date(date: &str) -> String {
     format!("{} {} {}", at.day, at.short_month(), at.year)
 }
 
+/// `"5 déc."`, in Tunisian time.
+pub fn short_day(date: &str) -> Option<String> {
+    tunisian(date).map(|at| format!("{} {}", at.day, at.short_month()))
+}
+
+/// Calendar days from `now` to `date`, in Tunisian time.
+pub fn days_until(date: &str, now: &str) -> Option<i64> {
+    Some(tunisian(date)?.day_number() - tunisian(now)?.day_number())
+}
+
 /// `"4 novembre"`, in Tunisian time.
 pub fn tunisian_day(date: &str) -> Option<String> {
     tunisian(date).map(|at| at.day_name())
@@ -107,6 +117,21 @@ mod tests {
         assert_eq!(at("2026-11-21T12:15:00Z"), "Aujourd'hui, 13:15");
         assert_eq!(at("2026-11-19T09:12:00Z"), "19 nov., 10:12");
         assert_eq!(tunisian_day("2026-11-03T23:30:00Z").unwrap(), "4 novembre");
+    }
+
+    #[test]
+    fn counts_the_calendar_days_left() {
+        let now = "2026-11-29T22:00:00Z";
+        let left = |date| days_until(date, now).unwrap();
+        assert_eq!(left("2026-11-29T22:30:00Z"), 0);
+        assert_eq!(left("2026-11-30T23:30:00Z"), 2);
+        assert_eq!(left("2026-12-05T12:00:00Z"), 6);
+        assert_eq!(left("2027-11-29T12:00:00Z"), 365);
+        assert_eq!(
+            days_until("2028-03-01T12:00:00Z", "2028-02-28T12:00:00Z"),
+            Some(2)
+        );
+        assert_eq!(short_day("2026-12-05T12:00:00Z").unwrap(), "5 déc.");
     }
 
     #[test]

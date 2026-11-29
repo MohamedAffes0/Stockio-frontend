@@ -67,6 +67,18 @@
   font-size: 0.8125rem;
 }
 
+.coupon-card-end {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.coupon-card-end.soon {
+  color: var(--red);
+}
+
 .coupon-card-reach {
   display: grid;
   justify-self: stretch;

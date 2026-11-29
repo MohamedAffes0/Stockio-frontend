@@ -6,7 +6,8 @@ mod money;
 mod text;
 
 pub use dates::{
-    day_from, day_month, deadline, short_date, stamp, time, tunisian_date_time, tunisian_day,
+    day_from, day_month, days_until, deadline, short_date, short_day, stamp, time,
+    tunisian_date_time, tunisian_day,
 };
 pub use money::{amount, line_total, percent, percent_of, price, thousandths};
 pub use text::{articles, initials, order_number, orders, products};
