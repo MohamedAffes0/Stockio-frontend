@@ -1,14 +1,20 @@
-//! `/commandes/{id}`: following an order.
+//! `/commandes/{id}`: following an order, then rating what was received.
 
 mod carrier;
+mod delivery_rating;
 mod headline;
 mod items;
+mod product_ratings;
+mod rebuy;
 mod timeline;
 
 use leptos::prelude::*;
 use leptos_router::{components::A, hooks::use_params_map};
 
-use self::{carrier::CarrierCard, headline::Headline, items::Items, timeline::Timeline};
+use self::{
+    carrier::CarrierCard, delivery_rating::DeliveryRating, headline::Headline, items::Items,
+    product_ratings::ProductRatings, rebuy::Rebuy, timeline::Timeline,
+};
 use crate::{
     api,
     components::{
@@ -97,10 +103,11 @@ fn Content(
                 <p>{placed}</p>
             </header>
             <Headline order=order.clone() delivery=delivery.clone() now=now.clone() />
-            {{
-                    let status = order.status.as_str();
+            {match order.status.as_str() {
+                "delivered" => view! { <Received order=order delivery=delivery /> }.into_any(),
+                status => {
                     let open = matches!(status, "pending" | "confirmed");
-                    let stopped = matches!(status, "delivered" | "cancelled" | "returned");
+                    let stopped = matches!(status, "cancelled" | "returned");
                     view! {
                         <div class="order-columns" class:single=stopped>
                             {(!stopped)
@@ -118,6 +125,7 @@ fn Content(
                                 })}
                             <div class="order-column">
                                 <Items order=order.clone() />
+                                {stopped.then(|| view! { <Rebuy items=order.items /> })}
                                 {open
                                     .then(|| {
                                         view! {
@@ -134,7 +142,32 @@ fn Content(
                         </div>
                     }
                         .into_any()
+                }
             }}
+        </div>
+    }
+}
+
+/// A delivered order: the ratings, and buying again.
+#[component]
+fn Received(order: PlacedOrder, delivery: Option<Delivery>) -> impl IntoView {
+    let alone = delivery.is_none();
+
+    view! {
+        <div class="order-columns" class:single=alone>
+            {delivery
+                .map(|delivery| {
+                    view! {
+                        <div class="order-column">
+                            <DeliveryRating delivery=delivery />
+                        </div>
+                    }
+                })}
+            <div class="order-column">
+                <ProductRatings items=order.items.clone() />
+                <Rebuy items=order.items />
+                <Problem />
+            </div>
         </div>
     }
 }

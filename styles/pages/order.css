@@ -81,6 +81,11 @@
   object-fit: cover;
 }
 
+.order-rebuy .button {
+  width: 100%;
+  min-height: 3.25rem;
+}
+
 .order-problem {
   display: flex;
   align-items: center;
