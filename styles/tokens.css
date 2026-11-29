@@ -21,6 +21,7 @@
   --gutter: 1rem;
   --page-width: 72.25rem;
   --bottom-nav-height: 4rem;
+  --sidebar-width: 15.5rem;
 }
 
 @media (min-width: 640px) {

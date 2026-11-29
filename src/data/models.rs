@@ -107,3 +107,15 @@ pub struct Shipping {
     /// Shipping is free from this amount.
     pub free_threshold: String,
 }
+
+#[derive(Clone, Deserialize)]
+pub struct CurrentState {
+    /// Orders pending or confirmed.
+    pub orders_to_process: i64,
+    /// Deliveries assigned or in transit.
+    pub deliveries_in_progress: i64,
+    /// Open stockout and overstock alerts.
+    pub open_stock_alerts: i64,
+    /// Open delivery delay alerts.
+    pub open_delay_alerts: i64,
+}
