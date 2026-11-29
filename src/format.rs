@@ -88,6 +88,48 @@ pub fn day_month(date: &str) -> String {
     parsed().unwrap_or_else(|| date.to_owned())
 }
 
+/// `90698` becomes `"90 698"`.
+pub fn order_number(id: i64) -> String {
+    let digits = id.to_string();
+    let mut text = String::new();
+    for (index, digit) in digits.chars().enumerate() {
+        if index > 0 && (digits.len() - index).is_multiple_of(3) {
+            text.push(' ');
+        }
+        text.push(digit);
+    }
+    text
+}
+
+/// A UTC date in Tunisian time, one hour ahead all year:
+/// `"2026-11-30T23:32:00Z"` becomes `"1 décembre à 00:32"`. Unreadable dates
+/// are kept as sent.
+pub fn tunisian_date_time(date: &str) -> String {
+    let parsed = || {
+        let number = |range: std::ops::Range<usize>| date.get(range)?.parse::<u32>().ok();
+        let (year, mut month, mut day) = (number(0..4)?, number(5..7)?, number(8..10)?);
+        let (mut hour, minute) = (number(11..13)? + 1, number(14..16)?);
+        if hour == 24 {
+            hour = 0;
+            day += 1;
+            let leap =
+                year.is_multiple_of(4) && (!year.is_multiple_of(100) || year.is_multiple_of(400));
+            let length = match month {
+                2 => 28 + u32::from(leap),
+                4 | 6 | 9 | 11 => 30,
+                _ => 31,
+            };
+            if day > length {
+                day = 1;
+                month = month % 12 + 1;
+            }
+        }
+        let name = MONTHS.get(month.checked_sub(1)? as usize)?;
+        Some(format!("{day} {name} à {hour:02}:{minute:02}"))
+    };
+    parsed().unwrap_or_else(|| date.to_owned())
+}
+
 /// `"Amira Mansouri"` becomes `"AM"`: first and last words.
 pub fn initials(name: &str) -> String {
     let mut words = name.split_whitespace();
@@ -139,6 +181,22 @@ mod tests {
         assert_eq!(initials("amel ben ali"), "AA");
         assert_eq!(initials("Élyès"), "É");
         assert_eq!(initials("  "), "");
+    }
+
+    #[test]
+    fn separates_the_thousands_of_order_numbers() {
+        assert_eq!(order_number(7), "7");
+        assert_eq!(order_number(90698), "90 698");
+        assert_eq!(order_number(1234567), "1 234 567");
+    }
+
+    #[test]
+    fn writes_dates_in_tunisian_time() {
+        let local = tunisian_date_time;
+        assert_eq!(local("2026-11-30T13:32:05Z"), "30 novembre à 14:32");
+        assert_eq!(local("2026-11-30T23:05:00Z"), "1 décembre à 00:05");
+        assert_eq!(local("2028-02-28T23:00:00Z"), "29 février à 00:00");
+        assert_eq!(local("bientôt"), "bientôt");
     }
 
     #[test]

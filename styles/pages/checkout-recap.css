@@ -1,0 +1,122 @@
+/* Checkout: amounts and the confirmation button. Small screens first. */
+.recap-card {
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.recap-items {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.875rem;
+}
+
+.recap-items ul {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.recap-items li {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.5rem;
+  background: var(--sand);
+}
+
+.recap-items img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.recap-items a {
+  color: var(--muted);
+}
+
+.recap-card dl {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.recap-card dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.recap-card dt,
+.recap-card dd.none {
+  color: var(--muted);
+}
+
+.recap-discount dd {
+  color: var(--red);
+}
+
+.recap-note {
+  margin-block: 1rem;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.recap-blocked {
+  margin-top: 0.75rem;
+  color: var(--red);
+  font-size: 0.8125rem;
+}
+
+.recap-blocked a {
+  text-decoration: underline;
+}
+
+.checkout-confirm p {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.checkout-confirm strong {
+  font-size: 1.25rem;
+}
+
+.checkout-confirm .button {
+  width: 100%;
+  min-height: 3.25rem;
+}
+
+/* The total and the button stay in reach. */
+@media (max-width: 639px) {
+  .checkout-confirm {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 20;
+    padding: 0.75rem var(--gutter) calc(0.75rem + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+  }
+}
+
+@media (min-width: 640px) {
+  .checkout-confirm {
+    margin-top: 1.25rem;
+  }
+
+  .checkout-confirm strong {
+    font-size: 1.75rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .checkout-recap {
+    position: sticky;
+    top: 1rem;
+  }
+}

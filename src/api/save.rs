@@ -36,6 +36,10 @@ pub(super) async fn delete(path: &str) -> Result<Response, SaveError> {
     accepted(authorized::delete(path).await?)
 }
 
+pub(super) async fn post<B: Serialize>(path: &str, body: &B) -> Result<Response, SaveError> {
+    accepted(authorized::post(path, body).await?)
+}
+
 pub(super) async fn put<B: Serialize>(path: &str, body: &B) -> Result<Response, SaveError> {
     accepted(authorized::put(path, body).await?)
 }
