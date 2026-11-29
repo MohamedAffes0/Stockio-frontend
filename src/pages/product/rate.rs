@@ -2,7 +2,7 @@ use leptos::prelude::*;
 
 use crate::{
     api::{self, save::SaveError},
-    components::ui::{form_notice::FormNotice, icon::Icon},
+    components::ui::{form_notice::FormNotice, star_buttons::StarButtons},
     data::saving::Saving,
 };
 
@@ -34,30 +34,18 @@ pub fn RateProduct(
 
     view! {
         <div class="rate">
-            <p id="rate-title">
+            <p>
                 {move || match current() {
                     Some(rating) => format!("Votre note : {rating} sur 5"),
                     None => "Votre note".to_owned(),
                 }}
             </p>
-            <div class="rate-stars" role="group" aria-labelledby="rate-title">
-                {(1..=5_u8)
-                    .map(|rating| {
-                        view! {
-                            <button
-                                type="button"
-                                class:selected=move || { current().is_some_and(|own| rating <= own) }
-                                aria-pressed=move || (current() == Some(rating)).to_string()
-                                aria-label=format!("{rating} sur 5")
-                                disabled=move || saving.sending.get()
-                                on:click=move |_| rate(rating)
-                            >
-                                <Icon name="star" />
-                            </button>
-                        }
-                    })
-                    .collect_view()}
-            </div>
+            <StarButtons
+                current=Signal::derive(current)
+                disabled=saving.sending
+                on_choose=rate
+                label="Votre note"
+            />
             <FormNotice notice=saving.notice />
         </div>
     }

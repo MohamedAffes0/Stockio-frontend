@@ -67,10 +67,17 @@ pub struct Coupon {
 
 #[derive(Clone, Deserialize)]
 pub struct Delivery {
+    pub id: i64,
     pub order_id: i64,
     /// `assigned`, `in_transit`, `delivered` or `failed`.
     pub status: String,
     pub promised_at: Option<String>,
+    pub carrier_company: Option<String>,
+    pub carrier_phone: Option<String>,
+    pub shipped_at: Option<String>,
+    pub delivered_at: Option<String>,
+    pub distance_km: Option<String>,
+    pub client_rating: Option<u8>,
 }
 
 #[derive(Clone, Deserialize)]

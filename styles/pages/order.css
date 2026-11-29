@@ -1,0 +1,174 @@
+/* One order: heading, headline and columns. Small screens first. */
+.order-page {
+  padding-bottom: 2rem;
+}
+
+.order-page-heading {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 0.75rem;
+  padding-block: 0.75rem;
+}
+
+.order-back {
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: #ecebe3;
+}
+
+.order-page-heading h1 {
+  font-family: var(--font-text);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.order-page-heading p {
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.order-headline {
+  display: grid;
+  justify-items: start;
+  gap: 0.5rem;
+  margin-block: 1.5rem 1rem;
+}
+
+.order-headline h2 {
+  font-size: 2.25rem;
+  line-height: 1.1;
+}
+
+.order-headline p {
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.order-columns,
+.order-column {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 1rem;
+}
+
+.order-box {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-large);
+  background: var(--surface);
+}
+
+.order-thumbnail {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  background: var(--sand);
+  color: var(--muted);
+}
+
+.order-thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.order-rebuy .button {
+  width: 100%;
+  min-height: 3.25rem;
+}
+
+.order-problem {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.order-problem a {
+  padding-block: 0.5rem;
+  text-decoration: underline;
+}
+
+.order-page-cancel {
+  text-align: center;
+}
+
+.order-page-cancel button {
+  padding: 0.5rem;
+  border: 0;
+  background: none;
+  color: var(--red);
+  font-size: 0.8125rem;
+  text-decoration: underline;
+}
+
+.order-page-cancel button.keep {
+  color: var(--text);
+}
+
+/* The page has its own heading and no tab bar. */
+@media (max-width: 639px) {
+  body:has(.order-page) .header,
+  body:has(.order-page) .bottom-nav {
+    display: none;
+  }
+
+  body:has(.order-page) {
+    padding-bottom: 0;
+  }
+
+  .order-page-heading {
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+  }
+}
+
+@media (min-width: 640px) {
+  .order-page {
+    padding-top: 1rem;
+  }
+
+  .order-headline h2 {
+    font-size: 2.75rem;
+  }
+}
+
+/* Narrower than the site until two columns fit. */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .order-page {
+    max-width: 36rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  body:has(.order-page) .category-nav {
+    display: none;
+  }
+
+  .order-page {
+    padding-bottom: 3rem;
+  }
+
+  .order-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 2rem;
+  }
+
+  .order-columns.single {
+    grid-template-columns: minmax(0, 36rem);
+  }
+}

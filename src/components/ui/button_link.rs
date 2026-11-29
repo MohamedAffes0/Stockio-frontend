@@ -8,7 +8,11 @@ pub enum ButtonStyle {
 
 /// A link that looks like a button.
 #[component]
-pub fn ButtonLink(href: &'static str, style: ButtonStyle, children: Children) -> impl IntoView {
+pub fn ButtonLink(
+    #[prop(into)] href: String,
+    style: ButtonStyle,
+    children: Children,
+) -> impl IntoView {
     let class = match style {
         ButtonStyle::Primary => "button button-primary",
         ButtonStyle::Outline => "button button-outline",

@@ -1,0 +1,100 @@
+/* Rating the delivery and the products received. */
+.order-delivery-rating {
+  display: grid;
+  justify-items: center;
+  gap: 0.625rem;
+  padding: 1.25rem 1rem;
+  text-align: center;
+}
+
+.order-delivery-rating > .icon {
+  font-size: 1.5rem;
+  color: var(--green);
+}
+
+.order-delivery-rating h2 {
+  font-family: var(--font-text);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.order-delivery-rating .rate-stars button {
+  font-size: 1.875rem;
+}
+
+.order-delivery-rating p[role="status"] {
+  color: #22663c;
+  font-size: 0.8125rem;
+}
+
+.order-product-ratings h2 {
+  font-family: var(--font-text);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.order-product-ratings > p {
+  margin-block: 0.5rem 0.75rem;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.order-product-ratings ul {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.order-product-ratings li {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 1rem;
+}
+
+.order-product-ratings li > div {
+  min-width: 0;
+}
+
+.order-product-ratings .order-thumbnail {
+  width: 3.875rem;
+  height: 3.875rem;
+}
+
+.order-product-ratings a,
+.order-product-ratings small {
+  display: block;
+}
+
+.order-product-ratings a {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.order-product-ratings small {
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.order-product-stars {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Compact stars, still tall enough to touch. */
+.order-product-stars .rate-stars button {
+  width: 1.75rem;
+  font-size: 1.125rem;
+}
+
+.order-product-stars span {
+  color: #22663c;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* Grey until chosen, on this page only. */
+.order-delivery-rating .rate-stars button:not(.selected),
+.order-product-stars .rate-stars button:not(.selected) {
+  color: #c9c6bb;
+}

@@ -31,45 +31,6 @@
   font-size: 0.8125rem;
 }
 
-.order-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.25rem 0.625rem;
-  border-radius: 99px;
-  font-size: 0.75rem;
-  font-weight: 500;
-  white-space: nowrap;
-}
-
-.order-badge::before {
-  content: "";
-  width: 0.375rem;
-  height: 0.375rem;
-  border-radius: 50%;
-  background: currentColor;
-}
-
-.order-badge.waiting {
-  background: var(--amber-soft);
-  color: var(--amber);
-}
-
-.order-badge.moving {
-  background: var(--green-soft);
-  color: var(--green);
-}
-
-.order-badge.done {
-  background: #ddf0e2;
-  color: #22663c;
-}
-
-.order-badge.stopped {
-  background: #eeede8;
-  color: var(--muted);
-}
-
 .order-card-content {
   min-height: 2.75rem;
   margin-block: 0.875rem;

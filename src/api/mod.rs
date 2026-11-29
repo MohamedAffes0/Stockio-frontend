@@ -7,6 +7,7 @@ pub mod cart;
 pub mod catalog;
 mod client;
 pub mod coupons;
+pub mod deliveries;
 pub mod orders;
 pub mod products;
 pub mod profile;

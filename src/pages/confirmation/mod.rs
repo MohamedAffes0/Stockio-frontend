@@ -112,7 +112,7 @@ fn Placed(order: PlacedOrder, cancelled: Callback<()>) -> impl IntoView {
             <p class="confirmation-message">{message}</p>
             {stopped.is_none().then(|| view! { <Timeline order=order.clone() /> })}
             <Details order=order />
-            <ButtonLink href="/commandes" style=ButtonStyle::Primary>
+            <ButtonLink href=format!("/commandes/{order_id}") style=ButtonStyle::Primary>
                 "Suivre ma commande"
                 <Icon name="arrow-right" />
             </ButtonLink>
