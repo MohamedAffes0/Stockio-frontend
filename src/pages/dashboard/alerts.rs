@@ -5,7 +5,7 @@ use leptos::prelude::*;
 use super::{Compared, forecast::Forecast};
 use crate::{
     api::{self, ApiError, Remote},
-    data::dashboard::Alert,
+    data::alert::Alert,
     format::order_number,
 };
 

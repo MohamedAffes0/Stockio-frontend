@@ -17,10 +17,10 @@ use self::{
     alerts::Alerts, chart::SalesChart, figures::Figures, period_tabs::PeriodTabs,
     statuses::Statuses, todo::Todo, top_products::TopProducts,
 };
+use super::admin_gate::AdminGate;
 use crate::{
     api::{self, ApiError},
-    components::ui::status_message::StatusMessage,
-    data::{dashboard::Overview, day::Day, period::Choice, session::Session},
+    data::{dashboard::Overview, day::Day, period::Choice},
     format,
 };
 
@@ -48,16 +48,10 @@ async fn compared(choice: Choice, today: Day) -> Result<Compared, ApiError> {
 
 #[component]
 pub fn DashboardPage() -> impl IntoView {
-    let session = expect_context::<Session>();
-    let is_admin = Memo::new(move |_| session.user.get().is_some_and(|user| user.role == "admin"));
-
     view! {
-        <Show
-            when=move || is_admin.get()
-            fallback=|| view! { <StatusMessage text="Chargement…" /> }
-        >
+        <AdminGate>
             <Dashboard />
-        </Show>
+        </AdminGate>
     }
 }
 

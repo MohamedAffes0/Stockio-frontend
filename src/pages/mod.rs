@@ -1,6 +1,8 @@
 //! One module per route.
 
 pub mod account;
+pub mod admin_alerts;
+mod admin_gate;
 pub mod cart;
 pub mod catalog;
 pub mod checkout;
