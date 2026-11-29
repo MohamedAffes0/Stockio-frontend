@@ -2,9 +2,12 @@
 
 pub mod cart;
 pub mod categories;
+pub mod dashboard;
+pub mod day;
 pub mod links;
 pub mod models;
 pub mod order;
+pub mod period;
 pub mod profile;
 pub mod profile_options;
 pub mod saving;

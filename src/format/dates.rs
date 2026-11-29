@@ -29,6 +29,11 @@ pub fn days_until(date: &str, now: &str) -> Option<i64> {
     Some(tunisian(date)?.day_number() - tunisian(now)?.day_number())
 }
 
+/// The Tunisian day of a moment: `"2026-11-29"`.
+pub fn tunisian_iso_day(date: &str) -> Option<String> {
+    tunisian(date).map(|at| format!("{:04}-{:02}-{:02}", at.year, at.month, at.day))
+}
+
 /// `"4 novembre"`, in Tunisian time.
 pub fn tunisian_day(date: &str) -> Option<String> {
     tunisian(date).map(|at| at.day_name())

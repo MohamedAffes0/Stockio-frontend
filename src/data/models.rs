@@ -110,10 +110,14 @@ pub struct Shipping {
 
 #[derive(Clone, Deserialize)]
 pub struct CurrentState {
-    /// Orders pending or confirmed.
-    pub orders_to_process: i64,
+    /// Orders waiting for their confirmation.
+    pub pending_orders: i64,
     /// Deliveries assigned or in transit.
     pub deliveries_in_progress: i64,
+    /// Active products without stock.
+    pub out_of_stock: i64,
+    /// Active products in stock, at or below their reorder point.
+    pub low_stock: i64,
     /// Open stockout and overstock alerts.
     pub open_stock_alerts: i64,
     /// Open delivery delay alerts.

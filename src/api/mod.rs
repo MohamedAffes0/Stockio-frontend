@@ -1,6 +1,7 @@
 //! Calls to the backend.
 
 pub mod account;
+pub mod alerts;
 pub mod auth;
 pub mod authorized;
 pub mod cart;
@@ -8,6 +9,7 @@ pub mod catalog;
 mod client;
 pub mod coupons;
 pub mod deliveries;
+pub mod forecasts;
 pub mod orders;
 pub mod products;
 pub mod profile;

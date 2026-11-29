@@ -1,0 +1,121 @@
+/* Bar chart of the sales. */
+.chart-body {
+  display: flex;
+  gap: 0.5rem;
+  height: 16rem;
+  margin-top: 1.25rem;
+  padding-bottom: 1.5rem;
+}
+
+.chart-axis,
+.chart-grid {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.chart-axis {
+  min-width: 2rem;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+/* Each label sits on its line. */
+.chart-axis span {
+  height: 0;
+  line-height: 0;
+}
+
+.chart-plot {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.chart-grid {
+  position: absolute;
+  inset: 0;
+}
+
+.chart-grid span {
+  height: 0;
+  border-top: 1px solid var(--border);
+}
+
+.chart-bars {
+  position: relative;
+  display: flex;
+  height: 100%;
+}
+
+/* The whole column is the target, not only the bar. */
+.chart-bars button {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  justify-content: center;
+  min-width: 0;
+  padding: 0 1px;
+  background: none;
+  border: 0;
+}
+
+.chart-bar {
+  width: 100%;
+  max-width: 1.5rem;
+  background: #6b7462;
+  border-radius: 4px 4px 0 0;
+}
+
+.chart-bars button.shown .chart-bar {
+  background: var(--green);
+}
+
+.chart-bars button.unfinished .chart-bar {
+  background: var(--green-soft);
+}
+
+.chart-tick {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 50%;
+  font-size: 0.75rem;
+  white-space: nowrap;
+  color: var(--muted);
+  transform: translateX(-50%);
+}
+
+.chart-tooltip {
+  position: absolute;
+  top: 0;
+  z-index: 1;
+  display: grid;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  white-space: nowrap;
+  color: #fff;
+  background: var(--green-dark);
+  border-radius: 0.625rem;
+  pointer-events: none;
+}
+
+.chart-tooltip strong {
+  font-size: 0.875rem;
+}
+
+.chart-legend {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.chart-legend span {
+  width: 0.625rem;
+  height: 0.625rem;
+  background: var(--green-soft);
+  border-radius: 3px;
+}

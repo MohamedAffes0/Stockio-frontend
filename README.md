@@ -41,10 +41,16 @@ client. Ouverte depuis une commande (`?commande={id}`), ses réponses suivent l'
 le transporteur peut être appelé tant que le colis est en route. Aucun message n'est envoyé par
 l'application. Le numéro et l'adresse du service client (`src/data/support.rs`) sont fictifs.
 
-Un compte admin n'a pas la boutique : il arrive sur `/admin` (tableau de bord, dont le contenu
-reste à faire), avec son menu à gauche, ouvert par un bouton sur petit écran. Les compteurs du
-menu viennent de `GET /stats/overview`. Les autres entrées du menu sont à construire. Seul `/compte`
-est commun ; les autres comptes sont renvoyés hors de `/admin`.
+Un compte admin n'a pas la boutique : il arrive sur `/admin`, avec son menu à gauche, ouvert par un
+bouton sur petit écran. Les compteurs du menu viennent de `GET /stats/overview`. Les autres entrées
+du menu sont à construire. Seul `/compte` est commun ; les autres comptes sont renvoyés hors de
+`/admin`.
+
+Le tableau de bord montre, pour 7 jours, 30 jours, le mois en cours ou des dates choisies, le
+chiffre d'affaires, les commandes, le panier moyen et les nouveaux clients, comparés à la période
+précédente (aux mêmes jours du mois précédent pour un mois), les ventes par jour (par mois au-delà
+de 62 jours), les statuts et les meilleures ventes. S'y ajoutent ce qui reste à traiter, une alerte
+ouverte de chaque type et l'état des prévisions, qu'on peut recalculer.
 
 La page `/promotions` liste les produits qui ont une promotion en cours, la plus forte remise en
 premier, avec son dernier jour.

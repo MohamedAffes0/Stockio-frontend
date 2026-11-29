@@ -57,8 +57,23 @@ pub(super) fn tunisian(date: &str) -> Option<Moment> {
     })
 }
 
-pub(super) fn month_name(month: u32) -> &'static str {
+pub fn month_name(month: u32) -> &'static str {
     MONTHS[month as usize - 1]
+}
+
+/// `nov.`, or the whole name of a short month.
+pub fn short_month_name(month: u32) -> &'static str {
+    match month {
+        1 => "janv.",
+        2 => "févr.",
+        4 => "avr.",
+        7 => "juil.",
+        9 => "sept.",
+        10 => "oct.",
+        11 => "nov.",
+        12 => "déc.",
+        other => month_name(other),
+    }
 }
 
 impl Moment {
@@ -85,18 +100,7 @@ impl Moment {
         format!("{} {}", self.day, month_name(self.month))
     }
 
-    /// `nov.`, or the whole name of a short month.
     pub(super) fn short_month(&self) -> &'static str {
-        match self.month {
-            1 => "janv.",
-            2 => "févr.",
-            4 => "avr.",
-            7 => "juil.",
-            9 => "sept.",
-            10 => "oct.",
-            11 => "nov.",
-            12 => "déc.",
-            other => month_name(other),
-        }
+        short_month_name(self.month)
     }
 }

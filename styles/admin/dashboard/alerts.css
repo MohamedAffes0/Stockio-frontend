@@ -1,0 +1,71 @@
+/* Alerts of the ML service, and the forecasts under them. */
+.alerts ul {
+  display: grid;
+  gap: 0.875rem;
+}
+
+.alerts li {
+  display: grid;
+  justify-items: start;
+  gap: 0.25rem;
+  padding: 0.875rem 1rem;
+  background: var(--background);
+  border-left: 3px solid var(--amber);
+  border-radius: 0.875rem;
+}
+
+.alerts li.critical {
+  border-left-color: var(--red);
+}
+
+.alert-kind {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.alert-kind strong {
+  color: var(--amber);
+}
+
+.alerts li.critical .alert-kind strong {
+  color: var(--red);
+}
+
+.alerts li h3 + p {
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.alerts li .button {
+  margin-top: 0.375rem;
+}
+
+.forecast {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.625rem;
+  margin-top: 1rem;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.forecast .icon {
+  color: var(--amber);
+}
+
+.forecast p:first-of-type {
+  flex: 1;
+  min-width: 10rem;
+}
+
+.forecast button {
+  min-height: 2.75rem;
+  font-weight: 600;
+  background: none;
+  border: 0;
+}
+
+.forecast-answer {
+  width: 100%;
+}
