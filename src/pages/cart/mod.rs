@@ -4,7 +4,7 @@ mod line;
 mod shipping_progress;
 mod suggestions;
 mod summary;
-mod totals;
+pub mod totals;
 
 use std::collections::HashMap;
 

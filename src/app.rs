@@ -10,9 +10,9 @@ use crate::{
     components::layout::site_layout::SiteLayout,
     data::{categories::Categories, session::Session, shopper::Shopper},
     pages::{
-        account::AccountPage, cart::CartPage, catalog::CatalogPage, coming_soon::ComingSoonPage,
-        home::HomePage, login::LoginPage, product::ProductPage, promotions::PromotionsPage,
-        register::RegisterPage,
+        account::AccountPage, cart::CartPage, catalog::CatalogPage, checkout::CheckoutPage,
+        coming_soon::ComingSoonPage, home::HomePage, login::LoginPage, product::ProductPage,
+        promotions::PromotionsPage, register::RegisterPage,
     },
 };
 
@@ -31,6 +31,7 @@ pub fn App() -> impl IntoView {
                     <Route path=path!("/panier") view=CartPage />
                     <Route path=path!("/catalogue") view=CatalogPage />
                     <Route path=path!("/promotions") view=PromotionsPage />
+                    <Route path=path!("/commande") view=CheckoutPage />
                     <Route path=path!("/connexion") view=LoginPage />
                     <Route path=path!("/inscription") view=RegisterPage />
                     <Route path=path!("/compte") view=AccountPage />

@@ -10,7 +10,7 @@ use crate::{
 };
 
 /// In millimes.
-#[derive(Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq)]
 pub struct Totals {
     /// Items before any discount.
     pub articles: i64,

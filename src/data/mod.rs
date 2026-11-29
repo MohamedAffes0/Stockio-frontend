@@ -4,6 +4,7 @@ pub mod cart;
 pub mod categories;
 pub mod links;
 pub mod models;
+pub mod order;
 pub mod profile;
 pub mod profile_options;
 pub mod saving;

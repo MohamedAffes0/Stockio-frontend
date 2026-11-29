@@ -64,6 +64,14 @@ pub(super) async fn delete(path: &str) -> Result<Option<Response>, gloo_net::Err
     send(|token| with_token(Request::delete(&format!("{BASE}{path}")), token).build()).await
 }
 
+/// The raw answer to a `POST` of a JSON body.
+pub(super) async fn post<B: Serialize>(
+    path: &str,
+    body: &B,
+) -> Result<Option<Response>, gloo_net::Error> {
+    send(|token| with_token(Request::post(&format!("{BASE}{path}")), token).json(body)).await
+}
+
 /// The raw answer to a `PUT` of a JSON body.
 pub(super) async fn put<B: Serialize>(
     path: &str,
