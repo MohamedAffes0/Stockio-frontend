@@ -1,9 +1,14 @@
-//! The quantity to order.
+//! The quantity to order, and its reception in the stock.
 
-use leptos::prelude::*;
+use leptos::{prelude::*, task::spawn_local};
 
-use super::labels;
-use crate::{components::ui::icon::Icon, data::alert::ProductSubject, format::order_number};
+use super::{labels, state::Page};
+use crate::{
+    api::{self, alerts::SaveError},
+    components::ui::icon::Icon,
+    data::alert::ProductSubject,
+    format::order_number,
+};
 
 /// Days of demand ordered on top of the supplier delay, as the backend does.
 const BUFFER_DAYS: i16 = 14;
@@ -21,7 +26,7 @@ fn explain(product: &ProductSubject) -> String {
 }
 
 #[component]
-pub fn StockOrder(product: ProductSubject) -> impl IntoView {
+pub fn StockOrder(page: Page, product_id: i64, product: ProductSubject) -> impl IntoView {
     // Nothing to order once the stock lasts the supplier delay.
     let Some(units) = product.suggested_quantity else {
         return view! {
@@ -30,6 +35,33 @@ pub fn StockOrder(product: ProductSubject) -> impl IntoView {
         .into_any();
     };
     let amount = order_number(units);
+    // The stock changes only on a second click.
+    let confirming = RwSignal::new(false);
+    let sending = RwSignal::new(false);
+
+    let receive = move |_| {
+        if !confirming.get() {
+            confirming.set(true);
+            return;
+        }
+        sending.set(true);
+        spawn_local(async move {
+            match api::stock::add(product_id, units).await {
+                Ok(()) => {
+                    page.say("Stock mis à jour. L'alerte se fermera au prochain recalcul.");
+                    page.reload();
+                }
+                Err(error) => {
+                    page.say(match error {
+                        SaveError::SignedOut => "Votre session a expiré.",
+                        _ => "Le stock n'a pas pu être modifié.",
+                    });
+                    sending.try_set(false);
+                }
+            }
+        });
+    };
+    let label = amount.clone();
 
     view! {
         <div class="alert-advice">
@@ -39,6 +71,20 @@ pub fn StockOrder(product: ProductSubject) -> impl IntoView {
             </p>
             <p>{explain(&product)}</p>
         </div>
+        <button
+            type="button"
+            class="button button-primary"
+            disabled=sending
+            on:click=receive
+        >
+            {move || {
+                if confirming.get() {
+                    format!("Confirmer la réception de {label} u.")
+                } else {
+                    format!("Ajouter {label} u. au stock")
+                }
+            }}
+        </button>
     }
     .into_any()
 }

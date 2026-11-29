@@ -1,10 +1,12 @@
-//! Alerts raised by the ML service, read by an admin.
+//! Alerts raised by the ML service, followed up by an admin.
 
-use super::{ApiError, authorized};
+use super::{ApiError, authorized, save};
 use crate::data::{
     alert::{Alert, AlertPage},
     alert_filter::{Filter, PAGE_SIZE},
 };
+
+pub use super::save::SaveError;
 
 /// The most severe, then most recent, open alert of a type.
 pub async fn first(alert_type: &str) -> Result<Option<Alert>, ApiError> {
@@ -22,4 +24,15 @@ pub async fn count(filter: Filter) -> Result<i64, ApiError> {
     let first = Filter { page: 0, ..filter };
     let alerts: AlertPage = authorized::get(&format!("/alerts?{}", first.query(1))).await?;
     Ok(alerts.total)
+}
+
+pub async fn resolve(id: i64) -> Result<(), SaveError> {
+    save::put(&format!("/alerts/{id}/resolve"), &()).await?;
+    Ok(())
+}
+
+/// Starts the computation of the stock alerts, in the background.
+pub async fn recompute() -> Result<(), SaveError> {
+    save::post("/alerts/refresh", &()).await?;
+    Ok(())
 }

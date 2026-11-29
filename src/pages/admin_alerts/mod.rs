@@ -1,5 +1,6 @@
 //! `/admin/alertes`: the alerts of the ML service, one file per part.
 
+mod actions;
 mod detail;
 mod filters;
 mod labels;
@@ -10,9 +11,16 @@ mod table;
 
 use leptos::{ev, prelude::*};
 
-use self::{detail::Detail, filters::Filters, pager::Pager, state::Page, table::AlertTable};
+use self::{
+    actions::Recompute, detail::Detail, filters::Filters, pager::Pager, state::Page,
+    table::AlertTable,
+};
 use super::admin_gate::AdminGate;
-use crate::{api, data::alert::AlertPage, format::order_number};
+use crate::{
+    api,
+    data::{admin::AdminChanges, alert::AlertPage},
+    format::order_number,
+};
 
 #[component]
 pub fn AdminAlertsPage() -> impl IntoView {
@@ -25,9 +33,16 @@ pub fn AdminAlertsPage() -> impl IntoView {
 
 #[component]
 fn Alerts() -> impl IntoView {
-    let page = Page::new();
-    let list = LocalResource::new(move || api::alerts::page(page.filter.get()));
-    let state = LocalResource::new(api::stats::current_state);
+    let menu = expect_context::<AdminChanges>();
+    let page = Page::new(menu);
+    let list = LocalResource::new(move || {
+        page.track();
+        api::alerts::page(page.filter.get())
+    });
+    let state = LocalResource::new(move || {
+        page.track();
+        api::stats::current_state()
+    });
     let open = move || {
         let state = state.get()?.ok()?;
         let total = state.open_stock_alerts + state.open_delay_alerts;
@@ -47,7 +62,11 @@ fn Alerts() -> impl IntoView {
                     <h1>"Alertes"</h1>
                     <p class="card-note">{open} "stock (M3) et livraisons (M4)"</p>
                 </div>
+                <Recompute page=page />
             </header>
+            <p class="alert-notice" role="status">
+                {move || page.notice.get()}
+            </p>
             <Filters page=page />
             {move || match list.get() {
                 None => view! { <p class="card-note">"Chargement des alertes…"</p> }.into_any(),

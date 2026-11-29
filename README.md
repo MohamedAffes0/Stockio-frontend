@@ -52,6 +52,12 @@ précédente (aux mêmes jours du mois précédent pour un mois), les ventes par
 de 62 jours), les statuts et les meilleures ventes. S'y ajoutent ce qui reste à traiter, une alerte
 ouverte de chaque type et l'état des prévisions, qu'on peut recalculer.
 
+`/admin/alertes` liste les alertes du service ML (rupture, surstock, retard de livraison), filtrables
+par type, gravité et état. Le détail d'une alerte (colonne sur grand écran, panneau sinon) montre
+l'état actuel du produit ou de la livraison, la quantité à commander pour une rupture, ajoutable au
+stock après confirmation, et permet de la résoudre. Les alertes de stock se recalculent depuis la
+page.
+
 La page `/promotions` liste les produits qui ont une promotion en cours, la plus forte remise en
 premier, avec son dernier jour.
 

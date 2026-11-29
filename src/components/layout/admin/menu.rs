@@ -3,7 +3,11 @@
 use leptos::prelude::*;
 use leptos_router::components::A;
 
-use crate::{api, components::ui::icon::Icon, data::models::CurrentState};
+use crate::{
+    api,
+    components::ui::icon::Icon,
+    data::{admin::AdminChanges, models::CurrentState},
+};
 
 /// Number shown beside an entry.
 #[derive(Clone, Copy)]
@@ -83,7 +87,11 @@ fn value(count: Count, state: &CurrentState) -> Option<i64> {
 #[component]
 pub fn Menu() -> impl IntoView {
     // The menu stays usable without the counts.
-    let state = LocalResource::new(api::stats::current_state);
+    let changes = expect_context::<AdminChanges>();
+    let state = LocalResource::new(move || {
+        changes.track();
+        api::stats::current_state()
+    });
 
     view! {
         {SECTIONS

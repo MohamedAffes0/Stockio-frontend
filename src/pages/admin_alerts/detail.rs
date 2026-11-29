@@ -1,8 +1,8 @@
-//! The chosen alert: what it is about and what is advised.
+//! The chosen alert: what it is about and what can be done.
 
 use leptos::prelude::*;
 
-use super::{labels, state::Page, stock_order::StockOrder};
+use super::{actions::Resolve, labels, state::Page, stock_order::StockOrder};
 use crate::{
     components::ui::icon::Icon,
     data::alert::{Alert, DeliverySubject, ProductSubject},
@@ -21,6 +21,7 @@ pub fn Detail(page: Page, alert: Alert) -> impl IntoView {
     let severity = format!("severity severity-{}", alert.severity);
     let subject = labels::subject(&alert);
     let details = labels::details(&alert);
+    let id = alert.id;
     let product_id = alert.entity_id;
 
     view! {
@@ -43,8 +44,11 @@ pub fn Detail(page: Page, alert: Alert) -> impl IntoView {
                 alert
                     .product
                     .clone()
-                    .map(|product| view! { <StockOrder product=product /> })
+                    .map(|product| {
+                        view! { <StockOrder page=page product_id=product_id product=product /> }
+                    })
             })}
+        {open.then(|| view! { <Resolve page=page id=id /> })}
         {(!open).then(|| view! { <p class="card-note">"Alerte résolue."</p> })}
         {alert
             .product

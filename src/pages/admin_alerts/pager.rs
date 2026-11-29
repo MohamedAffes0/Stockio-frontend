@@ -13,6 +13,7 @@ pub fn Pager(page: Page, shown: usize, total: i64) -> impl IntoView {
     let go = move |to: i64| {
         page.filter.update(|filter| filter.page = to);
         page.picked.set(None);
+        page.notice.set(None);
     };
     let place = if shown == 0 {
         format!("Page vide sur {}", order_number(total))

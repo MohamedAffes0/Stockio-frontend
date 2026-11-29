@@ -26,6 +26,7 @@ pub fn Filters(page: Page) -> impl IntoView {
         (filter.severity, filter.status)
     });
     let totals = LocalResource::new(move || {
+        page.track();
         let (severity, status) = scope.get();
         let filter = Filter {
             severity,
