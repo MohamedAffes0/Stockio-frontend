@@ -6,7 +6,7 @@ use super::{
     ApiError, authorized,
     save::{self, SaveError},
 };
-use crate::data::order::PlacedOrder;
+use crate::data::{models::Delivery, order::PlacedOrder};
 
 /// Largest page the backend gives.
 const PAGE_SIZE: usize = 100;
@@ -34,6 +34,11 @@ async fn every<T: DeserializeOwned>(path: &str) -> Result<Vec<T>, ApiError> {
 /// The client's orders, most recent first, without their items.
 pub async fn all() -> Result<Vec<PlacedOrder>, ApiError> {
     every("/orders").await
+}
+
+/// The deliveries of the client's orders.
+pub async fn deliveries() -> Result<Vec<Delivery>, ApiError> {
+    every("/deliveries").await
 }
 
 /// What `POST /orders` asks for; the products are those of the cart.

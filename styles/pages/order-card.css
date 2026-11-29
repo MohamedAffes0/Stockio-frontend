@@ -8,7 +8,8 @@
 }
 
 .order-card-top,
-.order-card-content {
+.order-card-content,
+.order-card-footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -108,4 +109,43 @@
   display: grid;
   place-items: center;
   color: var(--muted);
+}
+
+.order-card-footer {
+  min-height: 3.5rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+
+.order-card-footer p {
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.order-card-footer .button {
+  flex: none;
+}
+
+/* "Annuler", then the question in its place. */
+.order-cancel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+}
+
+.order-cancel button {
+  min-height: 2.75rem;
+  padding-inline: 1.125rem;
+  border: 1px solid #c9c6bb;
+  border-radius: 99px;
+  background: var(--surface);
+  font-weight: 600;
+}
+
+.order-cancel p + button {
+  border-color: var(--red);
+  color: var(--red);
 }

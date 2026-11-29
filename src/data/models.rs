@@ -68,6 +68,8 @@ pub struct Coupon {
 #[derive(Clone, Deserialize)]
 pub struct Delivery {
     pub order_id: i64,
+    /// `assigned`, `in_transit`, `delivered` or `failed`.
+    pub status: String,
     pub promised_at: Option<String>,
 }
 

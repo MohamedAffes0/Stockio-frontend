@@ -4,7 +4,8 @@ use futures_util::future::join_all;
 use leptos::prelude::*;
 use leptos_router::components::A;
 
-use crate::{api, components::ui::icon::Icon, data::order::PlacedOrder, format};
+use super::{Entry, footer::Footer};
+use crate::{api, components::ui::icon::Icon, format};
 
 /// Photos shown on a card.
 const PHOTOS: usize = 3;
@@ -49,12 +50,12 @@ fn badge(status: &str) -> (&'static str, &'static str) {
 }
 
 #[component]
-pub fn OrderCard(order: PlacedOrder) -> impl IntoView {
-    let id = order.id;
+pub fn OrderCard(entry: Entry, cancelled: Callback<()>) -> impl IntoView {
+    let id = entry.order.id;
     let number = format!("Commande n° {}", format::order_number(id));
-    let date = format::short_date(&order.ordered_at);
-    let total = format::price(&order.total);
-    let (status, color) = badge(&order.status);
+    let date = format::short_date(&entry.order.ordered_at);
+    let total = format::price(&entry.order.total);
+    let (status, color) = badge(&entry.order.status);
     let content = LocalResource::new(move || content(id));
     let found = move || content.get().flatten();
     let units = move || found().map(|content| format!(" · {}", format::articles(content.units)));
@@ -85,6 +86,7 @@ pub fn OrderCard(order: PlacedOrder) -> impl IntoView {
                 </ul>
                 <strong>{total}</strong>
             </div>
+            <Footer entry=entry cancelled=cancelled />
         </li>
     }
 }

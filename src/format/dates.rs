@@ -90,6 +90,18 @@ pub fn short_date(date: &str) -> String {
     format!("{} {name} {}", at.day, at.year)
 }
 
+/// When a delivery is expected, seen at `now`:
+/// `"aujourd'hui avant 18:00"` or `"le 3 décembre avant 18:00"`.
+pub fn deadline(promised: &str, now: &str) -> Option<String> {
+    let (at, today) = (tunisian(promised)?, tunisian(now)?);
+    let day = if (at.year, at.month, at.day) == (today.year, today.month, today.day) {
+        "aujourd'hui".to_owned()
+    } else {
+        format!("le {} {}", at.day, month_name(at.month))
+    };
+    Some(format!("{day} avant {:02}:{:02}", at.hour, at.minute))
+}
+
 /// `"2026-12-07T..."` becomes `"7 décembre"`; unreadable dates are kept as sent.
 pub fn day_month(date: &str) -> String {
     let parsed = || {
@@ -119,6 +131,18 @@ mod tests {
         assert_eq!(short_date("2026-11-29T08:00:00Z"), "29 nov. 2026");
         assert_eq!(short_date("2026-12-31T23:30:00Z"), "1 janv. 2027");
         assert_eq!(short_date("2026-05-02T10:00:00Z"), "2 mai 2026");
+    }
+
+    #[test]
+    fn tells_when_a_delivery_is_expected() {
+        let now = "2026-11-30T08:00:00Z";
+        let expected = |date| deadline(date, now).unwrap();
+        assert_eq!(expected("2026-11-30T17:00:00Z"), "aujourd'hui avant 18:00");
+        assert_eq!(
+            expected("2026-12-03T17:00:00Z"),
+            "le 3 décembre avant 18:00"
+        );
+        assert_eq!(deadline("bientôt", now), None);
     }
 
     #[test]

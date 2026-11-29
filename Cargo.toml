@@ -8,6 +8,7 @@ console_error_panic_hook = "0.1.7"
 futures-util = "0.3.34"
 gloo-net = { version = "0.6", default-features = false, features = ["http", "json"] }
 gloo-storage = "0.3"
+js-sys = "0.3.107"
 leptos = { version = "0.8", features = ["csr"] }
 leptos_router = "0.8"
 serde = { version = "1.0.229", features = ["derive"] }

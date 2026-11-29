@@ -13,6 +13,7 @@ pub struct PlacedOrder {
     pub delivery_phone: Option<String>,
     pub total: String,
     pub payment_method: Option<String>,
+    pub coupon_code: Option<String>,
     /// Only sent by `/orders/{id}`.
     #[serde(default)]
     pub items: Vec<OrderLine>,

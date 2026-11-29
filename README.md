@@ -26,7 +26,8 @@ La page `/commande` demande le lieu, le téléphone et le moyen de paiement, pui
 Aucun paiement n'est encaissé en ligne.
 
 La page `/commandes` (clients) liste les commandes, filtrées par état, avec les photos des
-produits.
+produits et la date de livraison prévue. Elle permet d'annuler avant l'expédition et de suivre une
+commande en route. La page de notation d'une commande livrée (bouton « Noter ») viendra plus tard.
 
 La page `/promotions` liste les produits qui ont une promotion en cours, la plus forte remise en
 premier, avec son dernier jour.
