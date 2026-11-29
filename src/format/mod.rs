@@ -1,11 +1,13 @@
 //! French display of the values sent by the backend.
 
+mod age;
 mod dates;
 mod figures;
 mod moment;
 mod money;
 mod text;
 
+pub use age::age;
 pub use dates::{
     day_from, day_month, days_until, deadline, short_date, short_day, stamp, time,
     tunisian_date_time, tunisian_day, tunisian_iso_day,

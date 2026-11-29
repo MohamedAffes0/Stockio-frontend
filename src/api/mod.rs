@@ -20,6 +20,7 @@ pub mod reviews;
 pub mod save;
 pub mod shipping;
 pub mod stats;
+pub mod stock;
 pub mod tokens;
 
 pub use client::ApiError;
