@@ -9,8 +9,8 @@ use super::{
 use crate::{
     api,
     data::{
+        admin::forecast::{DailyForecast, Stocked, runout},
         day::Day,
-        forecast::{DailyForecast, Stocked, runout},
     },
     format::short_month,
 };
@@ -25,7 +25,7 @@ pub fn DemandChart(page: Page, shown: Memo<Option<i64>>) -> impl IntoView {
         let id = shown.get();
         async move {
             match id {
-                Some(id) => Some(api::forecasts::curve(id).await),
+                Some(id) => Some(api::admin::forecasts::curve(id).await),
                 None => None,
             }
         }

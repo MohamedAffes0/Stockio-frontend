@@ -21,7 +21,10 @@ use crate::{
         order::cancel::Cancel,
         ui::{client_only::ClientOnly, icon::Icon, status_message::StatusMessage},
     },
-    data::{models::Delivery, order::PlacedOrder, shopper::Shopper},
+    data::{
+        models::Delivery,
+        shop::{order::PlacedOrder, shopper::Shopper},
+    },
     format,
 };
 
@@ -37,8 +40,8 @@ pub fn OrderPage() -> impl IntoView {
 /// The page is still useful if the delivery cannot be read.
 async fn load(id: Option<i64>) -> Option<(PlacedOrder, Option<Delivery>)> {
     let id = id?;
-    let order = api::orders::find(id).await.ok()?;
-    let delivery = api::deliveries::of_order(id).await.ok().flatten();
+    let order = api::shop::orders::find(id).await.ok()?;
+    let delivery = api::shop::deliveries::of_order(id).await.ok().flatten();
     Some((order, delivery))
 }
 

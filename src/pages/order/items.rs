@@ -5,7 +5,7 @@ use leptos::prelude::*;
 use crate::{
     api,
     components::ui::icon::Icon,
-    data::order::{OrderLine, PlacedOrder},
+    data::shop::order::{OrderLine, PlacedOrder},
     format,
     pages::checkout::payment::CASH,
 };
@@ -13,7 +13,7 @@ use crate::{
 /// The main photo of a product, or a placeholder if it is not sold any more.
 #[component]
 pub fn Thumbnail(product_id: i64) -> impl IntoView {
-    let product = LocalResource::new(move || api::products::find(product_id));
+    let product = LocalResource::new(move || api::shop::products::find(product_id));
     let image = move || product.get()?.ok()?.images.into_iter().next();
 
     view! {

@@ -18,7 +18,7 @@ const STEPS: [(&str, &str); 4] = [
 /// Nothing is shown without a delivery.
 #[component]
 pub fn CurrentDelivery() -> impl IntoView {
-    let delivery = LocalResource::new(api::account::current_delivery);
+    let delivery = LocalResource::new(api::shop::account::current_delivery);
 
     view! {
         {move || match delivery.get() {

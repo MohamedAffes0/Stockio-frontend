@@ -23,7 +23,7 @@ pub fn CouponField(
         }
         checking.set(true);
         spawn_local(async move {
-            let found = api::coupons::find(&typed).await;
+            let found = api::shop::coupons::find(&typed).await;
             // The user may have left the page meanwhile.
             checking.try_set(false);
             match found {

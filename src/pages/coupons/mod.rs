@@ -10,7 +10,7 @@ use self::card::CouponCard;
 use crate::{
     api,
     components::ui::{client_only::ClientOnly, icon::Icon, status_message::StatusMessage},
-    data::{models::Coupon, shopper::Shopper},
+    data::{models::Coupon, shop::shopper::Shopper},
     format,
 };
 
@@ -42,7 +42,7 @@ fn Coupons() -> impl IntoView {
     let shopper = expect_context::<Shopper>();
     // The cart may have changed in another tab.
     shopper.cart_changed();
-    let coupons = LocalResource::new(api::coupons::usable);
+    let coupons = LocalResource::new(api::shop::coupons::usable);
     // After the promotions, as the minimum of a coupon is checked.
     let cart_total = Signal::derive(move || {
         shopper.cart.with(|cart| {

@@ -30,7 +30,7 @@ pub fn save(sheet: Sheet, event: &SubmitEvent) {
     match sheet.id {
         Some(id) => {
             let task = async move {
-                let saved = api::product_sheet::update(id, &input).await?;
+                let saved = api::admin::product_sheet::update(id, &input).await?;
                 // The form shows the values as the backend keeps them.
                 sheet.draft.try_set(saved.draft());
                 sheet.saved.try_set(Some(saved));
@@ -42,7 +42,7 @@ pub fn save(sheet: Sheet, event: &SubmitEvent) {
         None => {
             let navigate = use_navigate();
             let task = async move {
-                let created = api::product_sheet::create(&input).await?;
+                let created = api::admin::product_sheet::create(&input).await?;
                 sheet.menu.notify();
                 let path = format!("/admin/produits/{}?cree=1", created.id);
                 // Going back must not offer to create it a second time.

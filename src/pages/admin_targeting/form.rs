@@ -4,7 +4,7 @@ use leptos::prelude::*;
 
 use super::{create::Create, labels, state::Page};
 use crate::{
-    data::targeting::{Candidate, Offer, selection},
+    data::admin::targeting::{Candidate, Offer, selection},
     format::order_number,
 };
 

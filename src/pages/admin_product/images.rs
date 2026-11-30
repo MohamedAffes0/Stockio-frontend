@@ -57,7 +57,7 @@ pub fn Images(sheet: Sheet) -> impl IntoView {
             return saving.notice.set(Some(Err("Un fichier dépasse 5 Mo.")));
         }
         let task = async move {
-            let all = api::product_images::upload(id, &files).await?;
+            let all = api::admin::product_images::upload(id, &files).await?;
             sheet.change(|product| product.images = all);
             Ok(())
         };
@@ -66,7 +66,7 @@ pub fn Images(sheet: Sheet) -> impl IntoView {
     let remove = move |url: String| {
         removing.set(None);
         let task = async move {
-            api::product_images::delete(id, &url).await?;
+            api::admin::product_images::delete(id, &url).await?;
             sheet.change(|product| product.images.retain(|image| *image != url));
             Ok(())
         };

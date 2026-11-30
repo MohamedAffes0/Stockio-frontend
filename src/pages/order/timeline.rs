@@ -3,7 +3,7 @@
 use leptos::prelude::*;
 
 use crate::{
-    data::{models::Delivery, order::PlacedOrder},
+    data::{models::Delivery, shop::order::PlacedOrder},
     format,
 };
 

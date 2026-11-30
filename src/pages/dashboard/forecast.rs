@@ -4,9 +4,9 @@ use leptos::{prelude::*, task::spawn_local};
 
 use super::labels;
 use crate::{
-    api::{self, forecasts::Refresh},
+    api::{self, admin::forecasts::Refresh},
     components::ui::icon::Icon,
-    data::{dashboard::ForecastStatus, day::Day},
+    data::{admin::dashboard::ForecastStatus, day::Day},
 };
 
 fn describe(status: &ForecastStatus) -> String {
@@ -26,14 +26,14 @@ fn describe(status: &ForecastStatus) -> String {
 
 #[component]
 pub fn Forecast() -> impl IntoView {
-    let status = LocalResource::new(api::forecasts::status);
+    let status = LocalResource::new(api::admin::forecasts::status);
     let sending = RwSignal::new(false);
     let answer = RwSignal::new(None::<&str>);
 
     let relaunch = move |_| {
         sending.set(true);
         spawn_local(async move {
-            let said = match api::forecasts::refresh().await {
+            let said = match api::admin::forecasts::refresh().await {
                 Refresh::Started => "Calcul lancé : il prend quelques minutes.",
                 Refresh::Busy => "Un calcul est déjà en cours.",
                 Refresh::Failed => "Le service de prévision ne répond pas.",

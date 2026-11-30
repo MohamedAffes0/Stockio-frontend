@@ -2,7 +2,7 @@ use leptos::{ev::SubmitEvent, prelude::*};
 
 use crate::data::saving::Saving;
 use crate::{
-    api::{self, profile::PasswordChange},
+    api::{self, user::profile::PasswordChange},
     components::ui::{form_notice::FormNotice, text_field::TextField},
 };
 
@@ -27,7 +27,7 @@ pub fn PasswordForm(user_id: i64) -> impl IntoView {
             new_password: new.get_untracked(),
         };
         let task = async move {
-            api::profile::change_password(user_id, &change).await?;
+            api::user::profile::change_password(user_id, &change).await?;
             current.try_set(String::new());
             new.try_set(String::new());
             Ok(())

@@ -5,7 +5,7 @@ use leptos_router::location::Url;
 
 use crate::{
     components::ui::icon::Icon,
-    data::{models::Delivery, support},
+    data::{models::Delivery, shop::support},
 };
 
 fn dial(phone: &str) -> String {

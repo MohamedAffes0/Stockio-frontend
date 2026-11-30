@@ -24,7 +24,8 @@ pub fn LoginForm(error: RwSignal<Option<String>>) -> impl IntoView {
         error.set(None);
         spawn_local(async move {
             let result =
-                api::auth::login(email.get_untracked().trim(), &password.get_untracked()).await;
+                api::user::auth::login(email.get_untracked().trim(), &password.get_untracked())
+                    .await;
             // The user may have left the page meanwhile.
             sending.try_set(false);
             match result {

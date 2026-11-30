@@ -3,7 +3,7 @@
 use leptos::prelude::*;
 
 use super::state::Page;
-use crate::data::{categories::Categories, forecast::SORTS};
+use crate::data::{admin::forecast::SORTS, categories::Categories};
 
 #[component]
 pub fn Filters(page: Page) -> impl IntoView {

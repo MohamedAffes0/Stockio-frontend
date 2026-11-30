@@ -6,7 +6,7 @@ use leptos_router::components::A;
 use crate::{
     api,
     components::ui::icon::Icon,
-    data::{admin::AdminChanges, models::CurrentState},
+    data::{admin::changes::AdminChanges, models::CurrentState},
 };
 
 /// Number shown beside an entry.
@@ -90,7 +90,7 @@ pub fn Menu() -> impl IntoView {
     let changes = expect_context::<AdminChanges>();
     let state = LocalResource::new(move || {
         changes.track();
-        api::stats::current_state()
+        api::admin::stats::current_state()
     });
 
     view! {

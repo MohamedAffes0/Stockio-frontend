@@ -4,7 +4,7 @@ use leptos::prelude::*;
 
 use crate::{
     components::order::badge::OrderBadge,
-    data::{models::Delivery, order::PlacedOrder},
+    data::{models::Delivery, shop::order::PlacedOrder},
     format,
     pages::checkout::payment::CASH,
 };

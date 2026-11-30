@@ -2,7 +2,7 @@ use leptos::prelude::*;
 
 use crate::{
     components::ui::icon::Icon,
-    data::{session::Session, shopper::Shopper},
+    data::{session::Session, shop::shopper::Shopper},
     format,
 };
 

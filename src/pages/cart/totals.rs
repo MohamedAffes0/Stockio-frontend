@@ -3,8 +3,8 @@
 
 use crate::{
     data::{
-        cart::Cart,
         models::{Coupon, Shipping},
+        shop::cart::Cart,
     },
     format,
 };

@@ -1,6 +1,6 @@
 //! What is said when a signup fails.
 
-use crate::api::register::RegisterError;
+use crate::api::user::register::RegisterError;
 
 pub fn of(error: &RegisterError) -> &'static str {
     match error {

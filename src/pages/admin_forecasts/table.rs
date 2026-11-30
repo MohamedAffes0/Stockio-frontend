@@ -4,7 +4,7 @@ use leptos::prelude::*;
 
 use super::{chart::CHART_ID, state::Page};
 use crate::{
-    data::{coverage::coverage, forecast::ProductDemand},
+    data::admin::{coverage::coverage, forecast::ProductDemand},
     format::order_number,
 };
 

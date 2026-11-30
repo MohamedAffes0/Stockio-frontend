@@ -9,7 +9,7 @@ use crate::{
     api::Remote,
     components::ui::icon::Icon,
     data::{
-        admin_products::{Counts, State},
+        admin::products::{Counts, State},
         categories::Categories,
     },
     format::order_number,

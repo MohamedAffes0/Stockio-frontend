@@ -23,7 +23,7 @@ pub fn Cancel(
     let asked = RwSignal::new(false);
     let confirm = move |_| {
         let task = async move {
-            api::orders::cancel(order_id).await?;
+            api::shop::orders::cancel(order_id).await?;
             cancelled.run(());
             Ok(())
         };

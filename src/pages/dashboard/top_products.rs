@@ -4,7 +4,7 @@ use leptos::prelude::*;
 
 use crate::{
     api::Remote,
-    data::dashboard::ProductSales,
+    data::admin::dashboard::ProductSales,
     format::{grouped_amount, order_number},
 };
 

@@ -3,7 +3,7 @@
 use leptos::prelude::*;
 
 use super::{fields::FORM, state::Sheet};
-use crate::data::product_form::Draft;
+use crate::data::admin::product_form::Draft;
 
 #[component]
 pub fn Options(sheet: Sheet) -> impl IntoView {

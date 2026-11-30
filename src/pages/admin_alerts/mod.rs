@@ -15,7 +15,7 @@ use super::admin_gate::AdminGate;
 use crate::{
     api,
     components::ui::pager::Pager,
-    data::{admin::AdminChanges, alert::AlertPage, alert_filter::PAGE_SIZE},
+    data::admin::{alert::AlertPage, alert_filter::PAGE_SIZE, changes::AdminChanges},
     format::order_number,
 };
 
@@ -34,11 +34,11 @@ fn Alerts() -> impl IntoView {
     let page = Page::new(menu);
     let list = LocalResource::new(move || {
         page.track();
-        api::alerts::page(page.filter.get())
+        api::admin::alerts::page(page.filter.get())
     });
     let state = LocalResource::new(move || {
         page.track();
-        api::stats::current_state()
+        api::admin::stats::current_state()
     });
     let open = move || {
         let state = state.get()?.ok()?;

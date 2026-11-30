@@ -5,7 +5,7 @@ use std::time::Duration;
 use leptos::{prelude::*, task::spawn_local};
 
 use super::state::Page;
-use crate::api::{self, alerts::SaveError};
+use crate::api::{self, admin::alerts::SaveError};
 
 /// Time the job is given before reading the alerts again.
 const JOB_DELAY: Duration = Duration::from_secs(4);
@@ -16,7 +16,7 @@ pub fn Resolve(page: Page, id: i64) -> impl IntoView {
     let resolve = move |_| {
         sending.set(true);
         spawn_local(async move {
-            match api::alerts::resolve(id).await {
+            match api::admin::alerts::resolve(id).await {
                 Ok(()) => page.say("Alerte résolue."),
                 Err(SaveError::Refused(409)) => page.say("Cette alerte était déjà résolue."),
                 Err(SaveError::SignedOut) => page.say("Votre session a expiré."),
@@ -44,7 +44,7 @@ pub fn Recompute(page: Page) -> impl IntoView {
     let recompute = move |_| {
         running.set(true);
         spawn_local(async move {
-            match api::alerts::recompute().await {
+            match api::admin::alerts::recompute().await {
                 Ok(()) => {
                     page.say("Recalcul lancé : la liste s'actualise dans quelques secondes.");
                     set_timeout(

@@ -5,7 +5,7 @@ use leptos::prelude::*;
 use crate::{
     api,
     components::{product::product_card::ProductCard, ui::icon::Icon},
-    data::{models::Recommendation, shopper::Shopper},
+    data::{models::Recommendation, shop::shopper::Shopper},
 };
 
 const COUNT: usize = 3;
@@ -35,7 +35,7 @@ pub fn CartSuggestions(
     let shopper = expect_context::<Shopper>();
     let suggestions = LocalResource::new(move || {
         ids.track();
-        api::recommendations::for_cart(COUNT)
+        api::shop::recommendations::for_cart(COUNT)
     });
 
     move || {

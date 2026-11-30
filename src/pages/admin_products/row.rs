@@ -5,9 +5,11 @@ use leptos::prelude::*;
 use crate::{
     components::ui::icon::Icon,
     data::{
-        admin_products::{Stock, StockedProduct},
+        admin::{
+            coverage::{Level, coverage},
+            products::{Stock, StockedProduct},
+        },
         categories::Categories,
-        coverage::{Level, coverage},
     },
     format::{self, order_number},
 };

@@ -8,7 +8,7 @@ use crate::{api, components::ui::status_message::StatusMessage};
 
 #[component]
 pub fn Preferences(governorate: RwSignal<Option<String>>) -> impl IntoView {
-    let profile = LocalResource::new(api::profile::client_profile);
+    let profile = LocalResource::new(api::user::profile::client_profile);
 
     view! {
         <section class="account-card" aria-labelledby="profile-title">

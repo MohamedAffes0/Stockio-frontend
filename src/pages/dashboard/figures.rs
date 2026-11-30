@@ -4,7 +4,7 @@ use leptos::prelude::*;
 
 use super::{Compared, labels};
 use crate::{
-    data::{day::Day, period::Choice},
+    data::{admin::period::Choice, day::Day},
     format::{change, grouped_amount, order_number, short_month, thousandths},
 };
 

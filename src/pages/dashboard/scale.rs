@@ -1,7 +1,7 @@
 //! Bars of the chart and graduations of its axis.
 
 use crate::{
-    data::{dashboard::DailySales, day::Day},
+    data::{admin::dashboard::DailySales, day::Day},
     format::{month_name, short_month, thousandths},
 };
 

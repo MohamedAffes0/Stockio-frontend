@@ -5,7 +5,7 @@ use leptos::prelude::*;
 use super::state::Page;
 use crate::{
     api::{self, ApiError},
-    data::alert_filter::{Filter, KINDS, SEVERITIES, STATUSES},
+    data::admin::alert_filter::{Filter, KINDS, SEVERITIES, STATUSES},
     format::order_number,
 };
 
@@ -13,7 +13,7 @@ use crate::{
 async fn counts(filter: Filter) -> Result<Vec<i64>, ApiError> {
     let mut counts = Vec::with_capacity(KINDS.len());
     for (kind, _) in KINDS {
-        counts.push(api::alerts::count(Filter { kind, ..filter }).await?);
+        counts.push(api::admin::alerts::count(Filter { kind, ..filter }).await?);
     }
     Ok(counts)
 }

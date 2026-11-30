@@ -4,8 +4,8 @@ use leptos::{ev::SubmitEvent, prelude::*};
 
 use crate::{
     data::{
+        admin::period::{Choice, MAX_DAYS, Period},
         day::Day,
-        period::{Choice, MAX_DAYS, Period},
     },
     format::month_name,
 };

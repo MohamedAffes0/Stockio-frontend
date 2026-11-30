@@ -13,14 +13,14 @@ use leptos_router::{
 
 use self::{delivery::DeliveryFields, payment::Payment, recap::Recap};
 use crate::{
-    api::{self, orders::NewOrder},
+    api::{self, shop::orders::NewOrder},
     components::ui::{
         button_link::{ButtonLink, ButtonStyle},
         client_only::ClientOnly,
         icon::Icon,
         status_message::StatusMessage,
     },
-    data::{models::Coupon, saving::Saving, session::Session, shopper::Shopper},
+    data::{models::Coupon, saving::Saving, session::Session, shop::shopper::Shopper},
     pages::cart::totals::totals,
 };
 
@@ -117,12 +117,12 @@ fn CheckoutForm() -> impl IntoView {
         let code = code.get();
         async move {
             match code {
-                Some(code) => api::coupons::find(&code).await.ok().flatten(),
+                Some(code) => api::shop::coupons::find(&code).await.ok().flatten(),
                 None => None,
             }
         }
     });
-    let shipping = LocalResource::new(api::shipping::terms);
+    let shipping = LocalResource::new(api::shop::shipping::terms);
     let amounts = Memo::new(move |_| {
         let terms = shipping.get().and_then(Result::ok);
         let coupon: Option<Coupon> = coupon.get().flatten();
@@ -144,7 +144,7 @@ fn CheckoutForm() -> impl IntoView {
         };
         let navigate = navigate.clone();
         let task = async move {
-            let placed = api::orders::create(&order).await?;
+            let placed = api::shop::orders::create(&order).await?;
             // Going back must not show the form of an order already placed.
             let options = NavigateOptions {
                 replace: true,

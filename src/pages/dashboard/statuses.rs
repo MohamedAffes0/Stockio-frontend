@@ -5,7 +5,10 @@ use leptos::prelude::*;
 use super::{Compared, labels};
 use crate::{
     api::Remote,
-    data::{dashboard::OrderFigures, day::Day, period::Choice},
+    data::{
+        admin::{dashboard::OrderFigures, period::Choice},
+        day::Day,
+    },
     format::{month_name, order_number, share},
 };
 

@@ -1,11 +1,11 @@
 use leptos::{ev::SubmitEvent, prelude::*};
 
 use super::{interests::Interests, suggestions_switch::SuggestionsSwitch};
-use crate::data::{saving::Saving, shopper::Shopper};
+use crate::data::{saving::Saving, shop::shopper::Shopper};
 use crate::{
     api,
     components::ui::{form_notice::FormNotice, select_field::SelectField, text_field::TextField},
-    data::{
+    data::shop::{
         profile::ClientProfile,
         profile_options::{
             EDUCATION_LEVELS, GOVERNORATES, INCOME_BRACKETS, MARITAL_STATUSES, MAX_HOUSEHOLD_SIZE,
@@ -78,7 +78,7 @@ pub fn ProfileForm(
             interests: interests.get_untracked(),
         };
         let task = async move {
-            api::profile::save_client_profile(&profile).await?;
+            api::user::profile::save_client_profile(&profile).await?;
             saved_governorate.try_set(profile.governorate);
             shopper.profile_changed();
             Ok(())

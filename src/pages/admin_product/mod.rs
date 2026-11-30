@@ -22,7 +22,7 @@ use super::admin_gate::AdminGate;
 use crate::{
     api,
     components::ui::{form_notice::FormNotice, status_message::StatusMessage},
-    data::product_sheet::ProductSheet,
+    data::admin::product_sheet::ProductSheet,
 };
 
 const UNKNOWN: &str = "Ce produit n'existe pas.";
@@ -56,7 +56,7 @@ fn Chosen() -> impl IntoView {
 
 #[component]
 fn Loaded(id: i64) -> impl IntoView {
-    let product = LocalResource::new(move || api::product_sheet::find(id));
+    let product = LocalResource::new(move || api::admin::product_sheet::find(id));
 
     move || match product.get() {
         None => view! { <StatusMessage text="Chargement du produit…" /> }.into_any(),

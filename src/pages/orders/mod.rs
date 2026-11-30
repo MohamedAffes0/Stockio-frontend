@@ -14,7 +14,10 @@ use crate::{
         client_only::ClientOnly,
         status_message::StatusMessage,
     },
-    data::{models::Delivery, order::PlacedOrder, shopper::Shopper},
+    data::{
+        models::Delivery,
+        shop::{order::PlacedOrder, shopper::Shopper},
+    },
     format,
 };
 
@@ -29,8 +32,8 @@ struct Entry {
 
 /// The cards are still useful if the deliveries cannot be read.
 async fn load() -> Result<Vec<Entry>, ApiError> {
-    let orders = api::orders::all().await?;
-    let deliveries = api::orders::deliveries().await.unwrap_or_default();
+    let orders = api::shop::orders::all().await?;
+    let deliveries = api::shop::orders::deliveries().await.unwrap_or_default();
     Ok(orders
         .into_iter()
         .map(|order| {

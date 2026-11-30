@@ -4,8 +4,8 @@ use leptos::{prelude::*, task::spawn_local, wasm_bindgen::JsValue};
 
 use super::state::Page;
 use crate::{
-    api::{self, targeting::SaveError},
-    data::targeting::{CampaignInput, valid_prefix},
+    api::{self, admin::targeting::SaveError},
+    data::admin::targeting::{CampaignInput, valid_prefix},
     format::{order_number, short_day},
 };
 
@@ -74,7 +74,7 @@ pub fn Create(
         sending.set(true);
         page.notice.set(None);
         spawn_local(async move {
-            let said = match api::targeting::create(&campaign).await {
+            let said = match api::admin::targeting::create(&campaign).await {
                 Ok(created) => {
                     page.reload();
                     format!(

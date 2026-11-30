@@ -6,7 +6,7 @@ use super::super::state::Sheet;
 use crate::{
     api::Remote,
     components::ui::icon::Icon,
-    data::forecast::{DailyForecast, Stocked},
+    data::admin::forecast::{DailyForecast, Stocked},
     format::order_number,
 };
 

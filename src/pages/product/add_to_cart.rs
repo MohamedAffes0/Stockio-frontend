@@ -7,7 +7,7 @@ use crate::{
         form_notice::FormNotice,
         icon::Icon,
     },
-    data::{models::Product, saving::Saving, session::Session, shopper::Shopper},
+    data::{models::Product, saving::Saving, session::Session, shop::shopper::Shopper},
     format,
 };
 
@@ -34,7 +34,7 @@ pub fn AddToCart(product: Product) -> impl IntoView {
     let add = move |_| {
         let chosen = units.get_untracked();
         let task = async move {
-            api::cart::add(product_id, chosen).await?;
+            api::shop::cart::add(product_id, chosen).await?;
             shopper.cart_changed();
             Ok(())
         };

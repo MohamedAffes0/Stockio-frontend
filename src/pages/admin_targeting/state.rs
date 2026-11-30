@@ -4,7 +4,7 @@ use std::collections::HashSet;
 
 use leptos::prelude::*;
 
-use crate::data::targeting::Offer;
+use crate::data::admin::targeting::Offer;
 
 /// Clients in the table before asking for more.
 pub const SHOWN: usize = 8;

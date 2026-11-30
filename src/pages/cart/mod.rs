@@ -23,7 +23,7 @@ use crate::{
         icon::Icon,
         status_message::StatusMessage,
     },
-    data::{models::Coupon, shopper::Shopper},
+    data::{models::Coupon, shop::shopper::Shopper},
     format,
 };
 
@@ -91,7 +91,7 @@ fn EmptyCart() -> impl IntoView {
 #[component]
 fn FilledCart() -> impl IntoView {
     let shopper = expect_context::<Shopper>();
-    let shipping = LocalResource::new(api::shipping::terms);
+    let shipping = LocalResource::new(api::shop::shipping::terms);
     let coupon = RwSignal::new(None::<Coupon>);
     let amounts = Memo::new(move |_| {
         let terms = shipping.get().and_then(Result::ok);
@@ -116,7 +116,7 @@ fn FilledCart() -> impl IntoView {
             .into_iter()
             .filter(|id| !brands.with_untracked(|brands| brands.contains_key(id)))
             .collect();
-        join_all(missing.into_iter().map(api::products::find_optional))
+        join_all(missing.into_iter().map(api::shop::products::find_optional))
     });
     Effect::new(move |_| {
         if let Some(found) = wanted.get() {

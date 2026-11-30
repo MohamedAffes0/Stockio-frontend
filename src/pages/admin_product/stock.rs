@@ -9,7 +9,7 @@ use super::{
 use crate::{
     api,
     components::ui::form_notice::FormNotice,
-    data::{product_sheet::ProductSheet, saving::Saving},
+    data::{admin::product_sheet::ProductSheet, saving::Saving},
     format::order_number,
 };
 
@@ -113,7 +113,7 @@ fn Current(sheet: Sheet, id: i64) -> impl IntoView {
             return saving.notice.set(Some(Err(wrong)));
         };
         let task = async move {
-            let stock = api::product_sheet::change_stock(id, change).await?;
+            let stock = api::admin::product_sheet::change_stock(id, change).await?;
             sheet.change(|product| product.stock_quantity = stock);
             sheet.menu.notify();
             typed.try_set(String::new());

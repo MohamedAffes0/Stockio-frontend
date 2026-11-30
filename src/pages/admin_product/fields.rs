@@ -3,7 +3,7 @@
 use leptos::prelude::*;
 
 use super::state::Sheet;
-use crate::data::product_form::Draft;
+use crate::data::admin::product_form::Draft;
 
 /// Id of the form the fields belong to.
 pub const FORM: &str = "product-form";

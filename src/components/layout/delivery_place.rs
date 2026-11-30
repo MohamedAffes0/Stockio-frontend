@@ -1,6 +1,6 @@
 use leptos::prelude::*;
 
-use crate::{components::ui::icon::Icon, data::shopper::Shopper};
+use crate::{components::ui::icon::Icon, data::shop::shopper::Shopper};
 
 /// Where a client is delivered, from their profile. Large screens only.
 #[component]

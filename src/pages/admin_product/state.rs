@@ -3,7 +3,8 @@
 use leptos::prelude::*;
 
 use crate::data::{
-    admin::AdminChanges, product_form::Draft, product_sheet::ProductSheet, saving::Saving,
+    admin::{changes::AdminChanges, product_form::Draft, product_sheet::ProductSheet},
+    saving::Saving,
 };
 
 #[derive(Clone, Copy)]

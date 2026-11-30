@@ -28,11 +28,12 @@ pub fn HomePage() -> impl IntoView {
     let is_client =
         Memo::new(move |_| session.user.get().is_some_and(|user| user.role == "client"));
 
-    let product_count = LocalResource::new(api::catalog::product_count);
-    let promotions = LocalResource::new(|| api::promotions::products(PROMOTIONS));
+    let product_count = LocalResource::new(api::shop::catalog::product_count);
+    let promotions = LocalResource::new(|| api::shop::promotions::products(PROMOTIONS));
     // Reloaded on login and logout.
-    let recommendations =
-        LocalResource::new(move || api::recommendations::suggestions(SUGGESTIONS, is_client.get()));
+    let recommendations = LocalResource::new(move || {
+        api::shop::recommendations::suggestions(SUGGESTIONS, is_client.get())
+    });
 
     view! {
         <Hero product_count=product_count recommendations=recommendations />

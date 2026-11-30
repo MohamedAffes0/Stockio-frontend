@@ -1,6 +1,6 @@
 use leptos::prelude::*;
 
-use crate::{components::ui::icon::Icon, data::links};
+use crate::{components::ui::icon::Icon, data::shop::links};
 
 #[component]
 pub fn Breadcrumb(category: Signal<Option<String>>, name: String) -> impl IntoView {

@@ -2,7 +2,7 @@ use leptos::{ev::SubmitEvent, prelude::*, task::spawn_local};
 
 use super::{consent::Consent, message};
 use crate::{
-    api::{self, register::NewAccount},
+    api::{self, user::register::NewAccount},
     components::ui::{icon::Icon, text_field::TextField},
     data::session::Session,
 };
@@ -33,7 +33,7 @@ pub fn RegisterForm(error: RwSignal<Option<String>>) -> impl IntoView {
         };
         let consent = consent.get_untracked();
         spawn_local(async move {
-            let result = api::register::register(&account, consent).await;
+            let result = api::user::register::register(&account, consent).await;
             // The user may have left the page meanwhile.
             sending.try_set(false);
             match result {

@@ -7,7 +7,10 @@ use leptos::prelude::*;
 use crate::{
     api,
     components::ui::{form_notice::FormNotice, icon::Icon},
-    data::{cart::CartItem, saving::Saving, shopper::Shopper},
+    data::{
+        saving::Saving,
+        shop::{cart::CartItem, shopper::Shopper},
+    },
     format,
 };
 
@@ -37,10 +40,10 @@ pub fn Line(product_id: i64, brands: RwSignal<HashMap<i64, String>>) -> impl Int
         let task = async move {
             match request {
                 Some(quantity) => {
-                    shopper.set_cart(api::cart::set_quantity(product_id, quantity).await?);
+                    shopper.set_cart(api::shop::cart::set_quantity(product_id, quantity).await?);
                 }
                 None => {
-                    api::cart::remove(product_id).await?;
+                    api::shop::cart::remove(product_id).await?;
                     shopper.cart_changed();
                 }
             }

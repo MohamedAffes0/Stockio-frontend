@@ -20,8 +20,9 @@ pub fn Suggestions(except: i64) -> impl IntoView {
     let is_client =
         Memo::new(move |_| session.user.get().is_some_and(|user| user.role == "client"));
     // One more, in case the product of the page is among them.
-    let suggestions =
-        LocalResource::new(move || api::recommendations::suggestions(COUNT + 1, is_client.get()));
+    let suggestions = LocalResource::new(move || {
+        api::shop::recommendations::suggestions(COUNT + 1, is_client.get())
+    });
 
     move || {
         let mut items = suggestions.get()?.ok()?;

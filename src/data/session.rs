@@ -22,7 +22,7 @@ impl Session {
             restoring: RwSignal::new(true),
         };
         spawn_local(async move {
-            if let Some(user) = api::auth::current_user().await {
+            if let Some(user) = api::user::auth::current_user().await {
                 session.user.set(Some(user));
             }
             session.restoring.set(false);

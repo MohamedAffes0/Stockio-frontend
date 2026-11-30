@@ -4,9 +4,9 @@ use leptos::{prelude::*, task::spawn_local};
 
 use super::{labels, state::Page};
 use crate::{
-    api::{self, alerts::SaveError},
+    api::{self, admin::alerts::SaveError},
     components::ui::icon::Icon,
-    data::alert::ProductSubject,
+    data::admin::alert::ProductSubject,
     format::order_number,
 };
 
@@ -46,7 +46,7 @@ pub fn StockOrder(page: Page, product_id: i64, product: ProductSubject) -> impl 
         }
         sending.set(true);
         spawn_local(async move {
-            match api::stock::add(product_id, units).await {
+            match api::admin::stock::add(product_id, units).await {
                 Ok(()) => {
                     page.say("Stock mis à jour. L'alerte se fermera au prochain recalcul.");
                     page.reload();

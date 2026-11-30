@@ -10,7 +10,7 @@ use leptos::prelude::*;
 
 use self::{form::CampaignForm, state::Page, table::Ranking};
 use super::admin_gate::AdminGate;
-use crate::{api, components::ui::icon::Icon, data::targeting::eligible};
+use crate::{api, components::ui::icon::Icon, data::admin::targeting::eligible};
 
 #[component]
 pub fn AdminTargetingPage() -> impl IntoView {
@@ -28,7 +28,7 @@ fn Targeting() -> impl IntoView {
         page.track();
         let offer = page.offer.get();
         // The offer is kept with its scores, to know when they are outdated.
-        async move { (offer, api::targeting::candidates(offer).await) }
+        async move { (offer, api::admin::targeting::candidates(offer).await) }
     });
     let ranked = Memo::new(move |_| {
         let (_, scores) = scores.get()?;

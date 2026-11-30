@@ -51,10 +51,10 @@ impl Listing {
             let result = async {
                 let ids = match known {
                     Some(ids) => ids,
-                    None => api::promotions::running_ids().await?,
+                    None => api::shop::promotions::running_ids().await?,
                 };
                 let end = ids.len().min(start + PAGE_SIZE);
-                let page = api::promotions::on_sale(&ids[start..end]).await?;
+                let page = api::shop::promotions::on_sale(&ids[start..end]).await?;
                 Ok::<_, api::ApiError>((ids, end, page))
             }
             .await;

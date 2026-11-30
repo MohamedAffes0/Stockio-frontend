@@ -17,7 +17,7 @@ use crate::{
             status_message::StatusMessage,
         },
     },
-    data::{models::Delivery, order::PlacedOrder, session::Session},
+    data::{models::Delivery, session::Session, shop::order::PlacedOrder},
     format,
 };
 
@@ -26,8 +26,8 @@ type Concerned = Option<(PlacedOrder, Option<Delivery>)>;
 /// `None` if it is not an order of the client: the page then stays general.
 async fn load(id: Option<i64>) -> Concerned {
     let id = id?;
-    let order = api::orders::find(id).await.ok()?;
-    let delivery = api::deliveries::of_order(id).await.ok().flatten();
+    let order = api::shop::orders::find(id).await.ok()?;
+    let delivery = api::shop::deliveries::of_order(id).await.ok().flatten();
     Some((order, delivery))
 }
 

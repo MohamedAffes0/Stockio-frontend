@@ -29,7 +29,7 @@ pub fn DeliveryRating(delivery: Delivery) -> impl IntoView {
     let current = RwSignal::new(delivery.client_rating);
     let rate = move |rating: u8| {
         let task = async move {
-            api::deliveries::rate(id, rating).await?;
+            api::shop::deliveries::rate(id, rating).await?;
             current.try_set(Some(rating));
             Ok::<(), SaveError>(())
         };

@@ -41,8 +41,8 @@ pub fn AccountSummary(is_client: bool, governorate: RwSignal<Option<String>>) ->
 
 #[component]
 fn Figures(governorate: RwSignal<Option<String>>) -> impl IntoView {
-    let orders = LocalResource::new(api::account::order_count);
-    let coupons = LocalResource::new(api::account::coupon_count);
+    let orders = LocalResource::new(api::shop::account::order_count);
+    let coupons = LocalResource::new(api::shop::account::coupon_count);
 
     view! {
         <ul class="account-figures">

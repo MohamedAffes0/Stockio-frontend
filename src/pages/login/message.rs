@@ -1,6 +1,6 @@
 //! What is said when a login fails.
 
-use crate::api::auth::LoginError;
+use crate::api::user::auth::LoginError;
 
 pub fn of(error: &LoginError) -> String {
     match error {

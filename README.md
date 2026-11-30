@@ -39,7 +39,7 @@ code appliqué ; sinon une barre montre ce qu'il manque.
 La page `/aide/contact` répond aux questions courantes et donne le moyen de joindre le service
 client. Ouverte depuis une commande (`?commande={id}`), ses réponses suivent l'état de celle-ci et
 le transporteur peut être appelé tant que le colis est en route. Aucun message n'est envoyé par
-l'application. Le numéro et l'adresse du service client (`src/data/support.rs`) sont fictifs.
+l'application. Le numéro et l'adresse du service client (`src/data/shop/support.rs`) sont fictifs.
 
 Un compte admin n'a pas la boutique : il arrive sur `/admin`, avec son menu à gauche, ouvert par un
 bouton sur petit écran. Les compteurs du menu viennent de `GET /stats/overview`. Les autres entrées
@@ -110,9 +110,11 @@ production, le serveur web doit faire le même relais.
 ```
 src/
   app.rs          routes
-  api/            appels au backend
+  api/            appels au backend : user/ (connexion, profil), shop/ (boutique et achats),
+                  admin/ ; à la racine, le transport (requêtes, jetons)
   format/         prix, pourcentages, dates et textes en français
-  data/           formes des réponses du backend, session
+  data/           formes des réponses du backend : shop/, admin/ ; à la racine, ce qui est commun
+                  (session, catégories, jours)
   components/     réutilisables : layout/ (en-tête, navigation, pied de page), product/, ui/
   pages/          une page par module ; home/ a un fichier par section
 styles/           tokens.css (couleurs, polices), base.css, puis un fichier par composant dans

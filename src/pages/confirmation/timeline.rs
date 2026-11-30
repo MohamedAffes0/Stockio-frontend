@@ -2,7 +2,7 @@
 
 use leptos::prelude::*;
 
-use crate::{data::order::PlacedOrder, format};
+use crate::{data::shop::order::PlacedOrder, format};
 
 /// Status, name and what happens then.
 const STEPS: [(&str, &str, &str); 4] = [

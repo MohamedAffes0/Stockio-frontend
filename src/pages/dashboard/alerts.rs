@@ -5,7 +5,7 @@ use leptos::prelude::*;
 use super::{Compared, forecast::Forecast};
 use crate::{
     api::{self, ApiError, Remote},
-    data::alert::Alert,
+    data::admin::alert::Alert,
     format::order_number,
 };
 
@@ -34,7 +34,7 @@ const KINDS: [(&str, &str, &str, &str); 3] = [
 async fn first_of_each() -> Result<Vec<Alert>, ApiError> {
     let mut found = Vec::new();
     for (kind, ..) in KINDS {
-        found.extend(api::alerts::first(kind).await?);
+        found.extend(api::admin::alerts::first(kind).await?);
     }
     Ok(found)
 }

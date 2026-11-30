@@ -9,14 +9,14 @@ use self::{alert::AlertCard, demand::DemandCard};
 use super::state::Sheet;
 use crate::{
     api,
-    data::{models::Reviews, product_sheet::ProductSheet},
+    data::{admin::product_sheet::ProductSheet, models::Reviews},
     format,
 };
 
 #[component]
 pub fn Aside(sheet: Sheet, id: i64) -> impl IntoView {
-    let forecast = LocalResource::new(move || api::forecasts::curve(id));
-    let reviews = LocalResource::new(move || api::reviews::list(id, true));
+    let forecast = LocalResource::new(move || api::admin::forecasts::curve(id));
+    let reviews = LocalResource::new(move || api::shop::reviews::list(id, true));
 
     view! {
         <aside class="product-aside" aria-label="Suivi du produit">

@@ -1,7 +1,7 @@
 use leptos::prelude::*;
 
 use super::icon::Icon;
-use crate::data::{links, models::Category};
+use crate::data::{models::Category, shop::links};
 
 #[component]
 pub fn CategoryItem(category: Category) -> impl IntoView {

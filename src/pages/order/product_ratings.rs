@@ -7,7 +7,7 @@ use super::items::{Thumbnail, line_price};
 use crate::{
     api::{self, save::SaveError},
     components::ui::{form_notice::FormNotice, star_buttons::StarButtons},
-    data::{order::OrderLine, saving::Saving},
+    data::{saving::Saving, shop::order::OrderLine},
 };
 
 fn refused(status: u16) -> Option<&'static str> {
@@ -41,13 +41,13 @@ fn Product(line: OrderLine) -> impl IntoView {
     };
     let saving = Saving::new();
     // The rating already given is that of the connected client.
-    let reviews = LocalResource::new(move || api::reviews::list(id, true));
+    let reviews = LocalResource::new(move || api::shop::reviews::list(id, true));
     // Just saved, shown without reading the ratings again.
     let saved = RwSignal::new(None::<u8>);
     let current = Signal::derive(move || saved.get().or_else(|| reviews.get()?.ok()?.own_rating));
     let rate = move |rating: u8| {
         let task = async move {
-            api::reviews::rate(id, rating).await?;
+            api::shop::reviews::rate(id, rating).await?;
             saved.try_set(Some(rating));
             Ok::<(), SaveError>(())
         };

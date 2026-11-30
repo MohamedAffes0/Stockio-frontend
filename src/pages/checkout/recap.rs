@@ -4,7 +4,7 @@ use leptos::prelude::*;
 
 use crate::{
     components::ui::{form_notice::FormNotice, icon::Icon},
-    data::{saving::Saving, shopper::Shopper},
+    data::{saving::Saving, shop::shopper::Shopper},
     format,
     pages::cart::totals::Totals,
 };

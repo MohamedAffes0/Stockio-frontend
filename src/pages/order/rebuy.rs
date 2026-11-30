@@ -6,7 +6,10 @@ use leptos_router::hooks::use_navigate;
 use crate::{
     api::{self, save::SaveError},
     components::ui::{form_notice::FormNotice, icon::Icon},
-    data::{order::OrderLine, saving::Saving, shopper::Shopper},
+    data::{
+        saving::Saving,
+        shop::{order::OrderLine, shopper::Shopper},
+    },
 };
 
 fn refused(status: u16) -> Option<&'static str> {
@@ -21,7 +24,7 @@ fn refused(status: u16) -> Option<&'static str> {
 async fn add_all(lines: Vec<(i64, i32)>) -> Result<(), SaveError> {
     let (mut added, mut missing) = (0, None);
     for (product_id, quantity) in lines {
-        match api::cart::add(product_id, quantity).await {
+        match api::shop::cart::add(product_id, quantity).await {
             Ok(()) => added += 1,
             Err(SaveError::Refused(status)) => missing = Some(status),
             Err(error) => return Err(error),

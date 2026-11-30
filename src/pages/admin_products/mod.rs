@@ -13,7 +13,7 @@ use crate::{
     api::{self, Remote},
     components::ui::page_numbers::PageNumbers,
     data::{
-        admin_products::{Counts, Filter, PAGE_SIZE, ProductPage, State},
+        admin::products::{Counts, Filter, PAGE_SIZE, ProductPage, State},
         categories::Categories,
     },
     format::order_number,
@@ -80,8 +80,8 @@ impl Choices {
 fn Products() -> impl IntoView {
     let choices = Choices::new();
     let filter = Memo::new(move |_| choices.filter());
-    let list = LocalResource::new(move || api::admin_products::page(filter.get()));
-    let counts = LocalResource::new(api::admin_products::counts);
+    let list = LocalResource::new(move || api::admin::products::page(filter.get()));
+    let counts = LocalResource::new(api::admin::products::counts);
 
     view! {
         <div class="admin-page">

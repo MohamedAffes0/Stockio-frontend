@@ -15,8 +15,8 @@ use super::admin_gate::AdminGate;
 use crate::{
     api::{self, Remote},
     components::ui::pager::Pager,
-    data::{
-        admin::AdminChanges,
+    data::admin::{
+        changes::AdminChanges,
         forecast::{ForecastList, PAGE_SIZE},
     },
 };
@@ -39,7 +39,7 @@ fn Forecasts() -> impl IntoView {
     let page = Page::new(expect_context::<AdminChanges>(), asked);
     let list = LocalResource::new(move || {
         page.track();
-        api::forecasts::page(page.filter.get())
+        api::admin::forecasts::page(page.filter.get())
     });
     // Without a chosen product, the curve of the first one.
     let shown = Memo::new(move |_| {

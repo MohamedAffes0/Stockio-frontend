@@ -2,7 +2,7 @@
 
 use leptos::prelude::*;
 
-use crate::data::{admin::AdminChanges, forecast::Filter};
+use crate::data::admin::{changes::AdminChanges, forecast::Filter};
 
 #[derive(Clone, Copy)]
 pub struct Page {

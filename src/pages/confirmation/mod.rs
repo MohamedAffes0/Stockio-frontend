@@ -17,7 +17,10 @@ use crate::{
             status_message::StatusMessage,
         },
     },
-    data::{order::PlacedOrder, session::Session, shopper::Shopper},
+    data::{
+        session::Session,
+        shop::{order::PlacedOrder, shopper::Shopper},
+    },
     format,
     pages::checkout::payment::{CASH, METHODS},
 };
@@ -46,7 +49,7 @@ fn Confirmation() -> impl IntoView {
         let id = id.get();
         async move {
             match id {
-                Some(id) => api::orders::find(id).await.ok(),
+                Some(id) => api::shop::orders::find(id).await.ok(),
                 None => None,
             }
         }

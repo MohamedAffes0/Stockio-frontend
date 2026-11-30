@@ -3,7 +3,7 @@
 use leptos::prelude::*;
 
 use super::Filter;
-use crate::data::{categories::Categories, links};
+use crate::data::{categories::Categories, shop::links};
 
 #[component]
 pub fn CategoryChips(filter: Memo<Filter>) -> impl IntoView {

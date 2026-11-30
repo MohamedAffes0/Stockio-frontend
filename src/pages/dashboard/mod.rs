@@ -20,7 +20,10 @@ use self::{
 use super::admin_gate::AdminGate;
 use crate::{
     api::{self, ApiError},
-    data::{dashboard::Overview, day::Day, period::Choice, saved_period},
+    data::{
+        admin::{dashboard::Overview, period::Choice, saved_period},
+        day::Day,
+    },
     format,
 };
 
@@ -35,8 +38,8 @@ struct Compared {
 }
 
 async fn compared(choice: Choice, today: Day) -> Result<Compared, ApiError> {
-    let current = api::stats::overview(choice.period(today)).await?;
-    let previous = api::stats::overview(choice.previous(today)).await?;
+    let current = api::admin::stats::overview(choice.period(today)).await?;
+    let previous = api::admin::stats::overview(choice.previous(today)).await?;
     let now = String::from(js_sys::Date::new_0().to_iso_string());
     Ok(Compared {
         choice,
@@ -69,11 +72,11 @@ fn Dashboard() -> impl IntoView {
     let overview = LocalResource::new(move || compared(choice.get(), today));
     let sales = LocalResource::new(move || {
         let period = choice.get().period(today);
-        async move { api::stats::daily_sales(period).await }
+        async move { api::admin::stats::daily_sales(period).await }
     });
     let products = LocalResource::new(move || {
         let period = choice.get().period(today);
-        async move { api::stats::top_products(period).await }
+        async move { api::admin::stats::top_products(period).await }
     });
     let read_at = move || {
         let read = overview.get()?.ok()?.read_at?;

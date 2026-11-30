@@ -14,7 +14,7 @@ use crate::{
 /// Nothing is shown without a coupon.
 #[component]
 pub fn MyCoupon() -> impl IntoView {
-    let coupon = LocalResource::new(api::account::coupon);
+    let coupon = LocalResource::new(api::shop::account::coupon);
 
     view! {
         {move || match coupon.get() {

@@ -6,7 +6,7 @@ use super::{
     labels,
     state::{MORE, Page},
 };
-use crate::{data::targeting::Candidate, format::order_number};
+use crate::{data::admin::targeting::Candidate, format::order_number};
 
 #[component]
 pub fn Ranking(page: Page, ranked: Memo<Option<Vec<Candidate>>>) -> impl IntoView {

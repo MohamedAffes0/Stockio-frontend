@@ -5,7 +5,7 @@ use leptos::prelude::*;
 use super::{fields::FORM, state::Sheet};
 use crate::{
     components::ui::{form_error::FormError, icon::Icon},
-    data::{categories::Categories, product_sheet::ProductSheet},
+    data::{admin::product_sheet::ProductSheet, categories::Categories},
     format,
 };
 

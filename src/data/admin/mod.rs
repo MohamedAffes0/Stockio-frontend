@@ -1,0 +1,14 @@
+//! What the administration shows.
+
+pub mod alert;
+pub mod alert_filter;
+pub mod changes;
+pub mod coverage;
+pub mod dashboard;
+pub mod forecast;
+pub mod period;
+pub mod product_form;
+pub mod product_sheet;
+pub mod products;
+pub mod saved_period;
+pub mod targeting;

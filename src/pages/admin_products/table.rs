@@ -3,7 +3,7 @@
 use leptos::prelude::*;
 
 use super::row::ProductRow;
-use crate::data::admin_products::StockedProduct;
+use crate::data::admin::products::StockedProduct;
 
 #[component]
 pub fn ProductTable(items: Vec<StockedProduct>) -> impl IntoView {

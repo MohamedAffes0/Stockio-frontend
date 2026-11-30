@@ -8,7 +8,7 @@ use self::coupon::CouponField;
 use super::totals::Totals;
 use crate::{
     components::ui::icon::Icon,
-    data::{models::Coupon, shopper::Shopper},
+    data::{models::Coupon, shop::shopper::Shopper},
     format,
 };
 

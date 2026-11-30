@@ -35,7 +35,8 @@ impl Listing {
         self.failed.set(false);
         let offset = self.items.with_untracked(Vec::len);
         spawn_local(async move {
-            let page = api::products::page(category_id, search.as_deref(), offset, PAGE_SIZE).await;
+            let page =
+                api::shop::products::page(category_id, search.as_deref(), offset, PAGE_SIZE).await;
             // The user may have chosen another filter meanwhile.
             match page {
                 Ok(page) => {

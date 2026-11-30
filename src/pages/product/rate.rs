@@ -24,7 +24,7 @@ pub fn RateProduct(
     let current = move || saved.get().or_else(|| own.get());
     let rate = move |rating: u8| {
         let task = async move {
-            api::reviews::rate(product_id, rating).await?;
+            api::shop::reviews::rate(product_id, rating).await?;
             saved.try_set(Some(rating));
             version.try_update(|version| *version += 1);
             Ok::<(), SaveError>(())

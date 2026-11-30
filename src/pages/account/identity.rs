@@ -2,7 +2,7 @@ use leptos::{ev::SubmitEvent, prelude::*};
 
 use crate::data::saving::Saving;
 use crate::{
-    api::{self, profile::Identity},
+    api::{self, user::profile::Identity},
     components::ui::{form_notice::FormNotice, text_field::TextField},
     data::session::Session,
 };
@@ -37,7 +37,7 @@ pub fn IdentityForm(user_id: i64) -> impl IntoView {
             phone: Some(phone.get_untracked().trim().to_owned()).filter(|phone| !phone.is_empty()),
         };
         let task = async move {
-            let user = api::profile::save_identity(user_id, &identity).await?;
+            let user = api::user::profile::save_identity(user_id, &identity).await?;
             // The header greets by the new name.
             session.user.set(Some(user));
             Ok(())

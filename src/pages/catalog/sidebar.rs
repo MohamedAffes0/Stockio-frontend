@@ -3,7 +3,7 @@
 use leptos::prelude::*;
 
 use super::{Counts, Filter};
-use crate::data::{categories::Categories, links};
+use crate::data::{categories::Categories, shop::links};
 
 /// Categories listed before asking for the others.
 const SHOWN: usize = 8;

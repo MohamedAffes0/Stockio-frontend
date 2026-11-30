@@ -7,9 +7,11 @@ use crate::{
     api::{self, Remote},
     components::ui::icon::Icon,
     data::{
-        alert::Alert,
+        admin::{
+            alert::Alert,
+            forecast::{DailyForecast, Stocked, runout},
+        },
         day::Day,
-        forecast::{DailyForecast, Stocked, runout},
     },
     format::{self, order_number},
 };
@@ -72,7 +74,7 @@ pub fn AlertCard(
     // Read again with the stock: the suggested quantity depends on it.
     let alert = LocalResource::new(move || {
         stock.track();
-        api::product_sheet::alert(id)
+        api::admin::product_sheet::alert(id)
     });
 
     move || {

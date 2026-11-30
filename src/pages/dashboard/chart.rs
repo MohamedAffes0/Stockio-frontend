@@ -8,7 +8,10 @@ use super::{
 };
 use crate::{
     api::Remote,
-    data::{dashboard::DailySales, day::Day, period::Period},
+    data::{
+        admin::{dashboard::DailySales, period::Period},
+        day::Day,
+    },
     format::{amount, grouped_amount, orders},
 };
 

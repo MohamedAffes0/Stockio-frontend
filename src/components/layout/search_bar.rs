@@ -1,7 +1,7 @@
 use leptos::{ev::SubmitEvent, prelude::*};
 use leptos_router::hooks::{use_navigate, use_query_map};
 
-use crate::{components::ui::icon::Icon, data::links};
+use crate::{components::ui::icon::Icon, data::shop::links};
 
 /// Searches the catalogue; an empty search shows all of it.
 #[component]

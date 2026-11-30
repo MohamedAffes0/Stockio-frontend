@@ -6,7 +6,7 @@ use super::{
     fields::{FORM, Field, part},
     state::Sheet,
 };
-use crate::data::{categories::Categories, product_form::margin};
+use crate::data::{admin::product_form::margin, categories::Categories};
 
 #[component]
 pub fn Informations(sheet: Sheet) -> impl IntoView {

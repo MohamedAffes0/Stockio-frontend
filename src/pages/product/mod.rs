@@ -46,7 +46,7 @@ pub fn ProductPage() -> impl IntoView {
 
 #[component]
 fn ProductContent(id: i64) -> impl IntoView {
-    let product = LocalResource::new(move || api::products::find_optional(id));
+    let product = LocalResource::new(move || api::shop::products::find_optional(id));
 
     view! {
         {move || match product.get() {
@@ -86,7 +86,7 @@ fn ProductView(product: Product) -> impl IntoView {
     // Reloaded on login and logout.
     let reviews = LocalResource::new(move || {
         version.track();
-        api::reviews::list(id, is_client.get())
+        api::shop::reviews::list(id, is_client.get())
     });
 
     view! {

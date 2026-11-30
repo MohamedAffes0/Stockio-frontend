@@ -7,9 +7,9 @@ use leptos::{prelude::*, task::spawn_local};
 
 use super::state::Page;
 use crate::{
-    api::{self, Remote, forecasts::Refresh},
+    api::{self, Remote, admin::forecasts::Refresh},
     components::ui::icon::Icon,
-    data::{day::Day, forecast::ForecastList},
+    data::{admin::forecast::ForecastList, day::Day},
     format::month_name,
 };
 
@@ -42,7 +42,7 @@ fn describe(list: &ForecastList) -> String {
 
 #[component]
 pub fn Job(page: Page, list: Remote<ForecastList>) -> impl IntoView {
-    let status = LocalResource::new(api::forecasts::status);
+    let status = LocalResource::new(api::admin::forecasts::status);
     let running = move || status.get().is_some_and(|s| s.is_ok_and(|s| s.running));
     let sending = RwSignal::new(false);
     // A computation whose end has to be shown.
@@ -67,7 +67,7 @@ pub fn Job(page: Page, list: Remote<ForecastList>) -> impl IntoView {
     let relaunch = move |_| {
         sending.set(true);
         spawn_local(async move {
-            match api::forecasts::refresh().await {
+            match api::admin::forecasts::refresh().await {
                 Refresh::Started => {
                     answer.try_set(Some("Calcul lancé : il prend quelques minutes."));
                     awaited.try_set(true);

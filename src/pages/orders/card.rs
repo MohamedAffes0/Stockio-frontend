@@ -23,7 +23,7 @@ struct Content {
 }
 
 async fn content(order_id: i64) -> Option<Content> {
-    let order = api::orders::find(order_id).await.ok()?;
+    let order = api::shop::orders::find(order_id).await.ok()?;
     let units = order
         .items
         .iter()
@@ -31,7 +31,7 @@ async fn content(order_id: i64) -> Option<Content> {
         .sum();
     let photos = join_all(order.items.iter().take(PHOTOS).map(|item| async move {
         // A product no longer sold keeps its place, without a photo.
-        let image = api::products::find(item.product_id)
+        let image = api::shop::products::find(item.product_id)
             .await
             .ok()
             .and_then(|product| product.images.into_iter().next());

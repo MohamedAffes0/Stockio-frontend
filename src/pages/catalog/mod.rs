@@ -36,14 +36,14 @@ pub struct Counts {
 
 impl Counts {
     fn load(categories: Categories) -> Self {
-        let all = LocalResource::new(api::catalog::product_count);
+        let all = LocalResource::new(api::shop::catalog::product_count);
         let by_category = LocalResource::new(move || {
             let list = categories.0.get().and_then(Result::ok).unwrap_or_default();
             async move {
                 let counts = join_all(list.into_iter().map(|category| async move {
                     Some((
                         category.id,
-                        api::catalog::category_count(category.id).await.ok()?,
+                        api::shop::catalog::category_count(category.id).await.ok()?,
                     ))
                 }));
                 counts

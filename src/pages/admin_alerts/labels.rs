@@ -1,6 +1,6 @@
 //! French names and figures of the alerts.
 
-use crate::{data::alert::Alert, format::order_number};
+use crate::{data::admin::alert::Alert, format::order_number};
 
 pub fn severity(severity: &str) -> &'static str {
     match severity {

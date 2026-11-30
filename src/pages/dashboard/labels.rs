@@ -1,7 +1,7 @@
 //! Days and periods written in French.
 
 use crate::{
-    data::{day::Day, period::Period},
+    data::{admin::period::Period, day::Day},
     format::{month_name, short_month},
 };
 

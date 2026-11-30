@@ -2,7 +2,7 @@ use leptos::prelude::*;
 
 use crate::{
     components::ui::icon::Icon,
-    data::{categories::Categories, links},
+    data::{categories::Categories, shop::links},
 };
 
 /// Only the first categories fit; the others are in the catalogue.

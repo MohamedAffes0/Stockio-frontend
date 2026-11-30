@@ -5,7 +5,7 @@ use leptos::prelude::*;
 use super::{actions::Resolve, labels, state::Page, stock_order::StockOrder};
 use crate::{
     components::ui::icon::Icon,
-    data::alert::{Alert, DeliverySubject, ProductSubject},
+    data::admin::alert::{Alert, DeliverySubject, ProductSubject},
     format,
 };
 

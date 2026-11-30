@@ -8,7 +8,7 @@ use leptos_router::hooks::use_navigate;
 use crate::{
     api,
     components::ui::icon::Icon,
-    data::{saving::Saving, session::Session, shopper::Shopper},
+    data::{saving::Saving, session::Session, shop::shopper::Shopper},
 };
 
 /// How long the result stays on the card.
@@ -36,7 +36,7 @@ pub fn AddButton(product_id: i64, name: String, in_stock: bool) -> impl IntoView
         None => navigate("/connexion", Default::default()),
         Some(_) => {
             let task = async move {
-                api::cart::add(product_id, 1).await?;
+                api::shop::cart::add(product_id, 1).await?;
                 shopper.cart_changed();
                 Ok(())
             };

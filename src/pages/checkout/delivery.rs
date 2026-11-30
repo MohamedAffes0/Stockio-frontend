@@ -3,7 +3,7 @@
 use leptos::prelude::*;
 
 use crate::{
-    components::ui::icon::Icon, data::profile_options::GOVERNORATES, format,
+    components::ui::icon::Icon, data::shop::profile_options::GOVERNORATES, format,
     pages::cart::totals::Totals,
 };
 

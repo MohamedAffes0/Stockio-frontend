@@ -3,7 +3,7 @@
 use leptos::prelude::*;
 
 use super::{labels, state::Page};
-use crate::{data::alert::Alert, format};
+use crate::{data::admin::alert::Alert, format};
 
 #[component]
 pub fn AlertTable(page: Page, alerts: Vec<Alert>) -> impl IntoView {

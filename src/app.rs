@@ -8,7 +8,10 @@ use leptos_router::{
 
 use crate::{
     components::layout::site_layout::SiteLayout,
-    data::{admin::AdminChanges, categories::Categories, session::Session, shopper::Shopper},
+    data::{
+        admin::changes::AdminChanges, categories::Categories, session::Session,
+        shop::shopper::Shopper,
+    },
     pages::{
         account::AccountPage, admin_alerts::AdminAlertsPage, admin_forecasts::AdminForecastsPage,
         admin_product::AdminProductPage, admin_products::AdminProductsPage,

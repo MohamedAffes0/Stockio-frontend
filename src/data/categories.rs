@@ -11,7 +11,7 @@ pub struct Categories(pub Remote<Vec<Category>>);
 
 impl Categories {
     pub fn load() -> Self {
-        Self(LocalResource::new(api::catalog::categories))
+        Self(LocalResource::new(api::shop::catalog::categories))
     }
 
     /// Empty until they are loaded, for the menus that can do without them.

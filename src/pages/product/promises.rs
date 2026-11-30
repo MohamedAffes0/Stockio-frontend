@@ -9,13 +9,13 @@ pub fn Promises() -> impl IntoView {
     let session = expect_context::<Session>();
     let is_client =
         Memo::new(move |_| session.user.get().is_some_and(|user| user.role == "client"));
-    let shipping = LocalResource::new(api::shipping::terms);
+    let shipping = LocalResource::new(api::shop::shipping::terms);
     // A client's governorate, from their profile.
     let governorate = LocalResource::new(move || {
         let client = is_client.get();
         async move {
             match client {
-                true => api::profile::client_profile().await.ok()?.governorate,
+                true => api::user::profile::client_profile().await.ok()?.governorate,
                 false => None,
             }
         }
