@@ -5,6 +5,7 @@ pub mod alert;
 pub mod alert_filter;
 pub mod cart;
 pub mod categories;
+pub mod coverage;
 pub mod dashboard;
 pub mod day;
 pub mod forecast;

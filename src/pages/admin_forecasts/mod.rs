@@ -1,7 +1,6 @@
 //! `/admin/previsions`: the demand forecast by the ML service.
 
 mod chart;
-mod coverage;
 mod curve;
 mod filters;
 mod job;
