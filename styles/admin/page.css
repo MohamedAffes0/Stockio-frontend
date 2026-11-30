@@ -1,0 +1,71 @@
+/* What the pages of the administration share: heading, notice, pager, selects. */
+.admin-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 1rem;
+  padding: 1.25rem var(--gutter) 2rem;
+}
+
+.admin-page h1 {
+  font-size: 2.25rem;
+}
+
+.admin-page-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.admin-notice {
+  padding: 0.75rem 1rem;
+  background: var(--green-soft);
+  border-radius: var(--radius);
+}
+
+.admin-notice:empty {
+  display: none;
+}
+
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.pager p {
+  margin-right: auto;
+  color: var(--muted);
+}
+
+/* An arrow drawn inside the rounded edge. */
+.pill-select {
+  min-height: 2.75rem;
+  padding-inline: 1rem 2.25rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  appearance: none;
+  background:
+    linear-gradient(45deg, transparent 50%, currentColor 50%) right 1.15rem center /
+      0.3rem 0.3rem no-repeat,
+    linear-gradient(135deg, currentColor 50%, transparent 50%) right 0.85rem center /
+      0.3rem 0.3rem no-repeat,
+    var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 99px;
+}
+
+@media (min-width: 1024px) {
+  .admin-page {
+    gap: 1.5rem;
+    padding: 2rem 2.5rem;
+  }
+
+  .admin-page h1 {
+    font-size: 3rem;
+  }
+}

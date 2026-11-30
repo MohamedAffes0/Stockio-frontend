@@ -36,6 +36,13 @@ impl Page {
         self.notice.set(None);
     }
 
+    /// Shows another page of the same filters.
+    pub fn turn(self, to: i64) {
+        self.filter.update(|filter| filter.page = to);
+        self.picked.set(None);
+        self.notice.set(None);
+    }
+
     /// Reads again after the next [`Page::reload`].
     pub fn track(self) {
         self.version.track();
