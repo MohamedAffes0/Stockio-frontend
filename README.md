@@ -64,6 +64,10 @@ choisi, avec le jour où son stock sera épuisé, et la liste des produits (filt
 triable par couverture ou demande). On peut y relancer les prévisions, la page suit alors le calcul.
 `?produit=12` ouvre la courbe d'un produit.
 
+`/admin/ciblage` classe les clients selon le gain qu'un coupon apporte à leur probabilité d'achat
+(service ML), pour la remise et le minimum choisis. Les clients qui ont déjà un coupon ouvert sont
+écartés, on peut en décocher, puis créer un coupon personnel par client choisi.
+
 La page `/promotions` liste les produits qui ont une promotion en cours, la plus forte remise en
 premier, avec son dernier jour.
 

@@ -21,6 +21,17 @@ pub fn points(uplift: f64) -> String {
         .replace('-', "−")
 }
 
+/// `≈ 19 commandes en plus`, from the sum of the gains.
+pub fn extra_orders(gain: f64) -> String {
+    let orders = gain.max(0.0).round();
+    let word = if orders > 1.0 {
+        "commandes"
+    } else {
+        "commande"
+    };
+    format!("≈ {orders} {word} en plus")
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -35,5 +46,7 @@ mod tests {
         assert_eq!(probability(0.337), "34 %");
         assert_eq!(points(0.27), "+27,0 pts");
         assert_eq!(points(-0.031), "−3,1 pts");
+        assert_eq!(extra_orders(1.2), "≈ 1 commande en plus");
+        assert_eq!(extra_orders(18.7), "≈ 19 commandes en plus");
     }
 }

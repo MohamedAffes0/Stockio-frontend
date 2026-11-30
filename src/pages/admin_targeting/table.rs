@@ -1,4 +1,4 @@
-//! The clients, most responsive first.
+//! The clients of the campaign, most responsive first.
 
 use leptos::prelude::*;
 
@@ -10,19 +10,37 @@ use crate::{data::targeting::Candidate, format::order_number};
 
 #[component]
 pub fn Ranking(page: Page, ranked: Memo<Option<Vec<Candidate>>>) -> impl IntoView {
+    // Only the clients wanted by the campaign are listed.
     let listed = Memo::new(move |_| {
-        let limit = page.shown.get();
+        let limit = page.count.get().min(page.shown.get());
         ranked.with(|all| {
             let all = all.as_deref().unwrap_or_default();
             all.iter().take(limit).cloned().collect::<Vec<_>>()
         })
     });
-    let available = move || ranked.with(|all| all.as_ref().map_or(0, Vec::len));
+    let wanted = move || {
+        let available = ranked.with(|all| all.as_ref().map_or(0, Vec::len));
+        page.count.get().min(available)
+    };
+    let selected = move || {
+        let count = page.count.get();
+        let excluded = page.excluded.get();
+        ranked.with(|all| {
+            let all = all.as_deref().unwrap_or_default();
+            all.iter()
+                .take(count)
+                .filter(|c| !excluded.contains(&c.client_id))
+                .count()
+        })
+    };
 
     view! {
         <table class="targeting-table">
             <thead>
                 <tr>
+                    <th scope="col">
+                        <span class="visually-hidden">"Choisi"</span>
+                    </th>
                     <th scope="col">"#"</th>
                     <th scope="col">"Client"</th>
                     <th scope="col">"Dernier achat"</th>
@@ -39,7 +57,7 @@ pub fn Ranking(page: Page, ranked: Memo<Option<Vec<Candidate>>>) -> impl IntoVie
                     clients
                         .into_iter()
                         .enumerate()
-                        .map(|(index, client)| row(index + 1, client, best))
+                        .map(|(index, client)| row(page, index + 1, client, best))
                         .collect_view()
                 }}
             </tbody>
@@ -48,13 +66,13 @@ pub fn Ranking(page: Page, ranked: Memo<Option<Vec<Candidate>>>) -> impl IntoVie
             <p>
                 {move || {
                     format!(
-                        "Affichage de {} clients sur {}",
+                        "Affichage de {} clients, {} sélectionnés",
                         listed.with(Vec::len),
-                        order_number(available() as i64),
+                        order_number(selected() as i64),
                     )
                 }}
             </p>
-            <Show when={move || listed.with(Vec::len) < available()}>
+            <Show when={move || listed.with(Vec::len) < wanted()}>
                 <button
                     type="button"
                     class="button button-outline"
@@ -67,7 +85,16 @@ pub fn Ranking(page: Page, ranked: Memo<Option<Vec<Candidate>>>) -> impl IntoVie
     }
 }
 
-fn row(rank: usize, client: Candidate, best: f64) -> impl IntoView {
+fn row(page: Page, rank: usize, client: Candidate, best: f64) -> impl IntoView {
+    let id = client.client_id;
+    let kept = move || !page.excluded.with(|excluded| excluded.contains(&id));
+    let toggle = move |_| {
+        page.excluded.update(|excluded| {
+            if !excluded.remove(&id) {
+                excluded.insert(id);
+            }
+        });
+    };
     let width = if best > 0.0 {
         (client.uplift_score * 100.0 / best).clamp(0.0, 100.0)
     } else {
@@ -75,7 +102,13 @@ fn row(rank: usize, client: Candidate, best: f64) -> impl IntoView {
     };
 
     view! {
-        <tr>
+        <tr class:excluded=move || !kept()>
+            <td class="targeting-check">
+                <label>
+                    <input type="checkbox" prop:checked=kept on:change=toggle />
+                    <span class="visually-hidden">"Offrir un coupon à " {client.full_name.clone()}</span>
+                </label>
+            </td>
             <td class="targeting-rank">{rank}</td>
             <td class="targeting-client">
                 <strong>{client.full_name}</strong>

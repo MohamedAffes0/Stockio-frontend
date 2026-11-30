@@ -1,18 +1,16 @@
-//! `/admin/ciblage`: the clients a coupon would bring back.
+//! `/admin/ciblage`: the clients a coupon would bring back, and their campaign.
 
+mod create;
+mod form;
 mod labels;
 mod state;
 mod table;
 
 use leptos::prelude::*;
 
-use self::{state::Page, table::Ranking};
+use self::{form::CampaignForm, state::Page, table::Ranking};
 use super::admin_gate::AdminGate;
-use crate::{
-    api,
-    components::ui::icon::Icon,
-    data::targeting::{Offer, eligible},
-};
+use crate::{api, components::ui::icon::Icon, data::targeting::eligible};
 
 #[component]
 pub fn AdminTargetingPage() -> impl IntoView {
@@ -26,10 +24,20 @@ pub fn AdminTargetingPage() -> impl IntoView {
 #[component]
 fn Targeting() -> impl IntoView {
     let page = Page::new();
-    let scores = LocalResource::new(|| api::targeting::candidates(Offer::default()));
+    let scores = LocalResource::new(move || {
+        page.track();
+        let offer = page.offer.get();
+        // The offer is kept with its scores, to know when they are outdated.
+        async move { (offer, api::targeting::candidates(offer).await) }
+    });
     let ranked = Memo::new(move |_| {
-        let scores = scores.get()?.ok()?;
-        Some(eligible(scores.items))
+        let (_, scores) = scores.get()?;
+        scores.ok().map(|scores| eligible(scores.items))
+    });
+    let current = Memo::new(move |_| {
+        scores
+            .get()
+            .is_some_and(|(offer, scores)| offer == page.offer.get() && scores.is_ok())
     });
 
     view! {
@@ -49,14 +57,18 @@ fn Targeting() -> impl IntoView {
                     </p>
                 </div>
             </div>
+            <p class="admin-notice" role="status">
+                {move || page.notice.get()}
+            </p>
             <div class="targeting">
+                <CampaignForm page=page ranked=ranked current=current />
                 <section class="targeting-ranking" aria-labelledby="ranking-title">
                     <header>
                         <h2 id="ranking-title">"Clients les plus réceptifs"</h2>
                         <p>
                             {move || {
-                                let scores = scores.get()?.ok()?;
-                                Some(format!("modèle {}", scores.model_version))
+                                let (_, scores) = scores.get()?;
+                                Some(format!("modèle {}", scores.ok()?.model_version))
                             }}
                         </p>
                     </header>
@@ -64,7 +76,7 @@ fn Targeting() -> impl IntoView {
                         None => {
                             view! { <p class="card-note">"Calcul du classement…"</p> }.into_any()
                         }
-                        Some(Err(_)) => {
+                        Some((_, Err(_))) => {
                             view! {
                                 <p class="card card-note" role="alert">
                                     "Le service de ciblage ne répond pas. Réessayez dans un instant."
@@ -72,7 +84,23 @@ fn Targeting() -> impl IntoView {
                             }
                                 .into_any()
                         }
-                        Some(Ok(_)) => view! { <Ranking page=page ranked=ranked /> }.into_any(),
+                        Some((_, Ok(scores))) => {
+                            view! {
+                                <Show when=move || !current.get()>
+                                    <p class="card-note" role="status">"Calcul du classement…"</p>
+                                </Show>
+                                {(!scores.known_offer)
+                                    .then(|| {
+                                        view! {
+                                            <p class="targeting-warning">
+                                                "Offre jamais vue à l'entraînement (hors 5 à 50 % et 200 TND au plus) : les scores sont seulement indicatifs."
+                                            </p>
+                                        }
+                                    })}
+                                <Ranking page=page ranked=ranked />
+                            }
+                                .into_any()
+                        }
                     }}
                 </section>
             </div>
