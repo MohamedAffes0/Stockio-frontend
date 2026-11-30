@@ -23,6 +23,7 @@ input[type="checkbox"],
 input[type="radio"],
 label:has(input[type="checkbox"], input[type="radio"]),
 .alert-table tbody tr,
+.forecast-table tbody tr,
 .alert-backdrop,
 .admin-backdrop {
   -webkit-tap-highlight-color: transparent;
@@ -120,6 +121,16 @@ main {
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+}
+
+/* Read by screen readers only. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .skip-link {

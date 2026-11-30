@@ -94,7 +94,7 @@ fn Choice(
     };
 
     view! {
-        <select aria-label=label on:change=choose>
+        <select class="pill-select" aria-label=label on:change=choose>
             {options
                 .iter()
                 .map(|&(option, name)| {

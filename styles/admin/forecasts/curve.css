@@ -1,0 +1,77 @@
+/* Curve of the demand, over the axis and grid of the sales chart. */
+.curve {
+  scroll-margin-top: 1rem;
+}
+
+.curve-line {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.curve-line polyline {
+  fill: none;
+  stroke: #c98a2b;
+  stroke-width: 2px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.curve-end {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-left: 1px solid var(--red);
+  opacity: 0.5;
+}
+
+.curve-flag {
+  position: absolute;
+  top: 0.375rem;
+  padding: 0.125rem 0.625rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--red);
+  background: #f9e2dc;
+  border-radius: 99px;
+}
+
+.curve-days {
+  position: relative;
+  display: flex;
+  height: 100%;
+}
+
+/* The whole column is the target, not only the point. */
+.curve-days button {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+}
+
+.curve-dot {
+  position: absolute;
+  left: 50%;
+  display: none;
+  width: 0.625rem;
+  height: 0.625rem;
+  background: #c98a2b;
+  border: 2px solid var(--surface);
+  border-radius: 50%;
+  box-sizing: content-box;
+  transform: translate(-50%, 50%);
+}
+
+.curve-days button.shown .curve-dot {
+  display: block;
+}
+
+.curve .chart-body + .card-note {
+  margin-top: 0.75rem;
+}

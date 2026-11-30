@@ -4,21 +4,18 @@ mod actions;
 mod detail;
 mod filters;
 mod labels;
-mod pager;
 mod state;
 mod stock_order;
 mod table;
 
 use leptos::{ev, prelude::*};
 
-use self::{
-    actions::Recompute, detail::Detail, filters::Filters, pager::Pager, state::Page,
-    table::AlertTable,
-};
+use self::{actions::Recompute, detail::Detail, filters::Filters, state::Page, table::AlertTable};
 use super::admin_gate::AdminGate;
 use crate::{
     api,
-    data::{admin::AdminChanges, alert::AlertPage},
+    components::ui::pager::Pager,
+    data::{admin::AdminChanges, alert::AlertPage, alert_filter::PAGE_SIZE},
     format::order_number,
 };
 
@@ -64,7 +61,7 @@ fn Alerts() -> impl IntoView {
                 </div>
                 <Recompute page=page />
             </header>
-            <p class="alert-notice" role="status">
+            <p class="admin-notice" role="status">
                 {move || page.notice.get()}
             </p>
             <Filters page=page />
@@ -88,6 +85,7 @@ fn results(page: Page, alerts: AlertPage) -> impl IntoView {
         return view! { <p class="card card-note">"Aucune alerte pour ces filtres."</p> }
             .into_any();
     }
+    let current = page.filter.get_untracked().page;
     let choices = StoredValue::new(items.clone());
     let chosen = move || {
         let picked = page.picked.get();
@@ -103,7 +101,14 @@ fn results(page: Page, alerts: AlertPage) -> impl IntoView {
         <div class="alert-results">
             <div class="alert-list">
                 <AlertTable page=page alerts=items />
-                <Pager page=page shown=shown total=total />
+                <Pager
+                    current=current
+                    size=PAGE_SIZE
+                    shown=shown
+                    total=total
+                    label="Pages d'alertes"
+                    on_go=move |to| page.turn(to)
+                />
             </div>
             // On narrow screens, the panel only opens for a chosen alert.
             <div class="alert-backdrop" on:click=move |_| page.picked.set(None)></div>

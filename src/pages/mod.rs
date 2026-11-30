@@ -2,6 +2,7 @@
 
 pub mod account;
 pub mod admin_alerts;
+pub mod admin_forecasts;
 mod admin_gate;
 pub mod cart;
 pub mod catalog;
