@@ -59,6 +59,10 @@ l'état actuel du produit ou de la livraison, la quantité à commander pour une
 stock après confirmation, et permet de la résoudre. Les alertes de stock se recalculent depuis la
 page.
 
+`/admin/previsions` liste la demande prévue par le service ML sur 28 jours, produit par produit,
+avec la durée que couvre son stock. La liste est filtrable par catégorie et triable par couverture
+ou demande.
+
 La page `/promotions` liste les produits qui ont une promotion en cours, la plus forte remise en
 premier, avec son dernier jour.
 

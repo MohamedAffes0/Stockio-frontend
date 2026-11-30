@@ -1,10 +1,18 @@
-//! State of the demand forecasts, and their computation, for an admin.
+//! Demand forecasts and their computation, for an admin.
 
 use super::{ApiError, authorized};
-use crate::data::dashboard::ForecastStatus;
+use crate::data::{
+    dashboard::ForecastStatus,
+    forecast::{Filter, ForecastList},
+};
 
 pub async fn status() -> Result<ForecastStatus, ApiError> {
     authorized::get("/forecasts/status").await
+}
+
+/// Demand per product over the next 28 days.
+pub async fn page(filter: Filter) -> Result<ForecastList, ApiError> {
+    authorized::get(&format!("/forecasts?{}", filter.query())).await
 }
 
 pub enum Refresh {

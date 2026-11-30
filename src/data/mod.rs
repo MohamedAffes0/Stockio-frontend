@@ -7,6 +7,7 @@ pub mod cart;
 pub mod categories;
 pub mod dashboard;
 pub mod day;
+pub mod forecast;
 pub mod links;
 pub mod models;
 pub mod order;
