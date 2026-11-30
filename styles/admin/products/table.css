@@ -1,0 +1,230 @@
+/* The catalogue: cards on small screens, a table on large ones. */
+.product-table,
+.product-table tbody {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+}
+
+.product-table {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-large);
+  border-spacing: 0;
+  overflow: hidden;
+}
+
+.product-table thead {
+  display: none;
+}
+
+.product-table tr {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 0.5rem 0.75rem;
+  padding: 0.875rem 1rem;
+}
+
+.product-table tr + tr {
+  border-top: 1px solid var(--border);
+}
+
+.product-table td {
+  display: block;
+  padding: 0;
+}
+
+.product-table td[data-name]::before {
+  content: attr(data-name);
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.product-table .product-ident {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.product-ident img,
+.product-ident .image-placeholder {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: none;
+  place-items: center;
+  object-fit: cover;
+  color: var(--muted);
+  background: var(--sand);
+  border-radius: 0.625rem;
+}
+
+.product-ident a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.product-ident strong {
+  font-weight: 600;
+}
+
+.product-ident a span,
+.product-number del {
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.product-category {
+  grid-column: 1 / 3;
+  align-self: center;
+  color: var(--muted);
+}
+
+.product-state {
+  justify-self: end;
+  grid-column: 3;
+  grid-row: 2;
+}
+
+.product-number > span:first-child,
+.product-number del,
+.product-number small {
+  display: block;
+}
+
+.product-stock {
+  font-weight: 600;
+}
+
+.product-stock small {
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+
+.product-stock.low {
+  color: #b4490f;
+}
+
+.product-stock.out {
+  color: var(--red);
+}
+
+.product-number > .cover:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.product-number > .cover .icon {
+  color: var(--amber);
+}
+
+.product-number > .cover-over {
+  color: #b4490f;
+}
+
+.product-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.125rem 0.625rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #1f7a4d;
+  background: #dcf0e3;
+  border-radius: 99px;
+}
+
+.product-status::before {
+  content: "";
+  width: 0.375rem;
+  height: 0.375rem;
+  background: currentColor;
+  border-radius: 50%;
+}
+
+.product-status.inactive {
+  color: var(--muted);
+  background: var(--background);
+}
+
+@media (min-width: 1200px) {
+  .product-table {
+    display: table;
+    border-collapse: separate;
+  }
+
+  .product-table thead {
+    display: table-header-group;
+  }
+
+  .product-table tbody {
+    display: table-row-group;
+  }
+
+  .product-table tr {
+    display: table-row;
+  }
+
+  .product-table th,
+  .product-table td {
+    display: table-cell;
+    padding: 0.75rem 0.625rem;
+    text-align: left;
+    vertical-align: middle;
+  }
+
+  .product-table th:first-child,
+  .product-table td:first-child {
+    padding-left: 1.25rem;
+  }
+
+  .product-table th {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--muted);
+    background: var(--background);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .product-table tbody tr + tr td {
+    border-top: 1px solid var(--border);
+  }
+
+  .product-table .product-number {
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .product-table td[data-name]::before {
+    content: none;
+  }
+
+  .product-table td.product-ident {
+    display: table-cell;
+    width: 38%;
+  }
+
+  .product-ident img,
+  .product-ident .image-placeholder,
+  .product-ident a {
+    display: inline-grid;
+    vertical-align: middle;
+  }
+
+  .product-ident a {
+    margin-left: 0.75rem;
+    /* Beside the image: a long name wraps under itself. */
+    max-width: calc(100% - 3.75rem);
+  }
+
+  .product-category {
+    color: inherit;
+  }
+}

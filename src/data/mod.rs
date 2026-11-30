@@ -1,6 +1,7 @@
 //! Data read from the backend, and the session.
 
 pub mod admin;
+pub mod admin_products;
 pub mod alert;
 pub mod alert_filter;
 pub mod cart;

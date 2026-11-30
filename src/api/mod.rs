@@ -1,6 +1,7 @@
 //! Calls to the backend.
 
 pub mod account;
+pub mod admin_products;
 pub mod alerts;
 pub mod auth;
 pub mod authorized;

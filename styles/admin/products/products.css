@@ -1,0 +1,31 @@
+/* Summary and page numbers of the catalogue. */
+.products-summary {
+  color: var(--muted);
+}
+
+.page-numbers ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.page-numbers li[aria-hidden] {
+  padding-inline: 0.25rem;
+  color: var(--muted);
+}
+
+.page-numbers button {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding-inline: 0.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.625rem;
+}
+
+.page-numbers button[aria-current] {
+  color: #fff;
+  background: var(--green);
+  border-color: var(--green);
+}
