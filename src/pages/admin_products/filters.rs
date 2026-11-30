@@ -23,7 +23,7 @@ pub fn Filters(choices: Choices, counts: Remote<Counts>) -> impl IntoView {
     view! {
         <div class="product-filters">
             <Search choices=choices />
-            <nav class="product-states" aria-label="État des produits">
+            <nav class="admin-tabs" aria-label="État des produits">
                 {state_link(choices, counts, None)}
                 {State::ALL.map(|state| state_link(choices, counts, Some(state)))}
             </nav>

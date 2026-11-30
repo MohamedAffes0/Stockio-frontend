@@ -1,8 +1,4 @@
-/* Summary, filters and page numbers of the catalogue. */
-.products-summary {
-  color: var(--muted);
-}
-
+/* Search, category and page numbers of the catalogue. */
 .product-filters {
   display: flex;
   flex-wrap: wrap;
@@ -36,40 +32,6 @@
   background: none;
   border: 0;
   outline: 0;
-}
-
-.product-states {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.product-states a {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.375rem;
-  min-height: 2.75rem;
-  padding-inline: 1rem;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 99px;
-}
-
-.product-states span {
-  font-weight: 400;
-  color: var(--muted);
-}
-
-.product-states a[aria-current] {
-  color: #fff;
-  background: var(--green);
-  border-color: var(--green);
-}
-
-.product-states a[aria-current] span {
-  color: inherit;
 }
 
 .page-numbers ul {

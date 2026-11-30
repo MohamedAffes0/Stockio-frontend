@@ -1,5 +1,7 @@
 //! A calendar day, without time, to compute the periods of the dashboard.
 
+use crate::format;
+
 /// Number of days since 1 January 1970.
 #[derive(Clone, Copy, Debug, PartialEq, PartialOrd)]
 pub struct Day(i64);
@@ -11,6 +13,14 @@ impl Day {
         let month = i64::from((month + 9) % 12);
         let leap_days = year.div_euclid(4) - year.div_euclid(100) + year.div_euclid(400);
         Self(365 * year + leap_days + (153 * month + 2) / 5 + i64::from(day) - 1 - 719_468)
+    }
+
+    /// The Tunisian day it is, as the backend counts them.
+    pub fn today() -> Self {
+        let now = String::from(js_sys::Date::new_0().to_iso_string());
+        format::tunisian_iso_day(&now)
+            .and_then(|day| Self::parse(&day))
+            .unwrap_or_else(|| Self::new(1970, 1, 1))
     }
 
     /// Reads `"2026-11-29"`, the start of a longer date included.
