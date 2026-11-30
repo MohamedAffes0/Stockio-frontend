@@ -46,7 +46,8 @@
   gap: 1rem;
 }
 
-.product-main {
+.product-main,
+.product-aside {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
@@ -75,7 +76,11 @@
 }
 
 @media (min-width: 1200px) {
-  .product-columns {
+  .product-sheet:not(.creating) .product-columns {
+    grid-template-columns: minmax(0, 1fr) 22.5rem;
+  }
+
+  .product-sheet.creating .product-columns {
     max-width: 46rem;
   }
 

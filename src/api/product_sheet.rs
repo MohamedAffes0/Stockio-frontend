@@ -6,11 +6,24 @@ use super::{
     ApiError, authorized,
     save::{self, SaveError},
 };
-use crate::data::{product_form::ProductInput, product_sheet::ProductSheet};
+use crate::data::{
+    alert::{Alert, AlertPage},
+    product_form::ProductInput,
+    product_sheet::ProductSheet,
+};
 
 /// `None` if there is no such product.
 pub async fn find(id: i64) -> Result<Option<ProductSheet>, ApiError> {
     authorized::get_optional(&format!("/products/{id}")).await
+}
+
+/// The most severe open alert about the product, if any.
+pub async fn alert(id: i64) -> Result<Option<Alert>, ApiError> {
+    let url = format!("/alerts?product_id={id}&limit=1");
+    let alerts: AlertPage = authorized::get(&url).await?;
+    // A backend ignoring the filter must not lend another alert to the product.
+    let first = alerts.items.into_iter().next();
+    Ok(first.filter(|alert| alert.entity_id == id && alert.product.is_some()))
 }
 
 pub async fn create(input: &ProductInput) -> Result<ProductSheet, SaveError> {

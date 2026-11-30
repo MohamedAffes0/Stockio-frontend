@@ -1,4 +1,4 @@
-//! Where the page is, its title and the button that saves.
+//! Where the page is, its title and its two buttons.
 
 use leptos::prelude::*;
 
@@ -29,6 +29,8 @@ pub fn Head(sheet: Sheet) -> impl IntoView {
         Some(found.name)
     };
     let title = move || saved.get().map_or("Nouveau produit".to_owned(), |p| p.name);
+    // The shop does not show an inactive product.
+    let sold = move || saved.get().filter(|p| p.is_active).map(|p| p.id);
     let save = if sheet.creating() {
         "Créer le produit"
     } else {
@@ -64,6 +66,16 @@ pub fn Head(sheet: Sheet) -> impl IntoView {
                 <p class="product-since">{move || saved.get().map(|p| subtitle(&p))}</p>
             </div>
             <div class="product-buttons">
+                {move || {
+                    sold()
+                        .map(|id| {
+                            view! {
+                                <a class="button button-outline" href=format!("/produits/{id}")>
+                                    "Voir dans la boutique"
+                                </a>
+                            }
+                        })
+                }}
                 <button
                     type="submit"
                     form=FORM

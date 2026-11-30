@@ -2,6 +2,7 @@
 //! product and to change it.
 
 mod actions;
+mod aside;
 mod fields;
 mod head;
 mod images;
@@ -14,8 +15,8 @@ use leptos::prelude::*;
 use leptos_router::hooks::{use_location, use_params_map, use_query_map};
 
 use self::{
-    head::Head, images::Images, options::Options, sections::Informations, sections::Prices,
-    state::Sheet, stock::Stock,
+    aside::Aside, head::Head, images::Images, options::Options, sections::Informations,
+    sections::Prices, state::Sheet, stock::Stock,
 };
 use super::admin_gate::AdminGate;
 use crate::{
@@ -91,6 +92,7 @@ fn Editor(product: Option<ProductSheet>) -> impl IntoView {
                     {(!sheet.creating()).then(|| view! { <Images sheet=sheet /> })}
                     <Options sheet=sheet />
                 </div>
+                {sheet.id.map(|id| view! { <Aside sheet=sheet id=id /> })}
             </div>
         </div>
     }
