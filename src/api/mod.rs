@@ -21,6 +21,7 @@ pub mod save;
 pub mod shipping;
 pub mod stats;
 pub mod stock;
+pub mod targeting;
 pub mod tokens;
 
 pub use client::ApiError;
