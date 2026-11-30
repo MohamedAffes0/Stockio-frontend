@@ -25,7 +25,9 @@ impl Sheet {
     pub fn new(product: Option<ProductSheet>, created: bool) -> Self {
         let saving = Saving::new();
         if created {
-            saving.notice.set(Some(Ok("Produit créé.")));
+            saving
+                .notice
+                .set(Some(Ok("Produit créé. Vous pouvez ajouter ses images.")));
         }
         let draft = product
             .as_ref()

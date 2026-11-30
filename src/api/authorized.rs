@@ -72,6 +72,16 @@ pub(super) async fn post<B: Serialize>(
     send(|token| with_token(Request::post(&format!("{BASE}{path}")), token).json(body)).await
 }
 
+/// The raw answer to a `POST` of a form with files. The browser writes the
+/// `Content-Type` with its boundary.
+pub(super) async fn post_form(
+    path: &str,
+    form: &web_sys::FormData,
+) -> Result<Option<Response>, gloo_net::Error> {
+    send(|token| with_token(Request::post(&format!("{BASE}{path}")), token).body(form.clone()))
+        .await
+}
+
 /// The raw answer to a `PUT` of a JSON body.
 pub(super) async fn put<B: Serialize>(
     path: &str,

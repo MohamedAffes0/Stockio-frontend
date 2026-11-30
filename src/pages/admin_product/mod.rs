@@ -4,6 +4,7 @@
 mod actions;
 mod fields;
 mod head;
+mod images;
 mod options;
 mod sections;
 mod state;
@@ -13,8 +14,8 @@ use leptos::prelude::*;
 use leptos_router::hooks::{use_location, use_params_map, use_query_map};
 
 use self::{
-    head::Head, options::Options, sections::Informations, sections::Prices, state::Sheet,
-    stock::Stock,
+    head::Head, images::Images, options::Options, sections::Informations, sections::Prices,
+    state::Sheet, stock::Stock,
 };
 use super::admin_gate::AdminGate;
 use crate::{
@@ -87,6 +88,7 @@ fn Editor(product: Option<ProductSheet>) -> impl IntoView {
                     <Informations sheet=sheet />
                     <Prices sheet=sheet />
                     <Stock sheet=sheet />
+                    {(!sheet.creating()).then(|| view! { <Images sheet=sheet /> })}
                     <Options sheet=sheet />
                 </div>
             </div>

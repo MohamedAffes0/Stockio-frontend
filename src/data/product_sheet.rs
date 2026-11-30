@@ -12,6 +12,8 @@ pub struct ProductSheet {
     pub category_id: i32,
     pub brand: Option<String>,
     pub description: Option<String>,
+    /// Image URLs, main one first.
+    pub images: Vec<String>,
     pub unit_price: String,
     pub cost_price: String,
     pub is_perishable: bool,
