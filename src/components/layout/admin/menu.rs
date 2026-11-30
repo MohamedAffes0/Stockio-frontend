@@ -108,7 +108,8 @@ pub fn Menu() -> impl IntoView {
                                 };
                                 view! {
                                     <li>
-                                        <A href=href exact=true>
+                                        // The dashboard is the start of every other address.
+                                        <A href=href exact={href == "/admin"}>
                                             <Icon name=icon />
                                             <span>{label}</span>
                                             {move || {

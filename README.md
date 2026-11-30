@@ -43,8 +43,8 @@ l'application. Le numéro et l'adresse du service client (`src/data/support.rs`)
 
 Un compte admin n'a pas la boutique : il arrive sur `/admin`, avec son menu à gauche, ouvert par un
 bouton sur petit écran. Les compteurs du menu viennent de `GET /stats/overview`. Les autres entrées
-du menu sont à construire. Seul `/compte` est commun ; les autres comptes sont renvoyés hors de
-`/admin`.
+du menu sont à construire. Seuls `/compte` et la page d'un produit sont communs ; les autres comptes
+sont renvoyés hors de `/admin`.
 
 Le tableau de bord montre, pour 7 jours, 30 jours, le mois en cours ou des dates choisies, le
 chiffre d'affaires, les commandes, le panier moyen et les nouveaux clients, comparés à la période
@@ -71,8 +71,13 @@ triable par couverture ou demande). On peut y relancer les prévisions, la page 
 `/admin/produits` liste le catalogue, 9 produits par page : recherche (nom, marque, référence),
 catégorie et état (en rupture, stock bas, en promotion, inactifs), gardé dans l'adresse
 (`?filtre=rupture`). La couverture prévue compte les jours que dure le stock au rythme de la demande
-prévue ; l'étincelle signale un stock épuisé avant le délai du fournisseur. La création et la fiche
-d'un produit restent à construire.
+prévue ; l'étincelle signale un stock épuisé avant le délai du fournisseur.
+
+`/admin/produits/nouveau` et `/admin/produits/{id}` sont le même formulaire : informations, prix et
+marge, stock (ajusté à part, pour ne pas écraser les commandes en cours), options et, une fois le
+produit créé, images (envoyées dès leur choix). La référence ne se modifie plus ensuite. À côté,
+l'alerte ouverte, la demande prévue, la promotion en cours et la note moyenne. « Voir dans la
+boutique » ouvre la page du produit, la seule de la boutique qu'un administrateur voit.
 
 La page `/promotions` liste les produits qui ont une promotion en cours, la plus forte remise en
 premier, avec son dernier jour.

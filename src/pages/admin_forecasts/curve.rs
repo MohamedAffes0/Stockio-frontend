@@ -1,17 +1,5 @@
 //! Figures of the curve: its axis, its labels and the end of the stock.
 
-/// Index of the day whose demand empties the stock, `None` if it lasts longer.
-pub fn runout(stock: i32, daily: &[f64]) -> Option<usize> {
-    if stock <= 0 {
-        return (!daily.is_empty()).then_some(0);
-    }
-    let mut demand = 0.0;
-    daily.iter().position(|quantity| {
-        demand += quantity;
-        demand >= f64::from(stock)
-    })
-}
-
 /// Round step of the axis, one unit at least, giving four graduations at most.
 pub fn step(highest: f64) -> i64 {
     let wanted = highest / 4.0;
@@ -34,16 +22,6 @@ pub fn labelled(index: usize, count: usize) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
-
-    #[test]
-    fn finds_the_day_the_stock_runs_out() {
-        let daily = [19.0, 19.5, 18.0, 16.0];
-        assert_eq!(runout(60, &daily), Some(3));
-        assert_eq!(runout(19, &daily), Some(0));
-        assert_eq!(runout(0, &daily), Some(0));
-        assert_eq!(runout(100, &daily), None);
-        assert_eq!(runout(0, &[]), None);
-    }
 
     #[test]
     fn rounds_the_graduations() {

@@ -11,8 +11,12 @@ use crate::data::session::Session;
 fn redirect(role: Option<&str>, path: &str) -> Option<&'static str> {
     let administration = is_administration(path);
     match role {
-        // An admin does not shop; only their account is shared with the others.
-        Some("admin") => (!administration && path != "/compte").then_some("/admin"),
+        // An admin does not shop; only their account is shared with the others,
+        // and the page of a product, to see it as it is sold.
+        Some("admin") => {
+            let shared = path == "/compte" || path.starts_with("/produits/");
+            (!administration && !shared).then_some("/admin")
+        }
         Some(_) => administration.then_some("/"),
         None => administration.then_some("/connexion"),
     }
@@ -54,6 +58,7 @@ mod tests {
         assert_eq!(redirect(Some("admin"), "/admin"), None);
         assert_eq!(redirect(Some("admin"), "/admin/produits"), None);
         assert_eq!(redirect(Some("admin"), "/compte"), None);
+        assert_eq!(redirect(Some("admin"), "/produits/17"), None);
     }
 
     #[test]

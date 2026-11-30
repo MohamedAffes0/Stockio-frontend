@@ -72,12 +72,32 @@ pub(super) async fn post<B: Serialize>(
     send(|token| with_token(Request::post(&format!("{BASE}{path}")), token).json(body)).await
 }
 
+/// The raw answer to a `POST` of a form with files. The browser writes the
+/// `Content-Type` with its boundary.
+pub(super) async fn post_form(
+    path: &str,
+    form: &web_sys::FormData,
+) -> Result<Option<Response>, gloo_net::Error> {
+    send(|token| with_token(Request::post(&format!("{BASE}{path}")), token).body(form.clone()))
+        .await
+}
+
 /// The raw answer to a `PUT` of a JSON body.
 pub(super) async fn put<B: Serialize>(
     path: &str,
     body: &B,
 ) -> Result<Option<Response>, gloo_net::Error> {
     send(|token| with_token(Request::put(&format!("{BASE}{path}")), token).json(body)).await
+}
+
+/// Reads JSON as the connected user, `None` on `404`.
+pub async fn get_optional<T: DeserializeOwned>(path: &str) -> Result<Option<T>, ApiError> {
+    match fetch(path).await? {
+        Some(response) if response.status() == 404 => Ok(None),
+        Some(response) if response.ok() => Ok(Some(response.json().await?)),
+        Some(response) => Err(ApiError(format!("HTTP {}", response.status()))),
+        None => Err(ApiError("no session".to_owned())),
+    }
 }
 
 /// Reads JSON as the connected user.

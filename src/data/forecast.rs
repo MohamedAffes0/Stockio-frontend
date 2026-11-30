@@ -63,6 +63,18 @@ pub struct DailyForecast {
     pub predicted_qty: f64,
 }
 
+/// Index of the day whose demand empties the stock, `None` if it lasts longer.
+pub fn runout(stock: i32, daily: &[f64]) -> Option<usize> {
+    if stock <= 0 {
+        return (!daily.is_empty()).then_some(0);
+    }
+    let mut demand = 0.0;
+    daily.iter().position(|quantity| {
+        demand += quantity;
+        demand >= f64::from(stock)
+    })
+}
+
 #[derive(Clone, Copy, PartialEq)]
 pub struct Filter {
     pub category: Option<i32>,
@@ -99,6 +111,16 @@ impl Filter {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn finds_the_day_the_stock_runs_out() {
+        let daily = [19.0, 19.5, 18.0, 16.0];
+        assert_eq!(runout(60, &daily), Some(3));
+        assert_eq!(runout(19, &daily), Some(0));
+        assert_eq!(runout(0, &daily), Some(0));
+        assert_eq!(runout(100, &daily), None);
+        assert_eq!(runout(0, &[]), None);
+    }
 
     #[test]
     fn writes_the_query_of_a_page() {

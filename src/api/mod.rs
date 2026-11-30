@@ -12,6 +12,8 @@ pub mod coupons;
 pub mod deliveries;
 pub mod forecasts;
 pub mod orders;
+pub mod product_images;
+pub mod product_sheet;
 pub mod products;
 pub mod profile;
 pub mod promotions;
