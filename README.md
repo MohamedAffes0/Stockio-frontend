@@ -59,9 +59,10 @@ l'état actuel du produit ou de la livraison, la quantité à commander pour une
 stock après confirmation, et permet de la résoudre. Les alertes de stock se recalculent depuis la
 page.
 
-`/admin/previsions` liste la demande prévue par le service ML sur 28 jours, produit par produit,
-avec la durée que couvre son stock. La liste est filtrable par catégorie et triable par couverture
-ou demande.
+`/admin/previsions` montre la demande prévue par le service ML sur 28 jours : la courbe du produit
+choisi, avec le jour où son stock sera épuisé, et la liste des produits (filtrable par catégorie,
+triable par couverture ou demande). On peut y relancer les prévisions, la page suit alors le calcul.
+`?produit=12` ouvre la courbe d'un produit.
 
 La page `/promotions` liste les produits qui ont une promotion en cours, la plus forte remise en
 premier, avec son dernier jour.

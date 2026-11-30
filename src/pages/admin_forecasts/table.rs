@@ -1,15 +1,17 @@
-//! The products of the page.
+//! The products of the page; choosing one draws its curve.
 
 use leptos::prelude::*;
 
-use super::coverage::coverage;
+use super::{chart::CHART_ID, coverage::coverage, state::Page};
 use crate::{data::forecast::ProductDemand, format::order_number};
 
 #[component]
 pub fn ForecastTable(
+    page: Page,
     items: Vec<ProductDemand>,
     /// Days of the window that are forecast.
     days: i64,
+    shown: Memo<Option<i64>>,
 ) -> impl IntoView {
     let total = format!("Prévu sur {days} j");
 
@@ -28,7 +30,7 @@ pub fn ForecastTable(
             <tbody>
                 {items
                     .into_iter()
-                    .map(|item| row(item, &total))
+                    .map(|item| row(page, item, &total, shown))
                     .collect_view()}
             </tbody>
         </table>
@@ -50,19 +52,35 @@ fn figure(name: String, value: String) -> impl IntoView {
     }
 }
 
-fn row(item: ProductDemand, total: &str) -> impl IntoView + use<> {
+fn row(
+    page: Page,
+    item: ProductDemand,
+    total: &str,
+    shown: Memo<Option<i64>>,
+) -> impl IntoView + use<> {
+    let id = item.product_id;
+    let selected = move || shown.get() == Some(id);
     let cover = coverage(
         item.stock_quantity,
         item.cover_days,
         item.supplier_lead_days,
     );
     let spoken = format!("Couverture {} : {}", cover.level.name(), cover.text);
+    let choose = move |_| {
+        page.picked.set(Some(id));
+        if let Some(chart) = document().get_element_by_id(CHART_ID) {
+            chart.scroll_into_view();
+        }
+    };
 
     view! {
-        <tr>
+        <tr class:selected=selected on:click=choose>
             <td class="forecast-product">
-                <strong>{item.name}</strong>
-                <span>{item.sku}</span>
+                // The click reaches the row.
+                <button type="button" aria-current=move || selected().to_string()>
+                    <strong>{item.name}</strong>
+                    <span>{item.sku}</span>
+                </button>
             </td>
             {figure("Stock".to_owned(), format!("{} u.", order_number(item.stock_quantity.into())))}
             {figure("Délai fourn.".to_owned(), format!("{} j", item.supplier_lead_days))}

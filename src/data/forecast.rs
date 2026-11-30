@@ -16,6 +16,7 @@ pub const SORTS: [(&str, &str); 3] = [
 /// Expected demand of one product, compared with its stock.
 #[derive(Clone, Deserialize)]
 pub struct ProductDemand {
+    pub product_id: i64,
     pub sku: String,
     pub name: String,
     pub stock_quantity: i32,
@@ -46,6 +47,20 @@ impl ForecastList {
             .zip(last)
             .map_or(0, |(from, last)| (last.since(from) + 1).clamp(0, self.days))
     }
+}
+
+/// The product of the curve, with its current stock.
+#[derive(Clone, Deserialize)]
+pub struct Stocked {
+    pub name: String,
+    pub stock_quantity: i32,
+}
+
+#[derive(Clone, Deserialize)]
+pub struct DailyForecast {
+    /// `YYYY-MM-DD`.
+    pub target_date: String,
+    pub predicted_qty: f64,
 }
 
 #[derive(Clone, Copy, PartialEq)]

@@ -23,10 +23,15 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.5rem 1rem;
   padding: 0.875rem 1rem;
+  cursor: pointer;
 }
 
 .forecast-table tr + tr {
   border-top: 1px solid var(--border);
+}
+
+.forecast-table tbody tr.selected {
+  background: var(--green-soft);
 }
 
 .forecast-table td {
@@ -46,9 +51,15 @@
   grid-column: 1 / -1;
 }
 
-.forecast-product strong,
-.forecast-product span {
-  display: block;
+.forecast-product button {
+  display: grid;
+  width: 100%;
+  min-height: 2.75rem;
+  align-content: center;
+  padding: 0;
+  text-align: left;
+  background: none;
+  border: 0;
 }
 
 .forecast-product span {

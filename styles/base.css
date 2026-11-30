@@ -23,6 +23,7 @@ input[type="checkbox"],
 input[type="radio"],
 label:has(input[type="checkbox"], input[type="radio"]),
 .alert-table tbody tr,
+.forecast-table tbody tr,
 .alert-backdrop,
 .admin-backdrop {
   -webkit-tap-highlight-color: transparent;

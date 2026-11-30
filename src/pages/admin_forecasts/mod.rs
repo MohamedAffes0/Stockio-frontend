@@ -1,19 +1,25 @@
 //! `/admin/previsions`: the demand forecast by the ML service.
 
+mod chart;
 mod coverage;
+mod curve;
 mod filters;
 mod job;
 mod state;
 mod table;
 
 use leptos::prelude::*;
+use leptos_router::hooks::use_query_map;
 
-use self::{filters::Filters, job::Job, state::Page, table::ForecastTable};
+use self::{chart::DemandChart, filters::Filters, job::Job, state::Page, table::ForecastTable};
 use super::admin_gate::AdminGate;
 use crate::{
     api::{self, Remote},
     components::ui::pager::Pager,
-    data::forecast::{ForecastList, PAGE_SIZE},
+    data::{
+        admin::AdminChanges,
+        forecast::{ForecastList, PAGE_SIZE},
+    },
 };
 
 #[component]
@@ -27,24 +33,37 @@ pub fn AdminForecastsPage() -> impl IntoView {
 
 #[component]
 fn Forecasts() -> impl IntoView {
-    let page = Page::new();
-    let list = LocalResource::new(move || api::forecasts::page(page.filter.get()));
+    // `?produit=12` opens the curve of a product, as the alerts link to it.
+    let asked = use_query_map()
+        .with_untracked(|query| query.get("produit"))
+        .and_then(|id| id.parse().ok());
+    let page = Page::new(expect_context::<AdminChanges>(), asked);
+    let list = LocalResource::new(move || {
+        page.track();
+        api::forecasts::page(page.filter.get())
+    });
+    // Without a chosen product, the curve of the first one.
+    let shown = Memo::new(move |_| {
+        let first = || list.get()?.ok()?.items.first().map(|item| item.product_id);
+        page.picked.get().or_else(first)
+    });
 
     view! {
         <div class="admin-page">
-            <Job list=list />
+            <Job page=page list=list />
+            <DemandChart page=page shown=shown />
             <section class="forecast-list" aria-labelledby="forecast-list-title">
                 <header>
                     <h2 id="forecast-list-title">"Produits à surveiller"</h2>
                     <Filters page=page />
                 </header>
-                {results(page, list)}
+                {results(page, list, shown)}
             </section>
         </div>
     }
 }
 
-fn results(page: Page, list: Remote<ForecastList>) -> impl IntoView {
+fn results(page: Page, list: Remote<ForecastList>, shown: Memo<Option<i64>>) -> impl IntoView {
     move || {
         match list.get() {
         None => view! { <p class="card-note">"Chargement des prévisions…"</p> }.into_any(),
@@ -64,7 +83,7 @@ fn results(page: Page, list: Remote<ForecastList>) -> impl IntoView {
             let current = page.filter.get_untracked().page;
             let count = list.items.len();
             view! {
-                <ForecastTable items=list.items days=days />
+                <ForecastTable page=page items=list.items days=days shown=shown />
                 <Pager
                     current=current
                     size=PAGE_SIZE
