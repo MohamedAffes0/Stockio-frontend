@@ -60,11 +60,7 @@ pub fn DashboardPage() -> impl IntoView {
 
 #[component]
 fn Dashboard() -> impl IntoView {
-    let now = String::from(js_sys::Date::new_0().to_iso_string());
-    // Days are Tunisian, as those of the backend.
-    let today = format::tunisian_iso_day(&now)
-        .and_then(|day| Day::parse(&day))
-        .unwrap_or_else(|| Day::new(1970, 1, 1));
+    let today = Day::today();
     // The last period chosen is found again when coming back to the page.
     let choice = RwSignal::new(saved_period::load().unwrap_or(Choice::Month));
     Effect::new(move |_| saved_period::save(choice.get()));

@@ -11,7 +11,7 @@ pub fn Todo(state: CurrentState) -> impl IntoView {
         (
             state.pending_orders,
             "commandes en attente",
-            "/admin/commandes",
+            "/admin/commandes?filtre=en-attente",
             true,
         ),
         (

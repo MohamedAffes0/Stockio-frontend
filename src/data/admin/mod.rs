@@ -6,6 +6,7 @@ pub mod changes;
 pub mod coverage;
 pub mod dashboard;
 pub mod forecast;
+pub mod orders;
 pub mod period;
 pub mod product_form;
 pub mod product_sheet;

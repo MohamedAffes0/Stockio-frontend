@@ -2,6 +2,7 @@
 
 pub mod alerts;
 pub mod forecasts;
+pub mod orders;
 pub mod product_images;
 pub mod product_sheet;
 pub mod products;

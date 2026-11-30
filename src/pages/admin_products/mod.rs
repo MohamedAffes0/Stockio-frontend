@@ -88,7 +88,7 @@ fn Products() -> impl IntoView {
             <header class="admin-page-head">
                 <div>
                     <h1>"Produits"</h1>
-                    <p class="products-summary">{move || summary(counts)}</p>
+                    <p class="admin-page-summary">{move || summary(counts)}</p>
                 </div>
                 <a class="button button-primary" href="/admin/produits/nouveau">
                     "Nouveau produit"
