@@ -1,0 +1,197 @@
+/* The clients: cards on small screens, a table from tablets. */
+.targeting-table,
+.targeting-table tbody {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+}
+
+.targeting-table {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-large);
+  border-spacing: 0;
+  overflow: hidden;
+}
+
+.targeting-table thead {
+  display: none;
+}
+
+.targeting-table tr {
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1.4fr) repeat(2, minmax(0, 1fr));
+  grid-template-areas:
+    "check client client client"
+    ". last with without"
+    ". gain gain gain";
+  align-items: center;
+  gap: 0.375rem 0.5rem;
+  padding: 0.875rem 1rem;
+}
+
+.targeting-table tr + tr {
+  border-top: 1px solid var(--border);
+}
+
+.targeting-table tr.excluded td:not(.targeting-check) {
+  opacity: 0.5;
+}
+
+.targeting-table td {
+  display: block;
+  padding: 0;
+}
+
+.targeting-table td[data-name]::before {
+  content: attr(data-name);
+  display: block;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.targeting-check {
+  grid-area: check;
+}
+
+.targeting-check label {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  cursor: pointer;
+}
+
+.targeting-check input {
+  width: 1.25rem;
+  height: 1.25rem;
+  accent-color: var(--green);
+}
+
+.targeting-table td.targeting-rank {
+  display: none;
+}
+
+.targeting-client {
+  grid-area: client;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.targeting-client strong,
+.targeting-client span {
+  display: block;
+}
+
+.targeting-client span {
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.targeting-last {
+  grid-area: last;
+}
+
+.targeting-with {
+  grid-area: with;
+}
+
+.targeting-without {
+  grid-area: without;
+}
+
+.targeting-gain {
+  grid-area: gain;
+}
+
+.targeting-gain > span {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  white-space: nowrap;
+}
+
+.gain-bar {
+  width: 5rem;
+  height: 0.375rem;
+  flex: none;
+  background: var(--background);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.gain-bar span {
+  display: block;
+  height: 100%;
+  background: #c98a2b;
+  border-radius: 99px;
+}
+
+@media (min-width: 768px) {
+  .targeting-table {
+    display: table;
+    border-collapse: separate;
+  }
+
+  .targeting-table thead {
+    display: table-header-group;
+  }
+
+  .targeting-table tbody {
+    display: table-row-group;
+  }
+
+  .targeting-table tr {
+    display: table-row;
+  }
+
+  .targeting-table th,
+  .targeting-table td,
+  .targeting-table td.targeting-rank {
+    display: table-cell;
+    padding: 0.75rem 0.5rem;
+    text-align: left;
+    vertical-align: middle;
+  }
+
+  .targeting-table th:first-child,
+  .targeting-table td:first-child {
+    padding-left: 0.75rem;
+  }
+
+  .targeting-table th {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--muted);
+    background: var(--background);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .targeting-table tbody tr + tr td {
+    border-top: 1px solid var(--border);
+  }
+
+  .targeting-table .targeting-number {
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .targeting-table td[data-name]::before {
+    content: none;
+  }
+
+  .targeting-table .targeting-last {
+    white-space: nowrap;
+  }
+
+  .gain-bar {
+    width: 3.5rem;
+  }
+}
+
+/* Without room for it, the figure alone says the gain. */
+@media (min-width: 768px) and (max-width: 1099px) {
+  .gain-bar {
+    display: none;
+  }
+}

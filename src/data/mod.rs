@@ -19,3 +19,4 @@ pub mod saving;
 pub mod session;
 pub mod shopper;
 pub mod support;
+pub mod targeting;

@@ -11,10 +11,11 @@ use crate::{
     data::{admin::AdminChanges, categories::Categories, session::Session, shopper::Shopper},
     pages::{
         account::AccountPage, admin_alerts::AdminAlertsPage, admin_forecasts::AdminForecastsPage,
-        cart::CartPage, catalog::CatalogPage, checkout::CheckoutPage, coming_soon::ComingSoonPage,
-        confirmation::ConfirmationPage, coupons::CouponsPage, dashboard::DashboardPage,
-        help::HelpPage, home::HomePage, login::LoginPage, order::OrderPage, orders::OrdersPage,
-        product::ProductPage, promotions::PromotionsPage, register::RegisterPage,
+        admin_targeting::AdminTargetingPage, cart::CartPage, catalog::CatalogPage,
+        checkout::CheckoutPage, coming_soon::ComingSoonPage, confirmation::ConfirmationPage,
+        coupons::CouponsPage, dashboard::DashboardPage, help::HelpPage, home::HomePage,
+        login::LoginPage, order::OrderPage, orders::OrdersPage, product::ProductPage,
+        promotions::PromotionsPage, register::RegisterPage,
     },
 };
 
@@ -46,6 +47,7 @@ pub fn App() -> impl IntoView {
                     <Route path=path!("/admin") view=DashboardPage />
                     <Route path=path!("/admin/alertes") view=AdminAlertsPage />
                     <Route path=path!("/admin/previsions") view=AdminForecastsPage />
+                    <Route path=path!("/admin/ciblage") view=AdminTargetingPage />
                     <Route path=path!("/produits/:id") view=ProductPage />
                 </Routes>
             </SiteLayout>
