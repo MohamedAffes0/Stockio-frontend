@@ -1,5 +1,6 @@
-//! The catalogue as an admin sees it.
+//! The catalogue as an admin sees it, and the filters of the list.
 
+use leptos_router::location::Url;
 use serde::Deserialize;
 
 pub const PAGE_SIZE: i64 = 9;
@@ -49,9 +50,99 @@ pub struct ProductPage {
     pub total: i64,
 }
 
-/// Query string of `GET /products` for a page, from 0.
-pub fn query(page: i64) -> String {
-    format!("limit={PAGE_SIZE}&offset={}", page * PAGE_SIZE)
+/// Number of products in each state.
+#[derive(Clone, Deserialize)]
+pub struct Counts {
+    pub all: i64,
+    pub out_of_stock: i64,
+    pub low_stock: i64,
+    pub on_promotion: i64,
+    pub inactive: i64,
+}
+
+#[derive(Clone, Copy, PartialEq)]
+pub enum State {
+    OutOfStock,
+    LowStock,
+    OnPromotion,
+    Inactive,
+}
+
+impl State {
+    pub const ALL: [Self; 4] = [
+        Self::OutOfStock,
+        Self::LowStock,
+        Self::OnPromotion,
+        Self::Inactive,
+    ];
+
+    /// Value of `?filtre=` in the address of the page.
+    pub fn slug(self) -> &'static str {
+        match self {
+            Self::OutOfStock => "rupture",
+            Self::LowStock => "stock-bas",
+            Self::OnPromotion => "promotion",
+            Self::Inactive => "inactifs",
+        }
+    }
+
+    pub fn from_slug(slug: &str) -> Option<Self> {
+        Self::ALL.into_iter().find(|state| state.slug() == slug)
+    }
+
+    pub fn name(self) -> &'static str {
+        match self {
+            Self::OutOfStock => "En rupture",
+            Self::LowStock => "Stock bas",
+            Self::OnPromotion => "En promotion",
+            Self::Inactive => "Inactifs",
+        }
+    }
+
+    pub fn count(self, counts: &Counts) -> i64 {
+        match self {
+            Self::OutOfStock => counts.out_of_stock,
+            Self::LowStock => counts.low_stock,
+            Self::OnPromotion => counts.on_promotion,
+            Self::Inactive => counts.inactive,
+        }
+    }
+
+    fn api(self) -> &'static str {
+        match self {
+            Self::OutOfStock => "out_of_stock",
+            Self::LowStock => "low_stock",
+            Self::OnPromotion => "on_promotion",
+            Self::Inactive => "inactive",
+        }
+    }
+}
+
+#[derive(Clone, Default, PartialEq)]
+pub struct Filter {
+    pub state: Option<State>,
+    pub category: Option<i32>,
+    pub search: String,
+    /// From 0.
+    pub page: i64,
+}
+
+impl Filter {
+    /// Query string of `GET /products`.
+    pub fn query(&self) -> String {
+        let mut query = format!("limit={PAGE_SIZE}&offset={}", self.page * PAGE_SIZE);
+        if let Some(state) = self.state {
+            query.push_str(&format!("&state={}", state.api()));
+        }
+        if let Some(category) = self.category {
+            query.push_str(&format!("&category_id={category}"));
+        }
+        let search = self.search.trim();
+        if !search.is_empty() {
+            query.push_str(&format!("&q={}", Url::escape(search)));
+        }
+        query
+    }
 }
 
 #[cfg(test)]
@@ -60,8 +151,25 @@ mod tests {
 
     #[test]
     fn writes_the_query_of_a_page() {
-        assert_eq!(query(0), "limit=9&offset=0");
-        assert_eq!(query(2), "limit=9&offset=18");
+        assert_eq!(Filter::default().query(), "limit=9&offset=0");
+        let filter = Filter {
+            state: Some(State::LowStock),
+            category: Some(3),
+            search: "  ".to_owned(),
+            page: 2,
+        };
+        assert_eq!(
+            filter.query(),
+            "limit=9&offset=18&state=low_stock&category_id=3"
+        );
+    }
+
+    #[test]
+    fn reads_the_filter_of_the_address() {
+        for state in State::ALL {
+            assert!(State::from_slug(state.slug()) == Some(state));
+        }
+        assert!(State::from_slug("autre").is_none());
     }
 
     #[test]
