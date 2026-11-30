@@ -80,6 +80,16 @@ pub(super) async fn put<B: Serialize>(
     send(|token| with_token(Request::put(&format!("{BASE}{path}")), token).json(body)).await
 }
 
+/// Reads JSON as the connected user, `None` on `404`.
+pub async fn get_optional<T: DeserializeOwned>(path: &str) -> Result<Option<T>, ApiError> {
+    match fetch(path).await? {
+        Some(response) if response.status() == 404 => Ok(None),
+        Some(response) if response.ok() => Ok(Some(response.json().await?)),
+        Some(response) => Err(ApiError(format!("HTTP {}", response.status()))),
+        None => Err(ApiError("no session".to_owned())),
+    }
+}
+
 /// Reads JSON as the connected user.
 pub async fn get<T: DeserializeOwned>(path: &str) -> Result<T, ApiError> {
     let result = match fetch(path).await? {

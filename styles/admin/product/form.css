@@ -1,0 +1,153 @@
+/* Fields, stock and switches of the sheet. */
+.sheet-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 1rem;
+}
+
+.field-box {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--surface);
+  border: 1px solid #c9c6bb;
+  border-radius: 0.875rem;
+}
+
+.field-box:focus-within {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.field-box input {
+  flex: 1;
+  min-width: 0;
+  background: none;
+  border: 0;
+  outline: 0;
+}
+
+.field .field-box input {
+  border: 0;
+  background: none;
+}
+
+.field-box > span {
+  padding-right: 1rem;
+  color: var(--muted);
+}
+
+.field-box.readonly {
+  background: var(--background);
+}
+
+.field textarea {
+  width: 100%;
+  padding: 0.875rem 1rem;
+  font: inherit;
+  color: inherit;
+  background: var(--surface);
+  border: 1px solid #c9c6bb;
+  border-radius: 0.875rem;
+  resize: vertical;
+}
+
+.stock-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.875rem 1rem;
+  background: var(--background);
+  border-radius: var(--radius);
+}
+
+.stock-box p {
+  display: grid;
+}
+
+.stock-box p span {
+  font-size: 0.8125rem;
+  color: #b4490f;
+}
+
+.stock-box form {
+  display: flex;
+  flex-basis: 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.stock-box form label {
+  flex-basis: 100%;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.stock-box form input {
+  width: 8rem;
+  min-height: 2.75rem;
+  padding-inline: 1rem;
+  background: var(--surface);
+  border: 1px solid #c9c6bb;
+  border-radius: 0.875rem;
+}
+
+.sheet-switch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 2.75rem;
+  cursor: pointer;
+}
+
+.sheet-switch > span {
+  display: grid;
+}
+
+.sheet-switch small {
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.sheet-switch input {
+  position: relative;
+  width: 2.5rem;
+  height: 1.5rem;
+  flex: none;
+  margin: 0;
+  appearance: none;
+  background: #c9c6bb;
+  border-radius: 99px;
+  cursor: pointer;
+}
+
+.sheet-switch input::before {
+  content: "";
+  position: absolute;
+  top: 0.1875rem;
+  left: 0.1875rem;
+  width: 1.125rem;
+  height: 1.125rem;
+  background: #fff;
+  border-radius: 50%;
+  transition: translate 0.15s;
+}
+
+.sheet-switch input:checked {
+  background: var(--green);
+}
+
+.sheet-switch input:checked::before {
+  translate: 1rem;
+}
+
+@media (min-width: 640px) {
+  .sheet-pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

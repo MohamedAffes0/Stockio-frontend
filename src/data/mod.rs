@@ -14,6 +14,8 @@ pub mod links;
 pub mod models;
 pub mod order;
 pub mod period;
+pub mod product_form;
+pub mod product_sheet;
 pub mod profile;
 pub mod profile_options;
 pub mod saved_period;

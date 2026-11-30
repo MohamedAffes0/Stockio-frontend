@@ -1,0 +1,85 @@
+/* Heading and columns of the sheet of a product. */
+.product-sheet h1 {
+  overflow-wrap: anywhere;
+}
+
+.product-crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.product-crumbs li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.product-crumbs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+}
+
+.product-crumbs [aria-current] {
+  color: var(--text);
+}
+
+.product-since,
+.sheet-note {
+  color: var(--muted);
+}
+
+.product-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.product-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 1rem;
+}
+
+.product-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.sheet-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 1rem;
+  padding: 1.25rem;
+}
+
+.sheet-card h2 {
+  font-family: var(--font-text);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.sheet-note {
+  font-size: 0.8125rem;
+}
+
+.sheet-card > .button {
+  justify-self: start;
+}
+
+@media (min-width: 1200px) {
+  .product-columns {
+    max-width: 46rem;
+  }
+
+  .sheet-card {
+    padding: 1.5rem;
+  }
+}
