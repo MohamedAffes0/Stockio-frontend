@@ -68,6 +68,12 @@ triable par couverture ou demande). On peut y relancer les prévisions, la page 
 (service ML), pour la remise et le minimum choisis. Les clients qui ont déjà un coupon ouvert sont
 écartés, on peut en décocher, puis créer un coupon personnel par client choisi.
 
+`/admin/produits` liste le catalogue, 9 produits par page : recherche (nom, marque, référence),
+catégorie et état (en rupture, stock bas, en promotion, inactifs), gardé dans l'adresse
+(`?filtre=rupture`). La couverture prévue compte les jours que dure le stock au rythme de la demande
+prévue ; l'étincelle signale un stock épuisé avant le délai du fournisseur. La création et la fiche
+d'un produit restent à construire.
+
 La page `/promotions` liste les produits qui ont une promotion en cours, la plus forte remise en
 premier, avec son dernier jour.
 

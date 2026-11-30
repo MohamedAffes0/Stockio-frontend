@@ -23,10 +23,15 @@ pub fn Todo(state: CurrentState) -> impl IntoView {
         (
             state.out_of_stock,
             "produits en rupture",
-            "/admin/produits",
+            "/admin/produits?filtre=rupture",
             true,
         ),
-        (state.low_stock, "stocks bas", "/admin/produits", false),
+        (
+            state.low_stock,
+            "stocks bas",
+            "/admin/produits?filtre=stock-bas",
+            false,
+        ),
         (
             state.open_stock_alerts,
             "alertes de stock",

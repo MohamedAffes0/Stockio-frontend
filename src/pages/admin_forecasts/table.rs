@@ -2,8 +2,11 @@
 
 use leptos::prelude::*;
 
-use super::{chart::CHART_ID, coverage::coverage, state::Page};
-use crate::{data::forecast::ProductDemand, format::order_number};
+use super::{chart::CHART_ID, state::Page};
+use crate::{
+    data::{coverage::coverage, forecast::ProductDemand},
+    format::order_number,
+};
 
 #[component]
 pub fn ForecastTable(
