@@ -9,6 +9,9 @@ pub struct Category {
     pub name: String,
     /// URL of the SVG file uploaded by an admin.
     pub icon: Option<String>,
+    /// Only in the list an admin reads: inactive products are counted.
+    #[serde(default)]
+    pub product_count: Option<u64>,
 }
 
 #[derive(Clone, Deserialize)]

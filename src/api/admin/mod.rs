@@ -2,6 +2,7 @@
 
 pub mod alerts;
 pub mod carriers;
+pub mod categories;
 pub mod deliveries;
 pub mod forecasts;
 pub mod orders;

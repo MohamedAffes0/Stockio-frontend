@@ -4,6 +4,7 @@ pub mod alert;
 pub mod alert_filter;
 pub mod assignment;
 pub mod carriers;
+pub mod categories;
 pub mod changes;
 pub mod coverage;
 pub mod dashboard;
