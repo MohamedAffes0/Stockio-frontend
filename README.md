@@ -79,6 +79,11 @@ produit créé, images (envoyées dès leur choix). La référence ne se modifie
 l'alerte ouverte, la demande prévue, la promotion en cours et la note moyenne. « Voir dans la
 boutique » ouvre la page du produit, la seule de la boutique qu'un administrateur voit.
 
+`/admin/commandes/{id}`, ouverte depuis la liste, montre les articles, le détail du total, les
+étapes, le client, la livraison et le paiement. On y confirme une commande en attente et on annule
+une commande pas encore expédiée. L'affectation d'un livreur est à construire ; la date de
+confirmation n'est pas connue, le backend ne la garde pas.
+
 La page `/promotions` liste les produits qui ont une promotion en cours, la plus forte remise en
 premier, avec son dernier jour.
 

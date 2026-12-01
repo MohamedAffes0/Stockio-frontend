@@ -1,4 +1,4 @@
-//! `/admin/commandes/{id}`: one order of the shop.
+//! `/admin/commandes/{id}`: one order, to confirm or cancel.
 
 mod aside;
 mod head;
@@ -12,8 +12,11 @@ use self::{aside::Aside, head::Head, history::History, items::Items};
 use super::admin_gate::AdminGate;
 use crate::{
     api::{self, ApiError},
-    components::ui::status_message::StatusMessage,
-    data::admin::order_detail::OrderSheet,
+    components::ui::{form_notice::FormNotice, status_message::StatusMessage},
+    data::{
+        admin::{changes::AdminChanges, order_detail::OrderSheet},
+        saving::Saving,
+    },
 };
 
 const UNKNOWN: &str = "Cette commande n'existe pas.";
@@ -47,12 +50,22 @@ fn Chosen() -> impl IntoView {
 #[component]
 fn Loaded(id: i64) -> impl IntoView {
     let order = LocalResource::new(move || api::admin::orders::find(id));
+    // Kept here: the page below is built again after a change.
+    let saving = Saving::new();
+    let menu = expect_context::<AdminChanges>();
+    // Reads the order again, and the counts of the menu.
+    let changed = Callback::new(move |_| {
+        menu.notify();
+        order.refetch();
+    });
 
-    move || shown(order.get(), move || order.refetch())
+    move || shown(order.get(), saving, changed, move || order.refetch())
 }
 
 fn shown(
     order: Option<Result<Option<OrderSheet>, ApiError>>,
+    saving: Saving,
+    changed: Callback<()>,
     retry: impl Fn() + Send + Sync + 'static,
 ) -> AnyView {
     match order {
@@ -66,7 +79,8 @@ fn shown(
             let now = String::from(js_sys::Date::new_0().to_iso_string());
             view! {
                 <div class="admin-page admin-order">
-                    <Head order=order.clone() now=now.clone() />
+                    <Head order=order.clone() now=now.clone() saving=saving changed=changed />
+                    <FormNotice notice=saving.notice />
                     <div class="admin-order-columns">
                         <div class="admin-order-column">
                             <Items order=order.clone() />

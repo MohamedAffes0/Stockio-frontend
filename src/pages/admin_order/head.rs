@@ -1,12 +1,16 @@
-//! Where the page is and the status of the order.
+//! Where the page is, the status of the order and what can be done with it.
 
 use leptos::prelude::*;
 
 use crate::{
-    components::ui::icon::Icon,
-    data::admin::{
-        order_detail::OrderSheet,
-        orders::{self, Status},
+    api,
+    components::{order::cancel::Cancel, ui::icon::Icon},
+    data::{
+        admin::{
+            order_detail::OrderSheet,
+            orders::{self, Status},
+        },
+        saving::Saving,
     },
     format::{self, order_number},
 };
@@ -25,13 +29,38 @@ fn subtitle(order: &OrderSheet, now: &str) -> String {
     }
 }
 
+fn refused(status: u16) -> Option<&'static str> {
+    (status == 409).then_some("Cette commande a changé entre-temps. Rechargez la page.")
+}
+
 #[component]
-pub fn Head(order: OrderSheet, now: String) -> impl IntoView {
-    let number = order_number(order.id);
+pub fn Head(
+    order: OrderSheet,
+    now: String,
+    saving: Saving,
+    changed: Callback<()>,
+) -> impl IntoView {
+    let id = order.id;
+    let number = order_number(id);
     let (status, class) = match Status::from_value(&order.status) {
         Some(status) => (status.name().to_owned(), status.value()),
         None => (order.status.clone(), ""),
     };
+    let confirm = move |_| {
+        let task = async move {
+            api::admin::orders::confirm(id).await?;
+            changed.run(());
+            Ok(())
+        };
+        saving.run(task, "Commande confirmée.", refused);
+    };
+
+    // Said by the page: the button leaves with the order it cancelled.
+    let cancelled = Callback::new(move |_| {
+        saving.notice.set(Some(Ok("Commande annulée.")));
+        changed.run(());
+    });
+
     view! {
         <nav class="admin-crumbs" aria-label="Fil d'Ariane">
             <ol>
@@ -52,6 +81,34 @@ pub fn Head(order: OrderSheet, now: String) -> impl IntoView {
                     <span class=format!("admin-orders-status {class}")>{status}</span>
                 </div>
                 <p class="admin-page-summary">{subtitle(&order, &now)}</p>
+            </div>
+            <div class="admin-order-actions">
+                {order
+                    .can_cancel()
+                    .then(|| {
+                        view! {
+                            <Cancel
+                                order_id=id
+                                cancelled=cancelled
+                                label="Annuler la commande"
+                                class="admin-order-cancel"
+                            />
+                        }
+                    })}
+                {order
+                    .can_confirm()
+                    .then(|| {
+                        view! {
+                            <button
+                                type="button"
+                                class="button button-primary"
+                                disabled=move || saving.sending.get()
+                                on:click=confirm
+                            >
+                                "Confirmer la commande"
+                            </button>
+                        }
+                    })}
             </div>
         </header>
     }

@@ -60,6 +60,16 @@ pub fn discount(amount: &str) -> Option<String> {
 }
 
 impl OrderSheet {
+    /// The next step an admin takes here; the others come from the delivery.
+    pub fn can_confirm(&self) -> bool {
+        self.status == "pending"
+    }
+
+    /// Possible until the order is shipped.
+    pub fn can_cancel(&self) -> bool {
+        matches!(self.status.as_str(), "pending" | "confirmed")
+    }
+
     fn cash(&self) -> bool {
         self.payment_method.as_deref() == Some("cash_on_delivery")
     }
@@ -139,6 +149,18 @@ pub(super) fn sample(status: &str) -> OrderSheet {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn offers_the_actions_of_each_status() {
+        let actions = |status| {
+            let order = sample(status);
+            (order.can_confirm(), order.can_cancel())
+        };
+        assert_eq!(actions("pending"), (true, true));
+        assert_eq!(actions("confirmed"), (false, true));
+        assert_eq!(actions("shipped"), (false, false));
+        assert_eq!(actions("cancelled"), (false, false));
+    }
 
     #[test]
     fn words_the_payment() {
