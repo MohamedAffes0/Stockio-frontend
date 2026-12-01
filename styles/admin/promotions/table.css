@@ -119,6 +119,11 @@
   background: #dcf0e3;
 }
 
+.promotion-status.scheduled {
+  color: #1d5f94;
+  background: #dcebf7;
+}
+
 .promotion-hint {
   display: flex;
   align-items: center;
