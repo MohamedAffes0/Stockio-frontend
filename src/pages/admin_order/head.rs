@@ -7,6 +7,7 @@ use crate::{
     components::{order::cancel::Cancel, ui::icon::Icon},
     data::{
         admin::{
+            deliveries::Tab,
             order_detail::OrderSheet,
             orders::{self, Status},
         },
@@ -93,6 +94,15 @@ pub fn Head(
                                 label="Annuler la commande"
                                 class="admin-order-cancel"
                             />
+                        }
+                    })}
+                {order
+                    .can_assign()
+                    .then(|| {
+                        view! {
+                            <a class="button button-primary" href=Tab::ToAssign.address(Some(id))>
+                                "Affecter un livreur"
+                            </a>
                         }
                     })}
                 {order

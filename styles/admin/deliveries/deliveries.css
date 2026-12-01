@@ -1,0 +1,34 @@
+/* The list of the deliveries beside the panel that assigns one. */
+.delivery-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 1rem;
+}
+
+.delivery-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+.delivery-hint {
+  display: flex;
+  align-items: start;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.delivery-hint .icon {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  color: var(--amber);
+}
+
+@media (min-width: 1280px) {
+  .delivery-columns {
+    grid-template-columns: minmax(0, 1fr) 20rem;
+  }
+}

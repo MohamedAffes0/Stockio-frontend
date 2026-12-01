@@ -2,9 +2,11 @@
 
 pub mod alert;
 pub mod alert_filter;
+pub mod assignment;
 pub mod changes;
 pub mod coverage;
 pub mod dashboard;
+pub mod deliveries;
 pub mod forecast;
 pub mod order_detail;
 pub mod order_history;

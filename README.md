@@ -81,8 +81,13 @@ boutique » ouvre la page du produit, la seule de la boutique qu'un administrate
 
 `/admin/commandes/{id}`, ouverte depuis la liste, montre les articles, le détail du total, les
 étapes, le client, la livraison et le paiement. On y confirme une commande en attente et on annule
-une commande pas encore expédiée. L'affectation d'un livreur est à construire ; la date de
+une commande pas encore expédiée ; une commande confirmée mène à son affectation. La date de
 confirmation n'est pas connue, le backend ne la garde pas.
+
+`/admin/livraisons` suit les livraisons par onglet (`?onglet=` : en cours, à affecter, livrées
+aujourd'hui, échecs), avec l'alerte de retard du service ML. Le panneau donne une commande confirmée
+(`?commande={id}`, sinon la première en attente) à un livreur, ceux de la zone d'abord, avec la date
+promise (heure de Tunis) et la distance.
 
 La page `/promotions` liste les produits qui ont une promotion en cours, la plus forte remise en
 premier, avec son dernier jour.

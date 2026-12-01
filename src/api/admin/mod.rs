@@ -1,6 +1,7 @@
 //! Reading and changing what only an admin sees.
 
 pub mod alerts;
+pub mod deliveries;
 pub mod forecasts;
 pub mod orders;
 pub mod product_images;
