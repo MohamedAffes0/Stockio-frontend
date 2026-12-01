@@ -17,5 +17,6 @@ pub mod period;
 pub mod product_form;
 pub mod product_sheet;
 pub mod products;
+pub mod promotions;
 pub mod saved_period;
 pub mod targeting;

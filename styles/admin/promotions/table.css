@@ -1,0 +1,195 @@
+/* The promotions: cards on small screens, a table on large ones. */
+.promotion-table,
+.promotion-table tbody {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+}
+
+.promotion-table {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-large);
+  border-spacing: 0;
+}
+
+.promotion-table thead {
+  display: none;
+}
+
+.promotion-table tr {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 0.5rem 0.75rem;
+  padding: 0.875rem 1rem;
+}
+
+.promotion-table tr + tr {
+  border-top: 1px solid var(--border);
+}
+
+.promotion-table td {
+  display: block;
+  min-width: 0;
+  padding: 0;
+  overflow-wrap: anywhere;
+}
+
+.promotion-table td[data-name]::before {
+  content: attr(data-name);
+  display: block;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.promotion-table .promotion-ident {
+  display: flex;
+  grid-column: 1 / 3;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.promotion-table .promotion-actions {
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: end;
+}
+
+.promotion-ident img,
+.promotion-ident .image-placeholder {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: none;
+  place-items: center;
+  object-fit: cover;
+  color: var(--muted);
+  background: var(--sand);
+  border-radius: 0.625rem;
+}
+
+.promotion-ident a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+}
+
+.promotion-ident strong {
+  font-weight: 600;
+}
+
+.promotion-ident a span {
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.promotion-discount,
+.promotion-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.125rem 0.625rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  border-radius: 99px;
+}
+
+.promotion-discount {
+  color: #fff;
+  background: var(--red);
+}
+
+.promotion-status {
+  color: var(--muted);
+  background: #eeede8;
+}
+
+.promotion-status::before {
+  content: "";
+  width: 0.375rem;
+  height: 0.375rem;
+  background: currentColor;
+  border-radius: 50%;
+}
+
+.promotion-status.running {
+  color: #1f7a4d;
+  background: #dcf0e3;
+}
+
+.promotion-hint {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.promotion-hint .icon {
+  flex: none;
+  color: var(--amber);
+}
+
+@media (min-width: 900px) {
+  .promotion-table {
+    display: table;
+    border-collapse: separate;
+  }
+
+  .promotion-table thead {
+    display: table-header-group;
+  }
+
+  .promotion-table tbody {
+    display: table-row-group;
+  }
+
+  .promotion-table tr {
+    display: table-row;
+  }
+
+  .promotion-table th,
+  .promotion-table td {
+    display: table-cell;
+    padding: 0.75rem 0.625rem;
+    text-align: left;
+    vertical-align: middle;
+    overflow-wrap: normal;
+  }
+
+  .promotion-table th:first-child,
+  .promotion-table td:first-child {
+    padding-left: 1.25rem;
+  }
+
+  .promotion-table th {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--muted);
+    background: var(--background);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .promotion-table th:first-child {
+    border-top-left-radius: var(--radius-large);
+  }
+
+  .promotion-table th:last-child {
+    border-top-right-radius: var(--radius-large);
+  }
+
+  .promotion-table tbody tr + tr td {
+    border-top: 1px solid var(--border);
+  }
+
+  .promotion-table td[data-name]::before {
+    content: none;
+  }
+
+  .promotion-table .promotion-actions {
+    width: 3.5rem;
+    text-align: right;
+  }
+}

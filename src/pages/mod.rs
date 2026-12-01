@@ -13,6 +13,7 @@ pub mod admin_order;
 pub mod admin_orders;
 pub mod admin_product;
 pub mod admin_products;
+pub mod admin_promotions;
 pub mod admin_targeting;
 pub mod cart;
 pub mod catalog;

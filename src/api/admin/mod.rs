@@ -9,6 +9,7 @@ pub mod orders;
 pub mod product_images;
 pub mod product_sheet;
 pub mod products;
+pub mod promotions;
 pub mod stats;
 pub mod stock;
 pub mod targeting;
