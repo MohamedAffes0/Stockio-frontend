@@ -1,0 +1,65 @@
+/* The form of a promotion, over the whole width of the page. */
+.promotion-form {
+  display: grid;
+  gap: 1rem;
+  align-items: start;
+  padding: 1.25rem;
+}
+
+.promotion-chosen {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  padding: 0.25rem 0.25rem 0.25rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.promotion-results {
+  display: grid;
+  gap: 0.25rem;
+  margin-top: 0.25rem;
+}
+
+.promotion-results button {
+  display: grid;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.375rem 0.75rem;
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.promotion-results button:hover {
+  background: var(--background);
+}
+
+.promotion-results button span {
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.promotion-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+@media (min-width: 900px) {
+  .promotion-form {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /* The product, the notice and the buttons take a whole row. */
+  .promotion-form > .field:first-child,
+  .promotion-form > .promotion-form-actions,
+  .promotion-form > p {
+    grid-column: 1 / -1;
+  }
+}

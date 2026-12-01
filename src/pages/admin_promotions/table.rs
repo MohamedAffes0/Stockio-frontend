@@ -57,7 +57,7 @@ fn row(page: Page, tab: Tab, promotion: PromotionRow) -> impl IntoView + use<> {
                 <span class=format!("promotion-status {}", tab.state())>{tab.status()}</span>
             </td>
             <td class="promotion-actions">
-                <RowMenu label=label remove=remove />
+                <RowMenu label=label edit=Some(format!("/admin/promotions/{id}")) remove=remove />
             </td>
         </tr>
     }
