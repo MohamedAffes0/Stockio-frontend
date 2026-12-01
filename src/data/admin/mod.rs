@@ -6,6 +6,7 @@ pub mod assignment;
 pub mod carriers;
 pub mod categories;
 pub mod changes;
+pub mod coupon_form;
 pub mod coupons;
 pub mod coverage;
 pub mod dashboard;
