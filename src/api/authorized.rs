@@ -82,6 +82,14 @@ pub(super) async fn post_form(
         .await
 }
 
+/// The raw answer to a `PUT` of a form, written as `post_form`.
+pub(super) async fn put_form(
+    path: &str,
+    form: &web_sys::FormData,
+) -> Result<Option<Response>, gloo_net::Error> {
+    send(|token| with_token(Request::put(&format!("{BASE}{path}")), token).body(form.clone())).await
+}
+
 /// The raw answer to a `PUT` of a JSON body.
 pub(super) async fn put<B: Serialize>(
     path: &str,
