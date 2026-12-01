@@ -15,6 +15,7 @@ use crate::{
     pages::{
         account::AccountPage, admin_alerts::AdminAlertsPage,
         admin_carrier_form::AdminCarrierFormPage, admin_carriers::AdminCarriersPage,
+        admin_categories::AdminCategoriesPage, admin_category_form::AdminCategoryFormPage,
         admin_deliveries::AdminDeliveriesPage, admin_forecasts::AdminForecastsPage,
         admin_order::AdminOrderPage, admin_orders::AdminOrdersPage,
         admin_product::AdminProductPage, admin_products::AdminProductsPage,
@@ -58,6 +59,9 @@ pub fn App() -> impl IntoView {
                     <Route path=path!("/admin/livraisons") view=AdminDeliveriesPage />
                     <Route path=path!("/admin/livreurs") view=AdminCarriersPage />
                     <Route path=path!("/admin/livreurs/nouveau") view=AdminCarrierFormPage />
+                    <Route path=path!("/admin/categories") view=AdminCategoriesPage />
+                    <Route path=path!("/admin/categories/nouveau") view=AdminCategoryFormPage />
+                    <Route path=path!("/admin/categories/:id") view=AdminCategoryFormPage />
                     <Route path=path!("/admin/commandes") view=AdminOrdersPage />
                     <Route path=path!("/admin/commandes/:id") view=AdminOrderPage />
                     <Route path=path!("/admin/produits") view=AdminProductsPage />
