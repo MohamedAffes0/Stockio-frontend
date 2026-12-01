@@ -195,3 +195,10 @@
     width: 40%;
   }
 }
+
+.admin-orders-ident a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  text-decoration: underline;
+}

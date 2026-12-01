@@ -1,0 +1,101 @@
+/* One order: its title, two columns of cards, and the side facts. */
+.admin-order-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+
+.admin-order-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 1rem;
+}
+
+.admin-order-column,
+.admin-order-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 1rem;
+}
+
+.admin-order-card {
+  padding: 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-large);
+  overflow-wrap: anywhere;
+}
+
+.admin-order-card h2 {
+  font-family: var(--font-text);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.admin-order-fact {
+  display: flex;
+  align-items: start;
+  gap: 0.75rem;
+}
+
+.admin-order-fact .icon,
+.admin-order-carrier .icon {
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  color: var(--muted);
+}
+
+.admin-order-fact strong,
+.admin-order-fact small,
+.admin-order-carrier span,
+.admin-order-carrier small {
+  display: block;
+}
+
+.admin-order-fact strong {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.admin-order-fact small,
+.admin-order-carrier {
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.admin-order-more {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-height: 2.75rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--green);
+}
+
+.admin-order-carrier small {
+  font-size: 0.75rem;
+}
+
+.admin-order-carrier {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0.875rem;
+  background: var(--background);
+  border-radius: var(--radius);
+}
+
+@media (min-width: 1200px) {
+  .admin-order-columns {
+    grid-template-columns: minmax(0, 1fr) 22.5rem;
+  }
+
+  .admin-order-card {
+    padding: 1.5rem;
+  }
+}
