@@ -1,7 +1,11 @@
-//! Following the deliveries.
+//! Following the deliveries and assigning them.
 
-use crate::api::{ApiError, authorized};
+use crate::api::{
+    ApiError, authorized,
+    save::{self, SaveError},
+};
 use crate::data::admin::{
+    assignment::{Assignment, Carrier},
     deliveries::{DeliveryCounts, DeliveryPage, PAGE_SIZE, Tab},
     orders::OrderPage,
 };
@@ -31,4 +35,13 @@ pub async fn waiting(page: i64, size: i64) -> Result<OrderPage, ApiError> {
 
 pub async fn counts() -> Result<DeliveryCounts, ApiError> {
     authorized::get("/deliveries/counts").await
+}
+
+pub async fn carriers() -> Result<Vec<Carrier>, ApiError> {
+    authorized::get("/carriers").await
+}
+
+pub async fn assign(assignment: &Assignment) -> Result<(), SaveError> {
+    save::post("/deliveries", assignment).await?;
+    Ok(())
 }

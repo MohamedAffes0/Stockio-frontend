@@ -65,6 +65,11 @@ impl OrderSheet {
         self.status == "pending"
     }
 
+    /// A confirmed order waits for its carrier.
+    pub fn can_assign(&self) -> bool {
+        self.status == "confirmed" && self.delivery.is_none()
+    }
+
     /// Possible until the order is shipped.
     pub fn can_cancel(&self) -> bool {
         matches!(self.status.as_str(), "pending" | "confirmed")
@@ -75,7 +80,7 @@ impl OrderSheet {
     }
 
     /// Money the carrier still has to receive.
-    fn to_collect(&self) -> bool {
+    pub fn to_collect(&self) -> bool {
         self.cash()
             && self.payment_status.as_deref() == Some("pending")
             && !matches!(self.status.as_str(), "cancelled" | "returned")
@@ -160,6 +165,7 @@ mod tests {
         assert_eq!(actions("confirmed"), (false, true));
         assert_eq!(actions("shipped"), (false, false));
         assert_eq!(actions("cancelled"), (false, false));
+        assert!(sample("confirmed").can_assign() && !sample("pending").can_assign());
     }
 
     #[test]

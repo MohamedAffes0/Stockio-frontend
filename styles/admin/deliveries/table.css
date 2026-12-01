@@ -30,6 +30,10 @@
   border-top: 1px solid var(--border);
 }
 
+.delivery-table tbody tr.selected {
+  background: var(--green-soft);
+}
+
 .delivery-table td {
   display: block;
   min-width: 0;

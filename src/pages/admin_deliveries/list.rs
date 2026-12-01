@@ -44,6 +44,7 @@ pub fn List(page: Page) -> impl IntoView {
         (tab, if of == tab { number } else { 0 })
     });
     let rows = LocalResource::new(move || {
+        page.track();
         let (tab, number) = shown.get();
         read(tab, number)
     });
@@ -65,7 +66,7 @@ pub fn List(page: Page) -> impl IntoView {
             Some(Ok(Rows::Orders(list))) => (
                 list.items.len(),
                 list.total,
-                view! { <WaitingTable items=list.items /> }.into_any(),
+                view! { <WaitingTable page=page items=list.items /> }.into_any(),
             ),
         };
         if total == 0 {

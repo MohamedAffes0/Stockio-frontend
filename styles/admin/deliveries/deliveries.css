@@ -1,4 +1,11 @@
-/* The list of the deliveries and the note under it. */
+/* The list of the deliveries beside the panel that assigns one. */
+.delivery-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 1rem;
+}
+
 .delivery-main {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -18,4 +25,10 @@
   width: 1rem;
   height: 1rem;
   color: var(--amber);
+}
+
+@media (min-width: 1280px) {
+  .delivery-columns {
+    grid-template-columns: minmax(0, 1fr) 20rem;
+  }
 }
