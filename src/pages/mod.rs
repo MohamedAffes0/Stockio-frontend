@@ -18,6 +18,7 @@ pub mod admin_products;
 pub mod admin_promotion_form;
 pub mod admin_promotions;
 pub mod admin_targeting;
+pub mod admin_users;
 pub mod cart;
 pub mod catalog;
 pub mod checkout;

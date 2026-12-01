@@ -97,9 +97,18 @@
 
   .carrier-table th {
     font-size: 0.75rem;
-    font-weight: 400;
+    font-weight: 600;
     color: var(--muted);
+    background: var(--background);
     border-bottom: 1px solid var(--border);
+  }
+
+  .carrier-table th:first-child {
+    border-top-left-radius: var(--radius-large);
+  }
+
+  .carrier-table th:last-child {
+    border-top-right-radius: var(--radius-large);
   }
 
   .carrier-table tbody tr + tr td {

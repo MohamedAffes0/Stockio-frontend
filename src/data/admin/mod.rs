@@ -23,3 +23,4 @@ pub mod promotion_form;
 pub mod promotions;
 pub mod saved_period;
 pub mod targeting;
+pub mod users;
