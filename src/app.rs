@@ -13,7 +13,8 @@ use crate::{
         shop::shopper::Shopper,
     },
     pages::{
-        account::AccountPage, admin_alerts::AdminAlertsPage, admin_carriers::AdminCarriersPage,
+        account::AccountPage, admin_alerts::AdminAlertsPage,
+        admin_carrier_form::AdminCarrierFormPage, admin_carriers::AdminCarriersPage,
         admin_deliveries::AdminDeliveriesPage, admin_forecasts::AdminForecastsPage,
         admin_order::AdminOrderPage, admin_orders::AdminOrdersPage,
         admin_product::AdminProductPage, admin_products::AdminProductsPage,
@@ -56,6 +57,7 @@ pub fn App() -> impl IntoView {
                     <Route path=path!("/admin/ciblage") view=AdminTargetingPage />
                     <Route path=path!("/admin/livraisons") view=AdminDeliveriesPage />
                     <Route path=path!("/admin/livreurs") view=AdminCarriersPage />
+                    <Route path=path!("/admin/livreurs/nouveau") view=AdminCarrierFormPage />
                     <Route path=path!("/admin/commandes") view=AdminOrdersPage />
                     <Route path=path!("/admin/commandes/:id") view=AdminOrderPage />
                     <Route path=path!("/admin/produits") view=AdminProductsPage />
