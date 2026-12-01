@@ -88,6 +88,9 @@ fn Promotions() -> impl IntoView {
                         }}
                     </p>
                 </div>
+                <a class="button button-primary" href="/admin/promotions/nouveau">
+                    "Nouvelle promotion"
+                </a>
             </header>
             <FormNotice notice=page.saving.notice />
             <Tabs page=page counts=counts />

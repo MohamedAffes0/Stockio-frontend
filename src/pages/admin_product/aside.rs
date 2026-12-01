@@ -25,7 +25,7 @@ pub fn Aside(sheet: Sheet, id: i64) -> impl IntoView {
             <section class="card sheet-card" aria-labelledby="sheet-promotion">
                 <h2 id="sheet-promotion">"Promotion"</h2>
                 <p class="sheet-note">{move || sheet.saved.get().map(|p| promotion(&p))}</p>
-                <a class="button button-outline" href=format!("/admin/promotions?produit={id}")>
+                <a class="button button-outline" href=format!("/admin/promotions/nouveau?produit={id}")>
                     "Créer une promotion"
                 </a>
             </section>
