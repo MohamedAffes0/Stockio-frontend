@@ -2,9 +2,12 @@
 
 use leptos::prelude::*;
 
-use super::{Reload, menu::Menu};
+use super::Reload;
 use crate::{
-    api, components::ui::icon::Icon, data::models::Category, data::saving::Saving, format,
+    api,
+    components::ui::{icon::Icon, row_menu::RowMenu},
+    data::{admin::categories::in_use, models::Category, saving::Saving},
+    format,
 };
 
 fn refused(status: u16) -> Option<&'static str> {
@@ -19,6 +22,8 @@ fn refused(status: u16) -> Option<&'static str> {
 pub fn CategoryCard(category: Category, saving: Saving, reload: Reload) -> impl IntoView {
     let Category { id, name, icon, .. } = category.clone();
     let count = category.product_count.unwrap_or(0);
+    let label = format!("Actions de {name}");
+    let locked = in_use(&category).then_some("Elle contient des produits.");
     let remove = move || {
         let task = async move {
             api::admin::categories::delete(id).await?;
@@ -39,7 +44,12 @@ pub fn CategoryCard(category: Category, saving: Saving, reload: Reload) -> impl 
             </span>
             <h2>{name}</h2>
             <p>{format::products(count)}</p>
-            <Menu category=category remove=remove />
+            <RowMenu
+                label=label
+                edit=Some(format!("/admin/categories/{id}"))
+                locked=locked
+                remove=remove
+            />
         </li>
     }
 }

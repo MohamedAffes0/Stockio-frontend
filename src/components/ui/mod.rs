@@ -10,6 +10,7 @@ mod icon_paths;
 pub mod load_more;
 pub mod page_numbers;
 pub mod pager;
+pub mod row_menu;
 pub mod section_header;
 pub mod select_field;
 pub mod star_buttons;

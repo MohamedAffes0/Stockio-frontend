@@ -1,7 +1,6 @@
 //! `/admin/categories`: the categories and how many products each holds.
 
 mod card;
-mod menu;
 
 use leptos::prelude::*;
 
