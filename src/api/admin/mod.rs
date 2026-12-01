@@ -14,3 +14,4 @@ pub mod promotions;
 pub mod stats;
 pub mod stock;
 pub mod targeting;
+pub mod users;

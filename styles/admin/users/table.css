@@ -1,0 +1,220 @@
+/* Avatar colors (8 hues cycling by id % 8). */
+.user-avatar { --hue-bg: #e0eaf3; --hue-fg: #2f5f86; }
+.user-avatar[data-color="1"] { --hue-bg: #dcf0e3; --hue-fg: #1f7a4d; }
+.user-avatar[data-color="2"] { --hue-bg: var(--amber-soft); --hue-fg: #b4490f; }
+.user-avatar[data-color="3"] { --hue-bg: #f5e6f8; --hue-fg: #7b2d9e; }
+.user-avatar[data-color="4"] { --hue-bg: #f8e3dd; --hue-fg: #c0392b; }
+.user-avatar[data-color="5"] { --hue-bg: #e8f4fd; --hue-fg: #1565c0; }
+.user-avatar[data-color="6"] { --hue-bg: #fde8f4; --hue-fg: #ad1457; }
+.user-avatar[data-color="7"] { --hue-bg: #e8fde8; --hue-fg: #2e7d32; }
+
+/* Role badges. */
+.user-role {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.125rem 0.625rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--muted);
+  background: #eeede8;
+  border-radius: 99px;
+}
+
+.user-role::before {
+  content: "";
+  width: 0.375rem;
+  height: 0.375rem;
+  background: currentColor;
+  border-radius: 50%;
+}
+
+.user-role-client {
+  color: #2f5f86;
+  background: #e0eaf3;
+}
+
+.user-role-carrier {
+  color: #b4490f;
+  background: var(--amber-soft);
+}
+
+.user-role-admin {
+  color: var(--fg);
+  background: #e4e3de;
+}
+
+/* Avatar circle. */
+.user-avatar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--hue-fg);
+  background: var(--hue-bg);
+  border-radius: 50%;
+}
+
+/* Table: cards on small screens, a table on large ones. */
+.user-table,
+.user-table tbody {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+}
+
+.user-table {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-large);
+  border-spacing: 0;
+  overflow: hidden;
+}
+
+.user-table thead {
+  display: none;
+}
+
+/* Mobile card: 2-column grid so the … button stays top-right. */
+.user-table tr {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 0.5rem 0.75rem;
+  padding: 0.875rem 1rem;
+}
+
+.user-table tr + tr {
+  border-top: 1px solid var(--border);
+}
+
+.user-table td {
+  display: block;
+  padding: 0;
+}
+
+.user-table td[data-name]::before {
+  content: attr(data-name);
+  display: block;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+/* Identity cell: pinned to row 1 col 1 on mobile. */
+.user-table .user-ident {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+/* Inner flex: avatar + name/email side by side on mobile and desktop. */
+.user-ident-inner {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-width: 0;
+}
+
+/* … button: pinned to row 1 col 2 (top-right of the card) on mobile. */
+.user-table .user-table-actions {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  justify-content: flex-end;
+  padding: 0;
+}
+
+.user-ident-text {
+  display: grid;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.user-ident-text strong {
+  display: block;
+  font-weight: 600;
+}
+
+.user-ident-text span {
+  display: block;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.user-contact {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+@media (min-width: 768px) {
+  .user-table {
+    display: table;
+    border-collapse: separate;
+  }
+
+  .user-table thead {
+    display: table-header-group;
+  }
+
+  .user-table tbody {
+    display: table-row-group;
+  }
+
+  .user-table tr {
+    display: table-row;
+  }
+
+  .user-table th,
+  .user-table td {
+    display: table-cell;
+    padding: 0.75rem 0.625rem;
+    text-align: left;
+    vertical-align: middle;
+  }
+
+  .user-table th:first-child,
+  .user-table td:first-child {
+    padding-left: 1.25rem;
+  }
+
+  /* Same style as the products and promotions table header. */
+  .user-table th {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--muted);
+    background: var(--background);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .user-table th:first-child {
+    border-top-left-radius: var(--radius-large);
+  }
+
+  .user-table th:last-child {
+    border-top-right-radius: var(--radius-large);
+  }
+
+  .user-table tbody tr + tr td {
+    border-top: 1px solid var(--border);
+  }
+
+  .user-table td[data-name]::before {
+    content: none;
+  }
+
+  .user-table td.user-ident {
+    display: table-cell;
+    width: 40%;
+  }
+
+  .user-table .user-table-actions {
+    display: table-cell;
+    width: 3.5rem;
+    text-align: right;
+  }
+}
