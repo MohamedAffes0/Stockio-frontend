@@ -13,14 +13,15 @@ use crate::{
         shop::shopper::Shopper,
     },
     pages::{
-        account::AccountPage, admin_alerts::AdminAlertsPage, admin_deliveries::AdminDeliveriesPage,
-        admin_forecasts::AdminForecastsPage, admin_order::AdminOrderPage,
-        admin_orders::AdminOrdersPage, admin_product::AdminProductPage,
-        admin_products::AdminProductsPage, admin_targeting::AdminTargetingPage, cart::CartPage,
-        catalog::CatalogPage, checkout::CheckoutPage, coming_soon::ComingSoonPage,
-        confirmation::ConfirmationPage, coupons::CouponsPage, dashboard::DashboardPage,
-        help::HelpPage, home::HomePage, login::LoginPage, order::OrderPage, orders::OrdersPage,
-        product::ProductPage, promotions::PromotionsPage, register::RegisterPage,
+        account::AccountPage, admin_alerts::AdminAlertsPage, admin_carriers::AdminCarriersPage,
+        admin_deliveries::AdminDeliveriesPage, admin_forecasts::AdminForecastsPage,
+        admin_order::AdminOrderPage, admin_orders::AdminOrdersPage,
+        admin_product::AdminProductPage, admin_products::AdminProductsPage,
+        admin_targeting::AdminTargetingPage, cart::CartPage, catalog::CatalogPage,
+        checkout::CheckoutPage, coming_soon::ComingSoonPage, confirmation::ConfirmationPage,
+        coupons::CouponsPage, dashboard::DashboardPage, help::HelpPage, home::HomePage,
+        login::LoginPage, order::OrderPage, orders::OrdersPage, product::ProductPage,
+        promotions::PromotionsPage, register::RegisterPage,
     },
 };
 
@@ -54,6 +55,7 @@ pub fn App() -> impl IntoView {
                     <Route path=path!("/admin/previsions") view=AdminForecastsPage />
                     <Route path=path!("/admin/ciblage") view=AdminTargetingPage />
                     <Route path=path!("/admin/livraisons") view=AdminDeliveriesPage />
+                    <Route path=path!("/admin/livreurs") view=AdminCarriersPage />
                     <Route path=path!("/admin/commandes") view=AdminOrdersPage />
                     <Route path=path!("/admin/commandes/:id") view=AdminOrderPage />
                     <Route path=path!("/admin/produits") view=AdminProductsPage />

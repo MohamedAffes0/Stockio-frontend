@@ -1,0 +1,122 @@
+/* The carriers: cards on small screens, a table on large ones. */
+.carrier-table,
+.carrier-table tbody {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+}
+
+.carrier-table {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-large);
+  border-spacing: 0;
+  overflow: hidden;
+}
+
+.carrier-table thead {
+  display: none;
+}
+
+.carrier-table tr {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem 0.75rem;
+  padding: 0.875rem 1rem;
+}
+
+.carrier-table tr + tr {
+  border-top: 1px solid var(--border);
+}
+
+.carrier-table td {
+  display: block;
+  padding: 0;
+}
+
+.carrier-table td[data-name]::before {
+  content: attr(data-name);
+  display: block;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.carrier-table .carrier-ident {
+  display: grid;
+  grid-column: 1 / -1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.carrier-ident strong {
+  display: block;
+  font-weight: 600;
+}
+
+.carrier-ident span {
+  display: block;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+@media (min-width: 768px) {
+  .carrier-table {
+    display: table;
+    border-collapse: separate;
+  }
+
+  .carrier-table thead {
+    display: table-header-group;
+  }
+
+  .carrier-table tbody {
+    display: table-row-group;
+  }
+
+  .carrier-table tr {
+    display: table-row;
+  }
+
+  .carrier-table th,
+  .carrier-table td {
+    display: table-cell;
+    padding: 0.875rem 0.625rem;
+    text-align: left;
+    vertical-align: middle;
+  }
+
+  .carrier-table th:first-child,
+  .carrier-table td:first-child {
+    padding-left: 1.25rem;
+  }
+
+  .carrier-table th:last-child,
+  .carrier-table td:last-child {
+    padding-right: 1.25rem;
+  }
+
+  .carrier-table th {
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .carrier-table tbody tr + tr td {
+    border-top: 1px solid var(--border);
+  }
+
+  .carrier-table td[data-name]::before {
+    content: none;
+  }
+
+  .carrier-table td.carrier-ident {
+    display: table-cell;
+    width: 40%;
+  }
+
+  .carrier-table .carrier-number {
+    text-align: right;
+    white-space: nowrap;
+  }
+}
