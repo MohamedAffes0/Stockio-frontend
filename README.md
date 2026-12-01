@@ -84,6 +84,9 @@ boutique » ouvre la page du produit, la seule de la boutique qu'un administrate
 une commande pas encore expédiée. L'affectation d'un livreur est à construire ; la date de
 confirmation n'est pas connue, le backend ne la garde pas.
 
+`/admin/livraisons` suit les livraisons par onglet (`?onglet=` : en cours, à affecter, livrées
+aujourd'hui, échecs), avec l'alerte de retard du service ML.
+
 La page `/promotions` liste les produits qui ont une promotion en cours, la plus forte remise en
 premier, avec son dernier jour.
 

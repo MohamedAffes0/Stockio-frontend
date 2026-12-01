@@ -1,0 +1,21 @@
+/* The list of the deliveries and the note under it. */
+.delivery-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+.delivery-hint {
+  display: flex;
+  align-items: start;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.delivery-hint .icon {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  color: var(--amber);
+}
