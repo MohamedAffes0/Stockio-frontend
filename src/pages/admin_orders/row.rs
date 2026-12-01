@@ -31,7 +31,9 @@ pub fn OrderRow(order: AdminOrder) -> impl IntoView {
     view! {
         <tr>
             <td class="admin-orders-ident">
-                <strong>"n° " {order_number(order.id)}</strong>
+                <a href=format!("/admin/commandes/{}", order.id)>
+                    <strong>"n° " {order_number(order.id)}</strong>
+                </a>
                 <small>{orders::moment(&order.ordered_at)}</small>
             </td>
             <td class="admin-orders-client">

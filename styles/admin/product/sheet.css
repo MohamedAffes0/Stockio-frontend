@@ -3,31 +3,6 @@
   overflow-wrap: anywhere;
 }
 
-.product-crumbs ol {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.375rem;
-  font-size: 0.8125rem;
-  color: var(--muted);
-}
-
-.product-crumbs li {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.375rem;
-}
-
-.product-crumbs a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2rem;
-}
-
-.product-crumbs [aria-current] {
-  color: var(--text);
-}
-
 .product-since,
 .sheet-note {
   color: var(--muted);

@@ -1,0 +1,65 @@
+/* A dot for each step, joined by a line: full when done, ringed when next. */
+.admin-order-steps li {
+  position: relative;
+  padding: 0 0 0.75rem 1.75rem;
+}
+
+.admin-order-steps li:last-child {
+  padding-bottom: 0;
+}
+
+.admin-order-steps li::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 0.2rem;
+  left: 0;
+  width: 0.875rem;
+  height: 0.875rem;
+  background: var(--surface);
+  border: 2px solid #c9c6bb;
+  border-radius: 50%;
+}
+
+.admin-order-steps li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 1.05rem;
+  bottom: -0.2rem;
+  left: 0.375rem;
+  width: 2px;
+  background: var(--border);
+}
+
+.admin-order-steps li.done::before {
+  background: var(--green);
+  border-color: var(--green);
+}
+
+.admin-order-steps li.current::before {
+  border-color: var(--green);
+}
+
+.admin-order-steps li.done:has(+ .done, + .current)::after {
+  background: var(--green);
+}
+
+.admin-order-steps strong,
+.admin-order-steps span {
+  display: block;
+}
+
+.admin-order-steps strong {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.admin-order-steps .next strong {
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.admin-order-steps span {
+  font-size: 0.8125rem;
+  color: var(--muted);
+}

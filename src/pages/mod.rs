@@ -4,6 +4,7 @@ pub mod account;
 pub mod admin_alerts;
 pub mod admin_forecasts;
 mod admin_gate;
+pub mod admin_order;
 pub mod admin_orders;
 pub mod admin_product;
 pub mod admin_products;

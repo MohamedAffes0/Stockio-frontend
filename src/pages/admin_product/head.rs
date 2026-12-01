@@ -38,7 +38,7 @@ pub fn Head(sheet: Sheet) -> impl IntoView {
     };
 
     view! {
-        <nav class="product-crumbs" aria-label="Fil d'Ariane">
+        <nav class="admin-crumbs" aria-label="Fil d'Ariane">
             <ol>
                 <li>
                     <a href="/admin/produits">"Produits"</a>
