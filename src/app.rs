@@ -16,15 +16,15 @@ use crate::{
         account::AccountPage, admin_alerts::AdminAlertsPage,
         admin_carrier_form::AdminCarrierFormPage, admin_carriers::AdminCarriersPage,
         admin_categories::AdminCategoriesPage, admin_category_form::AdminCategoryFormPage,
-        admin_deliveries::AdminDeliveriesPage, admin_forecasts::AdminForecastsPage,
-        admin_order::AdminOrderPage, admin_orders::AdminOrdersPage,
-        admin_product::AdminProductPage, admin_products::AdminProductsPage,
-        admin_promotion_form::AdminPromotionFormPage, admin_promotions::AdminPromotionsPage,
-        admin_targeting::AdminTargetingPage, cart::CartPage, catalog::CatalogPage,
-        checkout::CheckoutPage, coming_soon::ComingSoonPage, confirmation::ConfirmationPage,
-        coupons::CouponsPage, dashboard::DashboardPage, help::HelpPage, home::HomePage,
-        login::LoginPage, order::OrderPage, orders::OrdersPage, product::ProductPage,
-        promotions::PromotionsPage, register::RegisterPage,
+        admin_coupons::AdminCouponsPage, admin_deliveries::AdminDeliveriesPage,
+        admin_forecasts::AdminForecastsPage, admin_order::AdminOrderPage,
+        admin_orders::AdminOrdersPage, admin_product::AdminProductPage,
+        admin_products::AdminProductsPage, admin_promotion_form::AdminPromotionFormPage,
+        admin_promotions::AdminPromotionsPage, admin_targeting::AdminTargetingPage, cart::CartPage,
+        catalog::CatalogPage, checkout::CheckoutPage, coming_soon::ComingSoonPage,
+        confirmation::ConfirmationPage, coupons::CouponsPage, dashboard::DashboardPage,
+        help::HelpPage, home::HomePage, login::LoginPage, order::OrderPage, orders::OrdersPage,
+        product::ProductPage, promotions::PromotionsPage, register::RegisterPage,
     },
 };
 
@@ -63,6 +63,7 @@ pub fn App() -> impl IntoView {
                     <Route path=path!("/admin/promotions") view=AdminPromotionsPage />
                     <Route path=path!("/admin/promotions/nouveau") view=AdminPromotionFormPage />
                     <Route path=path!("/admin/promotions/:id") view=AdminPromotionFormPage />
+                    <Route path=path!("/admin/coupons") view=AdminCouponsPage />
                     <Route path=path!("/admin/categories") view=AdminCategoriesPage />
                     <Route path=path!("/admin/categories/nouveau") view=AdminCategoryFormPage />
                     <Route path=path!("/admin/categories/:id") view=AdminCategoryFormPage />

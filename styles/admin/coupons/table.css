@@ -1,0 +1,55 @@
+/* The coupons reuse the promotion table; only the cells below differ. */
+.coupon-table .coupon-ident {
+  grid-column: 1 / 3;
+}
+
+.coupon-badge {
+  display: inline-block;
+  padding: 0.1875rem 0.5rem;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  background: color-mix(in srgb, var(--sand) 40%, white);
+  border: 1px dashed var(--border);
+  border-radius: 0.3125rem;
+}
+
+.admin-page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.coupon-campaign {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.875rem 1rem;
+  background: var(--amber-soft);
+  border-radius: var(--radius-large);
+}
+
+.coupon-campaign .icon {
+  flex: none;
+  color: var(--amber);
+}
+
+.coupon-campaign p {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  gap: 0.125rem;
+}
+
+.coupon-campaign span {
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+@media (min-width: 900px) {
+  .coupon-table .coupon-number {
+    text-align: right;
+  }
+}
