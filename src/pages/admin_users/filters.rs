@@ -64,8 +64,7 @@ fn Search(choices: Choices) -> impl IntoView {
     let typed = move |event| {
         let text = event_target_value(&event);
         cancel();
-        waiting
-            .set_value(set_timeout_with_handle(move || choices.q.set(text), TYPING).ok());
+        waiting.set_value(set_timeout_with_handle(move || choices.q.set(text), TYPING).ok());
     };
     on_cleanup(cancel);
 

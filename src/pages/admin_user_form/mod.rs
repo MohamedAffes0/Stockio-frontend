@@ -26,6 +26,7 @@ struct Start {
     pub(crate) email: String,
     pub(crate) phone: String,
     pub(crate) role: String,
+    pub(crate) is_active: bool,
 }
 
 impl Start {
@@ -36,6 +37,7 @@ impl Start {
             email: String::new(),
             phone: String::new(),
             role: "client".to_owned(),
+            is_active: true,
         }
     }
 
@@ -46,6 +48,7 @@ impl Start {
             email: user.email,
             phone: user.phone.unwrap_or_default(),
             role: user.role,
+            is_active: user.is_active,
         }
     }
 }

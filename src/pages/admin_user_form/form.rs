@@ -5,15 +5,16 @@ use leptos_router::hooks::use_navigate;
 
 use super::{
     Start,
-    fields::{role_badge, AddFields},
+    fields::{AddFields, role_badge},
 };
 use crate::{
     api,
-    components::ui::{
-        form_notice::FormNotice, icon::Icon, text_field::TextField,
-    },
+    components::ui::{form_notice::FormNotice, icon::Icon, text_field::TextField},
     data::{
-        admin::{carriers::Vehicle, users::{CarrierInput, CreateUser, UpdateUser}},
+        admin::{
+            carriers::Vehicle,
+            users::{CarrierInput, CreateUser, UpdateUser},
+        },
         saving::Saving,
     },
 };
@@ -43,8 +44,17 @@ pub fn UserForm(start: Start) -> impl IntoView {
     let navigate = use_navigate();
 
     let display_role = start.role.clone();
-    let title = if is_edit { "Modifier le compte" } else { "Créer un compte" };
-    let button_label = if is_edit { "Enregistrer" } else { "Créer le compte" };
+    let is_active = start.is_active;
+    let title = if is_edit {
+        "Modifier le compte"
+    } else {
+        "Créer un compte"
+    };
+    let button_label = if is_edit {
+        "Enregistrer"
+    } else {
+        "Créer le compte"
+    };
 
     let submit = move |event: SubmitEvent| {
         event.prevent_default();
@@ -65,7 +75,11 @@ pub fn UserForm(start: Start) -> impl IntoView {
 
         if is_edit {
             let id = id.unwrap();
-            let body = UpdateUser { email: mail, full_name: full, phone: tel };
+            let body = UpdateUser {
+                email: mail,
+                full_name: full,
+                phone: tel,
+            };
             let task = async move {
                 api::admin::users::update(id, &body).await?;
                 navigate("/admin/utilisateurs", Default::default());
@@ -152,7 +166,7 @@ pub fn UserForm(start: Start) -> impl IntoView {
                     value=phone
                     optional=true
                 />
-                {is_edit.then(|| role_badge(display_role.clone()))}
+                {is_edit.then(|| role_badge(display_role.clone(), is_active))}
                 {(!is_edit).then(|| view! {
                     <AddFields password=password role=role company=company vehicle=vehicle zone=zone />
                 })}

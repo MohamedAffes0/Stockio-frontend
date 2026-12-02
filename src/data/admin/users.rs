@@ -12,6 +12,7 @@ pub struct UserRow {
     pub full_name: String,
     pub phone: Option<String>,
     pub role: String,
+    pub is_active: bool,
     pub company_name: Option<String>,
     pub vehicle_type: Option<String>,
     pub zone: Option<String>,
@@ -194,6 +195,7 @@ pub struct UserDetail {
     pub full_name: String,
     pub phone: Option<String>,
     pub role: String,
+    pub is_active: bool,
 }
 
 /// Carrier-specific fields sent with `POST /users`.

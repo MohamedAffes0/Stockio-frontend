@@ -10,8 +10,8 @@ use crate::{
     },
 };
 
-/// Read-only role badge rendered in edit mode.
-pub fn role_badge(display_role: String) -> impl IntoView {
+/// Read-only role and status badges rendered in edit mode.
+pub fn role_badge(display_role: String, is_active: bool) -> impl IntoView {
     let role_enum = UserRole::from_str(&display_role);
     view! {
         <div class="field">
@@ -21,6 +21,9 @@ pub fn role_badge(display_role: String) -> impl IntoView {
                     view! {
                         <span class=format!("user-role {}", r.badge_class())>{r.badge_label()}</span>
                     }
+                })}
+                {(!is_active).then(|| view! {
+                    <span class="user-role user-role-inactive">"Inactif"</span>
                 })}
             </div>
         </div>

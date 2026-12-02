@@ -1,6 +1,8 @@
 //! `/admin/utilisateurs`: list and filter the accounts.
 
 mod filters;
+mod row;
+mod row_menu;
 mod table;
 
 use leptos::prelude::*;
@@ -11,7 +13,10 @@ use super::admin_gate::AdminGate;
 use crate::{
     api::{self, Remote},
     components::ui::page_numbers::PageNumbers,
-    data::admin::users::{PAGE_SIZE, UserCounts, UserFilter, UserRole},
+    data::{
+        admin::users::{PAGE_SIZE, UserCounts, UserFilter, UserRole},
+        saving::Saving,
+    },
 };
 
 #[component]
@@ -32,9 +37,8 @@ struct Choices {
 impl Choices {
     fn new() -> Self {
         let query = use_query_map();
-        let role = Memo::new(move |_| {
-            query.with(|q| q.get("role").and_then(|s| UserRole::from_slug(&s)))
-        });
+        let role =
+            Memo::new(move |_| query.with(|q| q.get("role").and_then(|s| UserRole::from_slug(&s))));
         Self {
             role,
             q: RwSignal::new(String::new()),
@@ -47,6 +51,30 @@ impl Choices {
             q: self.q.get(),
             page,
         }
+    }
+}
+
+/// Shared state for the list: saves async actions and triggers reloads.
+#[derive(Clone, Copy)]
+pub(super) struct ListCtx {
+    pub saving: Saving,
+    version: RwSignal<u32>,
+}
+
+impl ListCtx {
+    fn new() -> Self {
+        Self {
+            saving: Saving::new(),
+            version: RwSignal::new(0),
+        }
+    }
+
+    pub fn reload(self) {
+        self.version.try_update(|v| *v += 1);
+    }
+
+    fn track(self) {
+        self.version.track();
     }
 }
 
@@ -82,7 +110,12 @@ fn summary(counts: Remote<UserCounts>) -> String {
 
 #[component]
 fn UserList(choices: Choices) -> impl IntoView {
-    let page = RwSignal::new((choices.role.get_untracked(), choices.q.get_untracked(), 0i64));
+    let ctx = ListCtx::new();
+    let page = RwSignal::new((
+        choices.role.get_untracked(),
+        choices.q.get_untracked(),
+        0i64,
+    ));
 
     // Reset to page 0 when role or search changes.
     Effect::new(move |_| {
@@ -98,6 +131,7 @@ fn UserList(choices: Choices) -> impl IntoView {
     });
 
     let list = LocalResource::new(move || {
+        ctx.track();
         let (_, _, n) = page.get();
         api::admin::users::list(choices.filter(n))
     });
@@ -121,7 +155,7 @@ fn UserList(choices: Choices) -> impl IntoView {
                 let shown = result.items.len();
                 let total = result.total;
                 view! {
-                    <UserTable items=result.items />
+                    <UserTable ctx=ctx items=result.items />
                     <PageNumbers
                         current=current
                         size=PAGE_SIZE

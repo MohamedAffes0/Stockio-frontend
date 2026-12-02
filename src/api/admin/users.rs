@@ -30,3 +30,17 @@ pub async fn update(id: i64, body: &UpdateUser) -> Result<(), SaveError> {
     save::put(&format!("/users/{id}"), body).await?;
     Ok(())
 }
+
+pub async fn set_active(id: i64, active: bool) -> Result<(), SaveError> {
+    #[derive(serde::Serialize)]
+    struct Body {
+        active: bool,
+    }
+    save::put(&format!("/users/{id}/active"), &Body { active }).await?;
+    Ok(())
+}
+
+pub async fn delete(id: i64) -> Result<(), SaveError> {
+    save::delete(&format!("/users/{id}")).await?;
+    Ok(())
+}
