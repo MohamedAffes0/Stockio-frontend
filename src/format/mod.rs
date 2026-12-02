@@ -7,7 +7,7 @@ mod moment;
 mod money;
 mod text;
 
-pub use age::age;
+pub use age::{age, late_by};
 pub use dates::{
     day_from, day_month, days_until, deadline, short_date, short_day, stamp, time,
     tunisian_date_time, tunisian_day, tunisian_iso_day,

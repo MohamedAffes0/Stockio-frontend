@@ -14,6 +14,7 @@ pub struct Stop {
     pub finished_at: Option<String>,
     pub distance_km: Option<String>,
     pub delivery_address: Option<String>,
+    pub delivery_phone: Option<String>,
     pub client_name: String,
     pub governorate: String,
     pub amount_to_collect: String,
@@ -93,8 +94,11 @@ impl Stop {
 
     /// What the carrier collects, `None` when the order is already paid.
     pub fn collect(&self) -> Option<String> {
-        let due = format::thousandths(&self.amount_to_collect).filter(|due| *due > 0)?;
-        Some(format!("{} TND", format::amount(due)))
+        format::thousandths(&self.amount_to_collect).filter(|due| *due > 0)?;
+        Some(format!(
+            "{} TND",
+            format::grouped_amount(&self.amount_to_collect)
+        ))
     }
 
     /// `"Payée par carte"` for an order that is paid.
@@ -104,6 +108,29 @@ impl Stop {
             Some("e_dinar") => "Payée par e-Dinar",
             Some("bank_transfer") => "Payée par virement",
             _ => "Payée",
+        }
+    }
+
+    /// How long past the promised time it is, `"1 h 20"`; `None` when not late.
+    pub fn late_by(&self, now: &str) -> Option<String> {
+        if !self.late(now) {
+            return None;
+        }
+        format::late_by(self.promised_at.as_deref()?, now)
+    }
+
+    /// `"Aujourd'hui avant 12:00"`.
+    pub fn deadline_text(&self, now: &str) -> Option<String> {
+        let mut text = format::deadline(self.promised_at.as_deref()?, now)?;
+        text[..1].make_ascii_uppercase();
+        Some(text)
+    }
+
+    /// How the order is paid, in the words of the detail.
+    pub fn payment_text(&self) -> &'static str {
+        match self.payment_method.as_deref() {
+            Some("cash_on_delivery") => "À la livraison, en espèces",
+            _ => self.paid_text(),
         }
     }
 
@@ -158,6 +185,7 @@ mod tests {
             finished_at: None,
             distance_km: Some("14.2".to_owned()),
             delivery_address: None,
+            delivery_phone: None,
             client_name: "Amira Mansouri".to_owned(),
             governorate: "Sfax".to_owned(),
             amount_to_collect: due.to_owned(),

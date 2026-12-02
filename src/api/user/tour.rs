@@ -32,3 +32,8 @@ pub async fn progress(id: i64, status: &'static str) -> Result<(), SaveError> {
     save::put(&format!("/deliveries/{id}/status"), &Progress { status }).await?;
     Ok(())
 }
+
+/// One delivery of the carrier, `None` when it is not theirs.
+pub async fn one(id: i64) -> Result<Option<Stop>, ApiError> {
+    authorized::get_optional(&format!("/deliveries/{id}")).await
+}

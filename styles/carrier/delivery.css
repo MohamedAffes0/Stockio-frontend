@@ -1,0 +1,247 @@
+/* Detail of a delivery for its carrier. */
+.delivery-head {
+  padding-block: 0.75rem;
+  background: var(--surface);
+}
+
+.delivery-head .container {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.delivery-head h1 {
+  font-family: var(--font-text);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.delivery-head p {
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.delivery-back {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: #ebe9e0;
+  color: inherit;
+}
+
+.delivery-banner {
+  padding-block: 0.875rem;
+  background: var(--sand);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.delivery-banner.late {
+  background: #f6dcd5;
+  color: var(--red);
+}
+
+.delivery-banner .container {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.delivery-body {
+  display: grid;
+  gap: 1.25rem;
+  padding-block: 1.25rem 1.5rem;
+}
+
+.delivery-body section {
+  display: grid;
+  gap: 0.75rem;
+  align-content: start;
+}
+
+.delivery-label {
+  font-family: var(--font-text);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.delivery-card {
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-large);
+  background: var(--surface);
+}
+
+.delivery-card h3 {
+  font-family: var(--font-text);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.delivery-card p {
+  margin-top: 0.125rem;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.delivery-client,
+.delivery-place {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.delivery-client > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.delivery-avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: var(--green-soft);
+  font-weight: 600;
+  color: var(--green);
+}
+
+.delivery-call {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: var(--green);
+  color: #fff;
+}
+
+.delivery-place .icon {
+  flex: none;
+}
+
+.delivery-rows {
+  display: grid;
+  padding-block: 0.25rem;
+}
+
+.delivery-rows div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.875rem;
+  font-size: 0.9375rem;
+}
+
+.delivery-rows div + div {
+  border-top: 1px solid var(--border);
+}
+
+.delivery-rows dt {
+  color: var(--muted);
+}
+
+.delivery-rows dd {
+  text-align: right;
+  font-weight: 500;
+}
+
+.delivery-rows dd.late {
+  color: var(--red);
+}
+
+.delivery-collect {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-large);
+  background: var(--green);
+  color: #fff;
+}
+
+.delivery-collect p {
+  font-size: 0.8125rem;
+  color: #c9ccc0;
+}
+
+.delivery-collect strong {
+  font-family: var(--font-title);
+  font-size: 1.75rem;
+  font-weight: 400;
+}
+
+/* Fixed above the tab bar on phones, so it stays in reach. */
+.delivery-action {
+  position: sticky;
+  bottom: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom));
+  z-index: 10;
+  display: grid;
+  gap: 0.5rem;
+  padding-block: 0.75rem;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+
+.delivery-action .container {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.delivery-missing {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  padding-block: 2rem;
+}
+
+@media (min-width: 640px) {
+  .delivery-head .container,
+  .delivery-banner .container,
+  .delivery-body,
+  .delivery-action .container {
+    max-width: 40rem;
+    margin-inline: auto;
+    width: 100%;
+  }
+
+  /* Not a bar any more: the button sits under the cards, on the right. */
+  .delivery-action {
+    position: static;
+    padding-block: 0 2rem;
+    background: none;
+    border: 0;
+  }
+
+  .delivery-action .container {
+    justify-items: end;
+  }
+
+  .delivery-action .tour-action {
+    width: min(100%, 22rem);
+  }
+}
+
+@media (min-width: 960px) {
+  .delivery-head .container,
+  .delivery-banner .container,
+  .delivery-body,
+  .delivery-action .container {
+    max-width: 56rem;
+  }
+
+  .delivery-body {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+}

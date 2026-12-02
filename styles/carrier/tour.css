@@ -214,3 +214,10 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* The card is a link, the button below it is not. */
+.tour-card-link {
+  display: grid;
+  gap: 0.625rem;
+  color: inherit;
+}
