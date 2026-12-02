@@ -1,7 +1,7 @@
-//! The users as an admin lists them.
+//! The users as an admin lists them, and the form that adds or edits one.
 
 use leptos_router::location::Url;
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 
 pub const PAGE_SIZE: i64 = 25;
 
@@ -182,6 +182,45 @@ impl UserRole {
             _ => None,
         }
     }
+}
+
+// --- Form types ---
+
+/// The profile returned by `GET /users/{id}`.
+#[derive(Clone, Deserialize)]
+pub struct UserDetail {
+    pub id: i64,
+    pub email: String,
+    pub full_name: String,
+    pub phone: Option<String>,
+    pub role: String,
+}
+
+/// Carrier-specific fields sent with `POST /users`.
+#[derive(Serialize)]
+pub struct CarrierInput {
+    pub company_name: String,
+    pub vehicle_type: String,
+    pub zone: Option<String>,
+}
+
+/// Body of `POST /users`.
+#[derive(Serialize)]
+pub struct CreateUser {
+    pub email: String,
+    pub password: String,
+    pub role: String,
+    pub full_name: String,
+    pub phone: Option<String>,
+    pub carrier: Option<CarrierInput>,
+}
+
+/// Body of `PUT /users/{id}` (role cannot be changed).
+#[derive(Serialize)]
+pub struct UpdateUser {
+    pub email: String,
+    pub full_name: String,
+    pub phone: Option<String>,
 }
 
 #[derive(Clone, Default, PartialEq)]
