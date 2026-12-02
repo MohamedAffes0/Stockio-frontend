@@ -1,18 +1,18 @@
-/* Failing a delivery: red button, and a bottom sheet (a dialog on wide screens). */
+/* Why a delivery failed or is late: a bottom sheet (a dialog on wide screens). */
 .button.fail-button {
   border-color: var(--red);
   background: var(--surface);
   color: var(--red);
 }
 
-.fail-backdrop {
+.reason-backdrop {
   position: fixed;
   inset: 0;
   z-index: 30;
   background: rgb(0 0 0 / 40%);
 }
 
-.fail-sheet {
+.reason-sheet {
   position: fixed;
   inset: auto 0 0;
   z-index: 31;
@@ -25,12 +25,12 @@
   background: var(--background);
 }
 
-.fail-backdrop[hidden],
-.fail-sheet[hidden] {
+.reason-backdrop[hidden],
+.reason-sheet[hidden] {
   display: none;
 }
 
-.fail-grip {
+.reason-grip {
   justify-self: center;
   width: 2.5rem;
   height: 0.25rem;
@@ -38,19 +38,19 @@
   background: #c9c6bb;
 }
 
-.fail-sheet h2 {
+.reason-sheet h2 {
   margin-top: 0.5rem;
   font-family: var(--font-text);
   font-size: 1.375rem;
   font-weight: 600;
 }
 
-.fail-note {
+.reason-note {
   font-size: 0.875rem;
   color: var(--muted);
 }
 
-.fail-reasons {
+.reason-reasons {
   display: grid;
   gap: 0.625rem;
   min-width: 0;
@@ -58,7 +58,7 @@
   border: 0;
 }
 
-.fail-reason {
+.reason-reason {
   display: flex;
   align-items: center;
   gap: 0.75rem;
@@ -69,36 +69,36 @@
   cursor: pointer;
 }
 
-.fail-reason:has(input:checked) {
+.reason-reason:has(input:checked) {
   border: 2px solid var(--green);
   padding: calc(0.875rem - 1px) calc(1rem - 1px);
   background: var(--green-soft);
 }
 
-.fail-reason input {
+.reason-reason input {
   flex: none;
   width: 1.25rem;
   height: 1.25rem;
   accent-color: var(--green);
 }
 
-.fail-reason .icon {
+.reason-reason .icon {
   flex: none;
   font-size: 1.25rem;
 }
 
-.fail-reason span {
+.reason-reason span {
   display: grid;
   gap: 0.125rem;
   min-width: 0;
 }
 
-.fail-reason strong {
+.reason-reason strong {
   font-size: 0.9375rem;
   font-weight: 600;
 }
 
-.fail-reason small {
+.reason-reason small {
   font-size: 0.8125rem;
   color: var(--muted);
 }
@@ -106,13 +106,16 @@
 .button.fail-confirm {
   width: 100%;
   min-height: 3.25rem;
-  background: var(--red);
-  color: #fff;
   font-size: 0.9375rem;
 }
 
+.button.fail-red {
+  background: var(--red);
+  color: #fff;
+}
+
 @media (min-width: 640px) {
-  .fail-sheet {
+  .reason-sheet {
     inset: 50% auto auto 50%;
     width: min(32rem, calc(100% - 2rem));
     max-height: 90vh;
@@ -121,7 +124,7 @@
     transform: translate(-50%, -50%);
   }
 
-  .fail-grip {
+  .reason-grip {
     display: none;
   }
 }

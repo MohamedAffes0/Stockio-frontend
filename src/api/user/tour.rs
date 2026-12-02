@@ -39,10 +39,11 @@ pub async fn progress(id: i64, status: &'static str) -> Result<(), SaveError> {
     Ok(())
 }
 
-/// Ends a delivery on the road as failed; the reason is required.
-pub async fn fail(id: i64, reason: &'static str) -> Result<(), SaveError> {
+/// Ends a delivery on the road with the reason of its failure (required) or of
+/// its delay (`delivered` and late).
+pub async fn end(id: i64, status: &'static str, reason: &'static str) -> Result<(), SaveError> {
     let body = Progress {
-        status: "failed",
+        status,
         delay_reason: Some(reason),
     };
     save::put(&format!("/deliveries/{id}/status"), &body).await?;

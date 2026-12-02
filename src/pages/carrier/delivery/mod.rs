@@ -12,8 +12,8 @@ use crate::{
     data::carrier_tour::Stop,
     format,
     pages::carrier::{
-        failure::{FailButton, FailSheet},
         progress::ProgressButton,
+        reason::{Kind, ReasonButton, ReasonSheet},
     },
 };
 
@@ -92,6 +92,9 @@ fn Detail(stop: Stop, found: Found) -> impl IntoView {
         }
     });
     let failing = RwSignal::new(false);
+    let explaining = RwSignal::new(false);
+    // A late delivery cannot end without saying why.
+    let late_end = late && stop.started();
     let phone = stop.delivery_phone.clone();
     let place = stop
         .delivery_address
@@ -190,12 +193,43 @@ fn Detail(stop: Stop, found: Found) -> impl IntoView {
                 view! {
                     <div class="delivery-action">
                         <div class="container">
-                            <ProgressButton id=stop.id started=stop.started() done=finished />
-                            {stop.started().then(|| view! { <FailButton open=failing /> })}
+                            {if late_end {
+                                view! {
+                                    <ReasonButton
+                                        open=explaining
+                                        label="Terminer la livraison"
+                                        kind=Kind::Late
+                                    />
+                                }
+                                    .into_any()
+                            } else {
+                                view! {
+                                    <ProgressButton id=stop.id started=stop.started() done=finished />
+                                }
+                                    .into_any()
+                            }}
+                            {stop
+                                .started()
+                                .then(|| {
+                                    view! {
+                                        <ReasonButton
+                                            open=failing
+                                            label="Échec de la livraison"
+                                            kind=Kind::Failure
+                                        />
+                                    }
+                                })}
                         </div>
                     </div>
                 }
             })}
-        {stop.started().then(|| view! { <FailSheet open=failing id=stop.id done=finished /> })}
+        {stop
+            .started()
+            .then(|| {
+                view! {
+                    <ReasonSheet open=failing id=stop.id kind=Kind::Failure done=finished />
+                    <ReasonSheet open=explaining id=stop.id kind=Kind::Late done=finished />
+                }
+            })}
     }
 }

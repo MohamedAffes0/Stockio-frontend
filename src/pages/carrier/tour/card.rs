@@ -58,16 +58,27 @@ pub fn StopCard(stop: Stop, now: String, tour: Tour) -> impl IntoView {
                     }}
                 </p>
             </A>
-            {open
-                .then(|| {
-                    view! {
-                        <ProgressButton
-                            id=id
-                            started=started
-                            done=Callback::new(move |_| tour.refetch())
-                        />
-                    }
-                })}
+            {if open && started && late {
+                // The reason of the delay is asked on the detail page.
+                view! {
+                    <A href=format!("/livreur/livraison/{id}") attr:class="button button-primary tour-action">
+                        "Terminer la livraison"
+                        <Icon name="arrow-right" />
+                    </A>
+                }
+                    .into_any()
+            } else if open {
+                view! {
+                    <ProgressButton
+                        id=id
+                        started=started
+                        done=Callback::new(move |_| tour.refetch())
+                    />
+                }
+                    .into_any()
+            } else {
+                ().into_any()
+            }}
         </li>
     }
 }
