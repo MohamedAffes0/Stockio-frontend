@@ -1,5 +1,6 @@
 //! `/compte`: personal information, profile, privacy and password.
 
+mod carrier_form;
 mod identity;
 mod interests;
 mod password;
@@ -12,8 +13,8 @@ use leptos::prelude::*;
 use leptos_router::{NavigateOptions, hooks::use_navigate};
 
 use self::{
-    identity::IdentityForm, password::PasswordForm, preferences::Preferences,
-    summary::AccountSummary,
+    carrier_form::CarrierDetails, identity::IdentityForm, password::PasswordForm,
+    preferences::Preferences, summary::AccountSummary,
 };
 use crate::{
     components::ui::{icon::Icon, status_message::StatusMessage},
@@ -35,17 +36,12 @@ pub fn AccountPage() -> impl IntoView {
         }
     });
     // Saving the information must not rebuild the forms: only follow who it is.
-    let account = Memo::new(move |_| {
-        session
-            .user
-            .get()
-            .map(|user| (user.id, user.role == "client"))
-    });
+    let account = Memo::new(move |_| session.user.get().map(|user| (user.id, user.role)));
 
     view! {
         {move || match account.get() {
-            Some((user_id, is_client)) => {
-                view! { <AccountContent user_id=user_id is_client=is_client /> }.into_any()
+            Some((user_id, role)) => {
+                view! { <AccountContent user_id=user_id role=role /> }.into_any()
             }
             None => view! { <StatusMessage text="Chargement de votre compte…" /> }.into_any(),
         }}
@@ -53,8 +49,10 @@ pub fn AccountPage() -> impl IntoView {
 }
 
 #[component]
-fn AccountContent(user_id: i64, is_client: bool) -> impl IntoView {
+fn AccountContent(user_id: i64, role: String) -> impl IntoView {
     let session = expect_context::<Session>();
+    let is_client = role == "client";
+    let is_carrier = role == "carrier";
 
     // Read with the profile, and shown above it.
     let governorate = RwSignal::new(None::<String>);
@@ -63,6 +61,7 @@ fn AccountContent(user_id: i64, is_client: bool) -> impl IntoView {
         <AccountSummary is_client=is_client governorate=governorate />
         <div class="container section account account-column">
             <IdentityForm user_id=user_id />
+            {is_carrier.then(|| view! { <CarrierDetails user_id=user_id /> })}
             {is_client.then(|| view! { <Preferences governorate=governorate /> })}
             <PasswordForm user_id=user_id />
             <button

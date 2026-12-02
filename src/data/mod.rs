@@ -1,6 +1,7 @@
 //! Data read from the backend, and the session.
 
 pub mod admin;
+pub mod carrier;
 pub mod categories;
 pub mod day;
 pub mod models;

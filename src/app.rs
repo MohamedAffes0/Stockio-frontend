@@ -25,7 +25,7 @@ use crate::{
             targeting::AdminTargetingPage, user_form::AdminUserFormPage, users::AdminUsersPage,
         },
         auth::{login::LoginPage, register::RegisterPage},
-        carrier::{CarrierHistoryPage, CarrierProfilePage, CarrierTourPage},
+        carrier::{CarrierHistoryPage, CarrierTourPage},
         purchase::{
             cart::CartPage, checkout::CheckoutPage, confirmation::ConfirmationPage,
             order::OrderPage, orders::OrdersPage,
@@ -76,7 +76,7 @@ pub fn App() -> impl IntoView {
                     <Route path=path!("/admin/livraisons") view=AdminDeliveriesPage />
                     <Route path=path!("/livreur") view=CarrierTourPage />
                     <Route path=path!("/livreur/historique") view=CarrierHistoryPage />
-                    <Route path=path!("/livreur/profil") view=CarrierProfilePage />
+                    <Route path=path!("/livreur/profil") view=AccountPage />
                     <Route path=path!("/admin/livreurs") view=AdminCarriersPage />
                     <Route path=path!("/admin/livreurs/nouveau") view=AdminCarrierFormPage />
                     <Route path=path!("/admin/promotions") view=AdminPromotionsPage />
