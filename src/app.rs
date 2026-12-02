@@ -22,11 +22,11 @@ use crate::{
         admin_product::AdminProductPage, admin_products::AdminProductsPage,
         admin_promotion_form::AdminPromotionFormPage, admin_promotions::AdminPromotionsPage,
         admin_targeting::AdminTargetingPage, admin_user_form::AdminUserFormPage,
-        admin_users::AdminUsersPage, cart::CartPage, catalog::CatalogPage,
-        checkout::CheckoutPage, coming_soon::ComingSoonPage, confirmation::ConfirmationPage,
-        coupons::CouponsPage, dashboard::DashboardPage, help::HelpPage, home::HomePage,
-        login::LoginPage, order::OrderPage, orders::OrdersPage, product::ProductPage,
-        promotions::PromotionsPage, register::RegisterPage,
+        admin_users::AdminUsersPage, cart::CartPage, catalog::CatalogPage, checkout::CheckoutPage,
+        coming_soon::ComingSoonPage, confirmation::ConfirmationPage, coupons::CouponsPage,
+        dashboard::DashboardPage, help::HelpPage, home::HomePage, login::LoginPage,
+        order::OrderPage, orders::OrdersPage, product::ProductPage, promotions::PromotionsPage,
+        register::RegisterPage,
     },
 };
 

@@ -45,6 +45,25 @@
   background: #e4e3de;
 }
 
+.user-role-inactive {
+  color: var(--muted);
+  background: #eeede8;
+}
+
+/* Multiple badges side by side in one cell. */
+.user-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+/* Inactive row: muted text. */
+.user-row-inactive .user-ident-text strong,
+.user-row-inactive .user-ident-text span,
+.user-row-inactive .user-contact {
+  opacity: 0.55;
+}
+
 /* Avatar circle. */
 .user-avatar {
   flex-shrink: 0;
@@ -74,7 +93,6 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-large);
   border-spacing: 0;
-  overflow: hidden;
 }
 
 .user-table thead {
