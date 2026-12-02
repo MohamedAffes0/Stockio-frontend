@@ -101,7 +101,7 @@ mais un script injecté dans la page pourrait les lire.
 
 ## Lancer
 
-Le backend (`../stockio-app/backend`, `cargo run`) doit écouter sur `127.0.0.1:3000`. Sans le
+Le backend (`../Stockio-backend`, `cargo run`) doit écouter sur `127.0.0.1:3000`. Sans le
 service ML (port 8000), la section des suggestions est masquée.
 
 ```bash
