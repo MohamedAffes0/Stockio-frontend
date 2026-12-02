@@ -25,13 +25,14 @@ use crate::{
             targeting::AdminTargetingPage, user_form::AdminUserFormPage, users::AdminUsersPage,
         },
         auth::{login::LoginPage, register::RegisterPage},
+        carrier::{CarrierHistoryPage, CarrierProfilePage, CarrierTourPage},
         purchase::{
             cart::CartPage, checkout::CheckoutPage, confirmation::ConfirmationPage,
             order::OrderPage, orders::OrdersPage,
         },
         shop::{
-            catalog::CatalogPage, coming_soon::ComingSoonPage, coupons::CouponsPage,
-            help::HelpPage, home::HomePage, product::ProductPage, promotions::PromotionsPage,
+            catalog::CatalogPage, coupons::CouponsPage, help::HelpPage, home::HomePage,
+            product::ProductPage, promotions::PromotionsPage,
         },
     },
 };
@@ -47,7 +48,14 @@ pub fn App() -> impl IntoView {
     view! {
         <Router>
             <SiteLayout>
-                <Routes fallback=ComingSoonPage>
+                <Routes fallback=|| {
+                    view! {
+                        <section class="container coming-soon">
+                            <h1>"Page introuvable"</h1>
+                            <a href="/">"Retour à l'accueil"</a>
+                        </section>
+                    }
+                }>
                     <Route path=path!("/") view=HomePage />
                     <Route path=path!("/panier") view=CartPage />
                     <Route path=path!("/catalogue") view=CatalogPage />
@@ -66,6 +74,9 @@ pub fn App() -> impl IntoView {
                     <Route path=path!("/admin/previsions") view=AdminForecastsPage />
                     <Route path=path!("/admin/ciblage") view=AdminTargetingPage />
                     <Route path=path!("/admin/livraisons") view=AdminDeliveriesPage />
+                    <Route path=path!("/livreur") view=CarrierTourPage />
+                    <Route path=path!("/livreur/historique") view=CarrierHistoryPage />
+                    <Route path=path!("/livreur/profil") view=CarrierProfilePage />
                     <Route path=path!("/admin/livreurs") view=AdminCarriersPage />
                     <Route path=path!("/admin/livreurs/nouveau") view=AdminCarrierFormPage />
                     <Route path=path!("/admin/promotions") view=AdminPromotionsPage />
