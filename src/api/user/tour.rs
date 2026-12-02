@@ -1,0 +1,34 @@
+//! The day of a carrier: what is left to deliver and what is done.
+
+use serde::{Deserialize, Serialize};
+
+use crate::{
+    api::{
+        ApiError, authorized,
+        save::{self, SaveError},
+    },
+    data::carrier_tour::Stop,
+};
+
+#[derive(Deserialize)]
+struct List {
+    items: Vec<Stop>,
+}
+
+/// Assigned and in transit, then the ones that ended: the caller keeps today's.
+pub async fn load() -> Result<(Vec<Stop>, Vec<Stop>), ApiError> {
+    let todo: List = authorized::get("/deliveries?state=in_progress&limit=100").await?;
+    let ended: List = authorized::get("/deliveries?state=finished&limit=100").await?;
+    Ok((todo.items, ended.items))
+}
+
+#[derive(Serialize)]
+struct Progress {
+    status: &'static str,
+}
+
+/// Starts (`in_transit`) or ends (`delivered`) a delivery.
+pub async fn progress(id: i64, status: &'static str) -> Result<(), SaveError> {
+    save::put(&format!("/deliveries/{id}/status"), &Progress { status }).await?;
+    Ok(())
+}
