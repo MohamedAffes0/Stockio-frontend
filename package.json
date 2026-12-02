@@ -1,0 +1,17 @@
+{
+  "name": "stockio-android",
+  "private": true,
+  "description": "Android app of Stockio: wraps the Trunk build (dist/) with Capacitor.",
+  "scripts": {
+    "build": "trunk build --release",
+    "sync": "npm run build && cap sync android",
+    "apk": "npm run sync && cd android && ./gradlew assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/core": "^7.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.0.0"
+  }
+}

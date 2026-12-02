@@ -1,0 +1,12 @@
+{
+  "appId": "tn.stockio.app",
+  "appName": "Stockio",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "http",
+    "cleartext": true
+  },
+  "android": {
+    "allowMixedContent": true
+  }
+}

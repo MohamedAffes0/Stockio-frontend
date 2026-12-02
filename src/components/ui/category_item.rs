@@ -12,7 +12,7 @@ pub fn CategoryItem(category: Category) -> impl IntoView {
             <span class="category-icon">
                 // Shown as an image, never inlined: it is an uploaded file.
                 {match category.icon {
-                    Some(source) => view! { <img src=source alt="" /> }.into_any(),
+                    Some(source) => view! { <img src=crate::api::asset(&source) alt="" /> }.into_any(),
                     None => view! { <Icon name="layout-grid" /> }.into_any(),
                 }}
             </span>

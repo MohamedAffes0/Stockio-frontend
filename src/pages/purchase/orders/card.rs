@@ -88,7 +88,7 @@ fn Photo(name: String, image: Option<String>) -> impl IntoView {
     view! {
         <li>
             {match image {
-                Some(url) => view! { <img src=url alt=name loading="lazy" /> }.into_any(),
+                Some(url) => view! { <img src=crate::api::asset(&url) alt=name loading="lazy" /> }.into_any(),
                 None => {
                     view! {
                         <span role="img" aria-label=name>

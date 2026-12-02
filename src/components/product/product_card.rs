@@ -20,7 +20,7 @@ pub fn ProductCard(
                 // The title below is the link for keyboards and screen readers.
                 <a href=href.clone() tabindex="-1" aria-hidden="true">
                     {match image {
-                        Some(source) => view! { <img src=source alt="" loading="lazy" /> }.into_any(),
+                        Some(source) => view! { <img src=crate::api::asset(&source) alt="" loading="lazy" /> }.into_any(),
                         None => view! { <span class="image-placeholder"><Icon name="image" /></span> }
                             .into_any(),
                     }}

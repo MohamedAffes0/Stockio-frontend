@@ -108,7 +108,7 @@ fn Picture(item: CartItem) -> impl IntoView {
     view! {
         <span class="cart-picture">
             {match item.image {
-                Some(source) => view! { <img src=source alt="" /> }.into_any(),
+                Some(source) => view! { <img src=crate::api::asset(&source) alt="" /> }.into_any(),
                 None => view! { <Icon name="image" /> }.into_any(),
             }}
         </span>

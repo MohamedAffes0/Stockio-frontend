@@ -105,7 +105,7 @@ fn Highlight(product: Product) -> impl IntoView {
     view! {
         <a class="hero-highlight" href=href>
             {match image {
-                Some(source) => view! { <img src=source alt="" /> }.into_any(),
+                Some(source) => view! { <img src=crate::api::asset(&source) alt="" /> }.into_any(),
                 None => view! { <span class="image-placeholder"><Icon name="image" /></span> }.into_any(),
             }}
             <span class="hero-highlight-text">

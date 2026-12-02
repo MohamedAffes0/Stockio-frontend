@@ -33,7 +33,7 @@ fn row(page: Page, tab: Tab, promotion: PromotionRow) -> impl IntoView + use<> {
         <tr>
             <td class="promotion-ident">
                 {match promotion.product_image {
-                    Some(source) => view! { <img src=source alt="" loading="lazy" /> }.into_any(),
+                    Some(source) => view! { <img src=crate::api::asset(&source) alt="" loading="lazy" /> }.into_any(),
                     None => {
                         view! {
                             <span class="image-placeholder">

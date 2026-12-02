@@ -15,7 +15,7 @@ pub fn Gallery(images: Vec<String>, name: String) -> impl IntoView {
                 {if images.is_empty() {
                     view! { <span class="image-placeholder"><Icon name="image" /></span> }.into_any()
                 } else {
-                    view! { <img src=move || images.get(chosen.get()).cloned() alt=name /> }.into_any()
+                    view! { <img src=move || images.get(chosen.get()).map(|image| crate::api::asset(&image)) alt=name /> }.into_any()
                 }}
             </div>
             {several
@@ -34,7 +34,7 @@ pub fn Gallery(images: Vec<String>, name: String) -> impl IntoView {
                                                 aria-pressed=move || (chosen.get() == index).to_string()
                                                 on:click=move |_| chosen.set(index)
                                             >
-                                                <img src=source alt="" />
+                                                <img src=crate::api::asset(&source) alt="" />
                                             </button>
                                         </li>
                                     }

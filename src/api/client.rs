@@ -3,8 +3,23 @@
 use gloo_net::http::Request;
 use serde::de::DeserializeOwned;
 
-/// Prefix forwarded to the backend, see `Trunk.toml`.
-pub(super) const BASE: &str = "/api";
+/// Address of the backend set when building (`API_BASE=https://api.example.tn`, no trailing
+/// slash), needed by the Android app, which has no server to forward the calls.
+const API_BASE: Option<&str> = option_env!("API_BASE");
+
+/// Prefix of the calls: the backend itself, or `/api` forwarded to it, see `Trunk.toml`.
+pub(super) const BASE: &str = match API_BASE {
+    Some(base) => base,
+    None => "/api",
+};
+
+/// Address of a file stored by the backend (`/uploads/...`); other paths are left as they are.
+pub fn asset(path: &str) -> String {
+    match API_BASE {
+        Some(base) if path.starts_with("/uploads/") => format!("{base}{path}"),
+        _ => path.to_string(),
+    }
+}
 
 /// Why a call failed, for the console: the page only says that it did.
 #[derive(Clone, Debug)]

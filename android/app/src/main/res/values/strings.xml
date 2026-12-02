@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Stockio</string>
+    <string name="title_activity_main">Stockio</string>
+    <string name="package_name">tn.stockio.app</string>
+    <string name="custom_url_scheme">tn.stockio.app</string>
+</resources>

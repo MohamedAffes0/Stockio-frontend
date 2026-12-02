@@ -25,7 +25,7 @@ fn line(line: SheetLine) -> impl IntoView {
         <li>
             <span class="admin-order-image">
                 {match line.image {
-                    Some(url) => view! { <img src=url alt="" loading="lazy" /> }.into_any(),
+                    Some(url) => view! { <img src=crate::api::asset(&url) alt="" loading="lazy" /> }.into_any(),
                     None => view! { <Icon name="image" /> }.into_any(),
                 }}
             </span>

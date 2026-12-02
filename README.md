@@ -154,3 +154,18 @@ cargo clippy --all-targets --target wasm32-unknown-unknown -- -D warnings
 cargo test
 trunk build --release
 ```
+
+## Application Android (APK)
+
+L'APK embarque le build du frontend dans une WebView avec [Capacitor](https://capacitorjs.com). Il n'y a pas de serveur pour rediriger `/api`, donc le backend doit être en ligne en HTTPS et son adresse est donnée au build avec `API_BASE`.
+
+Prérequis : Node.js, Java 21 (Gradle ne supporte pas encore Java 25 : `JAVA_HOME`), le SDK Android (`ANDROID_HOME`) et la cible Rust `wasm32-unknown-unknown`.
+
+```bash
+npm install                                          # le projet Android est dans android/
+API_BASE=https://api.exemple.tn npm run apk          # sans slash final
+```
+
+L'APK de test est `android/app/build/outputs/apk/debug/app-debug.apk`. Pour une version à publier, ouvrir le projet avec `npx cap open android` puis *Build > Generate Signed Bundle / APK*.
+
+Côté backend, autoriser l'origine de l'application : `CORS_ORIGINS=http://localhost` (ou `https://localhost` si `androidScheme` est `https`) (voir `Stockio-backend`). Sans `API_BASE`, le build garde `/api` et fonctionne comme avant, derrière Trunk ou nginx.

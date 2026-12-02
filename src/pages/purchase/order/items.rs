@@ -19,7 +19,7 @@ pub fn Thumbnail(product_id: i64) -> impl IntoView {
     view! {
         <span class="order-thumbnail">
             {move || match image() {
-                Some(url) => view! { <img src=url alt="" loading="lazy" /> }.into_any(),
+                Some(url) => view! { <img src=crate::api::asset(&url) alt="" loading="lazy" /> }.into_any(),
                 None => view! { <Icon name="image" /> }.into_any(),
             }}
         </span>

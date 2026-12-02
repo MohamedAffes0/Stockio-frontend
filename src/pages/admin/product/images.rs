@@ -107,7 +107,7 @@ pub fn Images(sheet: Sheet) -> impl IntoView {
                             };
                             view! {
                                 <li>
-                                    <img src=url.get_value() alt=format!("Image {number}") />
+                                    <img src=crate::api::asset(&url.get_value()) alt=format!("Image {number}") />
                                     <button
                                         type="button"
                                         class:confirm=asked

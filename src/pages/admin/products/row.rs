@@ -56,7 +56,7 @@ pub fn ProductRow(product: StockedProduct) -> impl IntoView {
         <tr>
             <td class="product-ident">
                 {match image {
-                    Some(source) => view! { <img src=source alt="" loading="lazy" /> }.into_any(),
+                    Some(source) => view! { <img src=crate::api::asset(&source) alt="" loading="lazy" /> }.into_any(),
                     None => {
                         view! {
                             <span class="image-placeholder">

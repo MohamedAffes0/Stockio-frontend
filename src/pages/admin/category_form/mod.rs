@@ -144,7 +144,7 @@ fn CategoryForm(category: Option<Category>) -> impl IntoView {
                             .map(|source| {
                                 view! {
                                     <span class="category-form-icon">
-                                        <img src=source alt="Icône actuelle" />
+                                        <img src=crate::api::asset(&source) alt="Icône actuelle" />
                                     </span>
                                 }
                             })}

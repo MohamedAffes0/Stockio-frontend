@@ -38,7 +38,7 @@ pub fn CategoryCard(category: Category, saving: Saving, reload: Reload) -> impl 
             <span class="category-card-icon">
                 // Shown as an image, never inlined: it is an uploaded file.
                 {match icon {
-                    Some(source) => view! { <img src=source alt="" /> }.into_any(),
+                    Some(source) => view! { <img src=crate::api::asset(&source) alt="" /> }.into_any(),
                     None => view! { <Icon name="layout-grid" /> }.into_any(),
                 }}
             </span>

@@ -60,7 +60,7 @@ pub fn Recap(amounts: Memo<Option<Totals>>, saving: Saving) -> impl IntoView {
                                     view! {
                                         <li>
                                             {match image {
-                                                Some(source) => view! { <img src=source alt=name /> }.into_any(),
+                                                Some(source) => view! { <img src=crate::api::asset(&source) alt=name /> }.into_any(),
                                                 None => view! { <Icon name="image" /> }.into_any(),
                                             }}
                                         </li>
