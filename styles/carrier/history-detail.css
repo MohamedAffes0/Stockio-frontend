@@ -1,0 +1,138 @@
+/* The chosen delivery: a bottom sheet, a side panel on wide screens. */
+.history-detail {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 25;
+  display: none;
+  align-content: start;
+  gap: 0.75rem;
+  max-height: 85vh;
+  overflow-y: auto;
+  border-radius: var(--radius-large) var(--radius-large) 0 0;
+}
+
+.history-detail.open {
+  display: grid;
+}
+
+.history-backdrop {
+  display: none;
+}
+
+.history-backdrop:has(+ .history-detail.open) {
+  position: fixed;
+  inset: 0;
+  z-index: 24;
+  display: block;
+  background: rgb(0 0 0 / 35%);
+}
+
+.history-detail-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.history-detail-head p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.history-detail-head button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  background: none;
+  border: 0;
+}
+
+.card.history-detail h2 {
+  font-size: 1.25rem;
+  overflow-wrap: anywhere;
+}
+
+.history-detail h2 + .card-note {
+  margin-top: -0.5rem;
+  font-size: 0.8125rem;
+  overflow-wrap: anywhere;
+}
+
+.history-call {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--green);
+}
+
+.history-detail-summary {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.history-detail-summary.late {
+  color: var(--red);
+}
+
+.history-detail-reason {
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.history-figures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.625rem;
+}
+
+/* The value is read first, above its name. */
+.history-figures div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  padding: 0.625rem 0.75rem;
+  background: var(--background);
+  border-radius: 0.75rem;
+}
+
+.history-figures dd {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.history-figures dt {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.history-detail-rating {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.history-detail-rating .history-stars {
+  margin-top: 0;
+}
+
+@media (min-width: 640px) {
+  .history-detail {
+    inset: 0 0 0 auto;
+    width: 23rem;
+    max-height: none;
+    border-radius: 0;
+  }
+}

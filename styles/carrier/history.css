@@ -64,10 +64,19 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: 0.75rem;
+  width: 100%;
   padding: 1rem;
   border: 1px solid var(--border);
   border-radius: var(--radius-large);
   background: var(--surface);
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.history-card:hover {
+  border-color: var(--green);
 }
 
 .history-card h3 {
