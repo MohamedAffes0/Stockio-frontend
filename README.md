@@ -141,7 +141,7 @@ dernier pour ajuster les composants communs.
 
 ## Réglages utiles
 
-- Photo d'accueil : `public/images/hero.webp` (`PHOTO` dans `src/pages/home/hero.rs`), image
+- Photo d'accueil : `public/images/hero.webp` (`PHOTO` dans `src/pages/shop/home/hero.rs`), image
   fournie par l'équipe.
 - Photo de la connexion : `public/images/login.webp`, image fournie par l'équipe ; celle de
   l'inscription, `public/images/register.webp`, aussi. Les images des produits et les icônes viennent du backend.

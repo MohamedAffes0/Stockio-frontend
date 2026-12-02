@@ -1,37 +1,7 @@
-//! One module per route.
+//! One module per route, grouped by area.
 
 pub mod account;
-pub mod admin_alerts;
-pub mod admin_carrier_form;
-pub mod admin_carriers;
-pub mod admin_categories;
-pub mod admin_category_form;
-pub mod admin_coupon_form;
-pub mod admin_coupons;
-pub mod admin_deliveries;
-pub mod admin_forecasts;
-mod admin_gate;
-pub mod admin_order;
-pub mod admin_orders;
-pub mod admin_product;
-pub mod admin_products;
-pub mod admin_promotion_form;
-pub mod admin_promotions;
-pub mod admin_targeting;
-pub mod admin_user_form;
-pub mod admin_users;
-pub mod cart;
-pub mod catalog;
-pub mod checkout;
-pub mod coming_soon;
-pub mod confirmation;
-pub mod coupons;
-pub mod dashboard;
-pub mod help;
-pub mod home;
-pub mod login;
-pub mod order;
-pub mod orders;
-pub mod product;
-pub mod promotions;
-pub mod register;
+pub mod admin;
+pub mod auth;
+pub mod purchase;
+pub mod shop;
