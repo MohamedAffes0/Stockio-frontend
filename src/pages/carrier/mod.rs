@@ -1,6 +1,10 @@
 //! Pages of the carrier space, not built yet.
 
+mod history;
+
 use leptos::prelude::*;
+
+pub use self::history::CarrierHistoryPage;
 
 #[component]
 fn Soon(title: &'static str) -> impl IntoView {
@@ -15,9 +19,4 @@ fn Soon(title: &'static str) -> impl IntoView {
 #[component]
 pub fn CarrierTourPage() -> impl IntoView {
     view! { <Soon title="Tournée du jour" /> }
-}
-
-#[component]
-pub fn CarrierHistoryPage() -> impl IntoView {
-    view! { <Soon title="Historique" /> }
 }

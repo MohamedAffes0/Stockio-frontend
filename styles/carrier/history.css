@@ -1,0 +1,138 @@
+/* History of a carrier: title, filters and deliveries by day. */
+.history-head {
+  padding-block: 1rem 0.875rem;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.history-head h1 {
+  font-size: 2.25rem;
+}
+
+.history-filters {
+  padding-block: 0.875rem 0.25rem;
+}
+
+.history-filters > div {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.history-filters button {
+  flex: none;
+  min-height: 2.375rem;
+  padding-inline: 1rem;
+  border: 1px solid #c9c6bb;
+  border-radius: 99px;
+  background: var(--surface);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.history-filters button[aria-pressed="true"] {
+  border-color: var(--green);
+  background: var(--green);
+  color: #fff;
+}
+
+.history-results {
+  display: grid;
+  gap: 1rem;
+  padding-block: 0.75rem 1.5rem;
+}
+
+.history-day h2 {
+  margin-bottom: 0.625rem;
+  font-family: var(--font-text);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.history-day ul {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+.history-card {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-large);
+  background: var(--surface);
+}
+
+.history-card h3 {
+  font-family: var(--font-text);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.history-card p {
+  margin-top: 0.125rem;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.history-card p.history-numbers {
+  font-size: 0.75rem;
+}
+
+.history-card p.late {
+  color: var(--red);
+}
+
+.history-stars {
+  display: flex;
+  margin-top: 0.25rem;
+  color: #d8d5c8;
+}
+
+.history-stars .filled {
+  color: #d4962a;
+}
+
+.history-stars .icon {
+  font-size: 0.8125rem;
+}
+
+.history-side {
+  display: grid;
+  justify-items: end;
+  gap: 0.5rem;
+  text-align: right;
+}
+
+.history-badge {
+  padding: 0.125rem 0.625rem;
+  border-radius: 99px;
+  background: #dcebd6;
+  color: #2b6a3b;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.history-badge.failed {
+  background: #f6dcd5;
+  color: var(--red);
+}
+
+.history-more {
+  justify-self: center;
+}
+
+@media (min-width: 640px) {
+  .history-results {
+    max-width: 40rem;
+    margin-inline: auto;
+    width: 100%;
+  }
+}
