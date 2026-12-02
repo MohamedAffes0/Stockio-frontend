@@ -11,7 +11,10 @@ use crate::{
     components::ui::{icon::Icon, status_message::StatusMessage},
     data::carrier_tour::Stop,
     format,
-    pages::carrier::progress::ProgressButton,
+    pages::carrier::{
+        failure::{FailButton, FailSheet},
+        progress::ProgressButton,
+    },
 };
 
 #[component]
@@ -82,12 +85,13 @@ fn Detail(stop: Stop, found: Found) -> impl IntoView {
     let late = stop.late(&now);
     let navigate = use_navigate();
     let finished = Callback::new(move |status: &'static str| {
-        if status == "delivered" {
-            navigate("/livreur", Default::default());
-        } else {
+        if status == "in_transit" {
             found.refetch();
+        } else {
+            navigate("/livreur", Default::default());
         }
     });
+    let failing = RwSignal::new(false);
     let phone = stop.delivery_phone.clone();
     let place = stop
         .delivery_address
@@ -187,9 +191,11 @@ fn Detail(stop: Stop, found: Found) -> impl IntoView {
                     <div class="delivery-action">
                         <div class="container">
                             <ProgressButton id=stop.id started=stop.started() done=finished />
+                            {stop.started().then(|| view! { <FailButton open=failing /> })}
                         </div>
                     </div>
                 }
             })}
+        {stop.started().then(|| view! { <FailSheet open=failing id=stop.id done=finished /> })}
     }
 }
