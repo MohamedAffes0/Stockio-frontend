@@ -21,7 +21,8 @@ use crate::{
         admin_order::AdminOrderPage, admin_orders::AdminOrdersPage,
         admin_product::AdminProductPage, admin_products::AdminProductsPage,
         admin_promotion_form::AdminPromotionFormPage, admin_promotions::AdminPromotionsPage,
-        admin_targeting::AdminTargetingPage, admin_users::AdminUsersPage, cart::CartPage, catalog::CatalogPage,
+        admin_targeting::AdminTargetingPage, admin_user_form::AdminUserFormPage,
+        admin_users::AdminUsersPage, cart::CartPage, catalog::CatalogPage,
         checkout::CheckoutPage, coming_soon::ComingSoonPage, confirmation::ConfirmationPage,
         coupons::CouponsPage, dashboard::DashboardPage, help::HelpPage, home::HomePage,
         login::LoginPage, order::OrderPage, orders::OrdersPage, product::ProductPage,
@@ -71,6 +72,8 @@ pub fn App() -> impl IntoView {
                     <Route path=path!("/admin/categories/nouveau") view=AdminCategoryFormPage />
                     <Route path=path!("/admin/categories/:id") view=AdminCategoryFormPage />
                     <Route path=path!("/admin/utilisateurs") view=AdminUsersPage />
+                    <Route path=path!("/admin/utilisateurs/nouveau") view=AdminUserFormPage />
+                    <Route path=path!("/admin/utilisateurs/:id") view=AdminUserFormPage />
                     <Route path=path!("/admin/commandes") view=AdminOrdersPage />
                     <Route path=path!("/admin/commandes/:id") view=AdminOrderPage />
                     <Route path=path!("/admin/produits") view=AdminProductsPage />
