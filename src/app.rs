@@ -31,8 +31,8 @@ use crate::{
             order::OrderPage, orders::OrdersPage,
         },
         shop::{
-            catalog::CatalogPage, coming_soon::ComingSoonPage, coupons::CouponsPage,
-            help::HelpPage, home::HomePage, product::ProductPage, promotions::PromotionsPage,
+            catalog::CatalogPage, coupons::CouponsPage, help::HelpPage, home::HomePage,
+            product::ProductPage, promotions::PromotionsPage,
         },
     },
 };
@@ -48,7 +48,14 @@ pub fn App() -> impl IntoView {
     view! {
         <Router>
             <SiteLayout>
-                <Routes fallback=ComingSoonPage>
+                <Routes fallback=|| {
+                    view! {
+                        <section class="container coming-soon">
+                            <h1>"Page introuvable"</h1>
+                            <a href="/">"Retour à l'accueil"</a>
+                        </section>
+                    }
+                }>
                     <Route path=path!("/") view=HomePage />
                     <Route path=path!("/panier") view=CartPage />
                     <Route path=path!("/catalogue") view=CatalogPage />
