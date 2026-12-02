@@ -68,7 +68,7 @@ pub fn CarrierTourPage() -> impl IntoView {
                                         <dt>"restants"</dt>
                                     </div>
                                     <div>
-                                        <dd>{format::amount(sums.to_collect)}</dd>
+                                        <dd>{format::grouped_amount(&format::amount(sums.to_collect))}</dd>
                                         <dt>"TND à encaisser"</dt>
                                     </div>
                                 </dl>

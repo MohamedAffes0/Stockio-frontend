@@ -25,10 +25,32 @@ pub async fn load() -> Result<(Vec<Stop>, Vec<Stop>), ApiError> {
 #[derive(Serialize)]
 struct Progress {
     status: &'static str,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    delay_reason: Option<&'static str>,
 }
 
 /// Starts (`in_transit`) or ends (`delivered`) a delivery.
 pub async fn progress(id: i64, status: &'static str) -> Result<(), SaveError> {
-    save::put(&format!("/deliveries/{id}/status"), &Progress { status }).await?;
+    let body = Progress {
+        status,
+        delay_reason: None,
+    };
+    save::put(&format!("/deliveries/{id}/status"), &body).await?;
     Ok(())
+}
+
+/// Ends a delivery on the road with the reason of its failure (required) or of
+/// its delay (`delivered` and late).
+pub async fn end(id: i64, status: &'static str, reason: &'static str) -> Result<(), SaveError> {
+    let body = Progress {
+        status,
+        delay_reason: Some(reason),
+    };
+    save::put(&format!("/deliveries/{id}/status"), &body).await?;
+    Ok(())
+}
+
+/// One delivery of the carrier, `None` when it is not theirs.
+pub async fn one(id: i64) -> Result<Option<Stop>, ApiError> {
+    authorized::get_optional(&format!("/deliveries/{id}")).await
 }
