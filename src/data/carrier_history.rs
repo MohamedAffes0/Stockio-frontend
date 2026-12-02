@@ -11,7 +11,11 @@ pub struct Finished {
     /// `delivered` or `failed`.
     pub status: String,
     pub promised_at: Option<String>,
+    pub shipped_at: Option<String>,
     pub finished_at: Option<String>,
+    pub distance_km: Option<String>,
+    pub delivery_address: Option<String>,
+    pub delivery_phone: Option<String>,
     pub delay_reason: Option<String>,
     pub client_rating: Option<u8>,
     pub client_name: String,
@@ -58,6 +62,11 @@ impl Finished {
             (Some(done), Some(promised)) => self.delivered() && done > promised,
             _ => false,
         }
+    }
+
+    /// The reason of a failure or a delay, in words.
+    pub fn reason(&self) -> Option<&'static str> {
+        self.delay_reason.as_deref().map(reason)
     }
 
     /// `"Livrée à 10:42 · à l'heure"`, `"Client absent"`.
@@ -116,7 +125,11 @@ mod tests {
             order_id: 88412,
             status: status.to_owned(),
             promised_at: Some(promised.to_owned()),
+            shipped_at: None,
             finished_at: Some(done.to_owned()),
+            distance_km: None,
+            delivery_address: None,
+            delivery_phone: None,
             delay_reason: why.map(str::to_owned),
             client_rating: None,
             client_name: "Nour Ayadi".to_owned(),

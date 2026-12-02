@@ -1,10 +1,11 @@
 //! `/livreur/historique`: the deliveries a carrier has finished, by day.
 
 mod card;
+mod detail;
 
-use leptos::prelude::*;
+use leptos::{ev, prelude::*};
 
-use self::card::HistoryCard;
+use self::{card::HistoryCard, detail::Detail};
 use crate::{
     api,
     components::ui::status_message::StatusMessage,
@@ -44,6 +45,13 @@ impl Filter {
 pub fn CarrierHistoryPage() -> impl IntoView {
     let filter = RwSignal::new(Filter::All);
     let shown = RwSignal::new(PAGE_SIZE);
+    let picked = RwSignal::new(None::<Finished>);
+    let escape = window_event_listener(ev::keydown, move |event| {
+        if event.key() == "Escape" {
+            picked.set(None);
+        }
+    });
+    on_cleanup(move || escape.remove());
     let list = LocalResource::new(move || api::user::history::finished(filter.get().status()));
 
     view! {
@@ -84,15 +92,27 @@ pub fn CarrierHistoryPage() -> impl IntoView {
                     }
                         .into_any()
                 }
-                Some(Ok(items)) => view! { <Days items=items shown=shown /> }.into_any(),
+                Some(Ok(items)) => view! { <Days items=items shown=shown picked=picked /> }.into_any(),
             }}
         </div>
+        <div class="history-backdrop" on:click=move |_| picked.set(None)></div>
+        <aside
+            class="card history-detail"
+            class:open=move || picked.with(Option::is_some)
+            aria-label="Détail de la livraison"
+        >
+            {move || picked.get().map(|delivery| view! { <Detail picked=picked delivery=delivery /> })}
+        </aside>
     }
 }
 
 /// The cards under the title of their day; the list is already by date.
 #[component]
-fn Days(items: Vec<Finished>, shown: RwSignal<usize>) -> impl IntoView {
+fn Days(
+    items: Vec<Finished>,
+    shown: RwSignal<usize>,
+    picked: RwSignal<Option<Finished>>,
+) -> impl IntoView {
     if items.is_empty() {
         return view! { <StatusMessage text="Aucune livraison terminée ici." /> }.into_any();
     }
@@ -123,7 +143,7 @@ fn Days(items: Vec<Finished>, shown: RwSignal<usize>) -> impl IntoView {
                                 <ul>
                                     {cards
                                         .into_iter()
-                                        .map(|delivery| view! { <HistoryCard delivery=delivery /> })
+                                        .map(|delivery| view! { <HistoryCard delivery=delivery picked=picked /> })
                                         .collect_view()}
                                 </ul>
                             </section>
