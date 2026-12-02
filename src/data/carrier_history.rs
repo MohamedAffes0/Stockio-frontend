@@ -51,6 +51,26 @@ impl Finished {
         format!("Livraison n° {delivery} · Commande n° {order}")
     }
 
+    /// Whether a search matches the client's name, or the start of the number
+    /// of the delivery or of the order (`#`, spaces and `n°` are ignored).
+    pub fn matches(&self, search: &str) -> bool {
+        let search = search.trim().to_lowercase();
+        if search.is_empty() {
+            return true;
+        }
+        if self.client_name.to_lowercase().contains(&search) {
+            return true;
+        }
+        let digits: String = search.chars().filter(char::is_ascii_digit).collect();
+        let only_numbers = search
+            .chars()
+            .all(|c| c.is_ascii_digit() || c.is_whitespace() || c == '#' || c == 'n' || c == '°');
+        only_numbers
+            && !digits.is_empty()
+            && (self.id.to_string().starts_with(&digits)
+                || self.order_id.to_string().starts_with(&digits))
+    }
+
     /// Tunisian day it ended, `"2026-11-28"`.
     pub fn day(&self) -> Option<String> {
         format::tunisian_iso_day(self.finished_at.as_deref()?)
@@ -186,6 +206,23 @@ mod tests {
             None,
         );
         assert_eq!(done.numbers(), "Livraison n° 7 · Commande n° 88 412");
+    }
+
+    #[test]
+    fn searches_by_name_and_numbers() {
+        let done = delivery(
+            "delivered",
+            "2026-11-28T09:00:00Z",
+            "2026-11-28T15:00:00Z",
+            None,
+        );
+        assert!(done.matches(""));
+        assert!(done.matches("  nour"));
+        assert!(done.matches("AYADI"));
+        assert!(done.matches("7"));
+        assert!(done.matches("#88 41"));
+        assert!(!done.matches("9"));
+        assert!(!done.matches("karim"));
     }
 
     #[test]

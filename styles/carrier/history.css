@@ -37,6 +37,34 @@
   color: #fff;
 }
 
+.history-search {
+  display: grid;
+  gap: 0.5rem;
+  padding-block: 0.5rem 0;
+}
+
+.history-search input {
+  width: 100%;
+  min-height: 2.75rem;
+  padding-inline: 0.875rem;
+  border: 1px solid #c9c6bb;
+  border-radius: var(--radius);
+  background: var(--surface);
+  font: inherit;
+  font-size: 0.9375rem;
+}
+
+.history-clear {
+  justify-self: start;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--green);
+}
+
 .history-results {
   display: grid;
   gap: 1rem;
@@ -139,6 +167,14 @@
 }
 
 @media (min-width: 640px) {
+  .history-search {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    max-width: 40rem;
+    margin-inline: auto;
+    width: 100%;
+  }
+
   .history-results {
     max-width: 40rem;
     margin-inline: auto;

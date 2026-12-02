@@ -45,6 +45,8 @@ impl Filter {
 pub fn CarrierHistoryPage() -> impl IntoView {
     let filter = RwSignal::new(Filter::All);
     let shown = RwSignal::new(PAGE_SIZE);
+    let search = RwSignal::new(String::new());
+    let date = RwSignal::new(String::new());
     let picked = RwSignal::new(None::<Finished>);
     let escape = window_event_listener(ev::keydown, move |event| {
         if event.key() == "Escape" {
@@ -80,6 +82,44 @@ pub fn CarrierHistoryPage() -> impl IntoView {
                     .collect_view()}
             </div>
         </div>
+        <form class="container history-search" role="search" on:submit=|event| event.prevent_default()>
+            <label>
+                <span class="visually-hidden">"Rechercher une livraison"</span>
+                <input
+                    type="search"
+                    placeholder="N° commande, n° livraison ou client"
+                    autocomplete="off"
+                    prop:value=move || search.get()
+                    on:input=move |event| {
+                        search.set(event_target_value(&event));
+                        shown.set(PAGE_SIZE);
+                    }
+                />
+            </label>
+            <label>
+                <span class="visually-hidden">"Date de la livraison"</span>
+                <input
+                    type="date"
+                    prop:value=move || date.get()
+                    on:input=move |event| {
+                        date.set(event_target_value(&event));
+                        shown.set(PAGE_SIZE);
+                    }
+                />
+            </label>
+            <button
+                type="button"
+                class="history-clear"
+                hidden=move || search.with(String::is_empty) && date.with(String::is_empty)
+                on:click=move |_| {
+                    search.set(String::new());
+                    date.set(String::new());
+                    shown.set(PAGE_SIZE);
+                }
+            >
+                "Effacer"
+            </button>
+        </form>
         <div class="container history-results">
             {move || match list.get() {
                 None => view! { <StatusMessage text="Chargement de l'historique…" /> }.into_any(),
@@ -92,7 +132,7 @@ pub fn CarrierHistoryPage() -> impl IntoView {
                     }
                         .into_any()
                 }
-                Some(Ok(items)) => view! { <Days items=items shown=shown picked=picked /> }.into_any(),
+                Some(Ok(items)) => view! { <Days items=items shown=shown picked=picked search=search date=date /> }.into_any(),
             }}
         </div>
         <div class="history-backdrop" on:click=move |_| picked.set(None)></div>
@@ -112,6 +152,8 @@ fn Days(
     items: Vec<Finished>,
     shown: RwSignal<usize>,
     picked: RwSignal<Option<Finished>>,
+    search: RwSignal<String>,
+    date: RwSignal<String>,
 ) -> impl IntoView {
     if items.is_empty() {
         return view! { <StatusMessage text="Aucune livraison terminée ici." /> }.into_any();
@@ -122,9 +164,21 @@ fn Days(
     view! {
         {move || {
             let limit = shown.get();
-            let more = items.len() > limit;
+            let (search, date) = (search.get(), date.get());
+            let found: Vec<&Finished> = items
+                .iter()
+                .filter(|item| {
+                    item.matches(&search)
+                        && (date.is_empty() || item.day().as_deref() == Some(date.as_str()))
+                })
+                .collect();
+            if found.is_empty() {
+                return view! { <StatusMessage text="Aucune livraison ne correspond." /> }
+                    .into_any();
+            }
+            let more = found.len() > limit;
             let mut groups: Vec<(String, Vec<Finished>)> = Vec::new();
-            for item in items.iter().take(limit).cloned() {
+            for item in found.into_iter().take(limit).cloned() {
                 let title = item
                     .day()
                     .map_or_else(|| "Date inconnue".to_owned(), |day| day_title(&day, today));
@@ -163,6 +217,7 @@ fn Days(
                         }
                     })}
             }
+                .into_any()
         }}
     }
     .into_any()
