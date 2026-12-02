@@ -21,8 +21,3 @@ pub fn CarrierTourPage() -> impl IntoView {
 pub fn CarrierHistoryPage() -> impl IntoView {
     view! { <Soon title="Historique" /> }
 }
-
-#[component]
-pub fn CarrierProfilePage() -> impl IntoView {
-    view! { <Soon title="Profil" /> }
-}

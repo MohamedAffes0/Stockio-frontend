@@ -6,7 +6,7 @@ use crate::api::{
     ApiError, authorized,
     save::{SaveError, put},
 };
-use crate::data::{models::User, shop::profile::ClientProfile};
+use crate::data::{carrier::CarrierProfile, models::User, shop::profile::ClientProfile};
 
 /// The whole account is replaced: a missing phone removes it.
 #[derive(Serialize)]
@@ -40,5 +40,15 @@ pub async fn client_profile() -> Result<ClientProfile, ApiError> {
 /// The whole profile is replaced: send every field.
 pub async fn save_client_profile(profile: &ClientProfile) -> Result<(), SaveError> {
     put("/clients/me", profile).await?;
+    Ok(())
+}
+
+/// The company, vehicle and zone of a carrier.
+pub async fn carrier_profile(user_id: i64) -> Result<CarrierProfile, ApiError> {
+    authorized::get(&format!("/carriers/{user_id}")).await
+}
+
+pub async fn save_carrier_profile(user_id: i64, profile: &CarrierProfile) -> Result<(), SaveError> {
+    put(&format!("/carriers/{user_id}"), profile).await?;
     Ok(())
 }
