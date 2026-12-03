@@ -8,7 +8,7 @@ pub mod shop;
 pub mod tokens;
 pub mod user;
 
-pub use client::{asset, ApiError};
+pub use client::{ApiError, asset};
 
 /// Value read from the backend: `None` while loading.
 pub type Remote<T> = leptos::prelude::LocalResource<Result<T, ApiError>>;
